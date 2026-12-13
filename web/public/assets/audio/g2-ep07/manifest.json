@@ -1,0 +1,234 @@
+{
+  "episode": "g2-u2-l07",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-0.mp3",
+          "durationSec": 23.06,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.941,
+              "text": "欢迎来到二年级第二单元！"
+            },
+            {
+              "start": 2.891,
+              "end": 16.967,
+              "text": "如果说四分音符是平缓散步，八分音符是均匀小跑，那么今天的主角——附点四分音符配八分音符，就像昂首挺胸向前大跨一步再轻巧跟进！"
+            },
+            {
+              "start": 16.966,
+              "end": 22.995,
+              "text": "先盲听下面两组节奏：哪一组带有清晰的前长后短推进力？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-1.mp3",
+          "durationSec": 22.15,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.128,
+              "text": "解开附点四分的精确数学密码：四分音符占一拍，加上附点增加自身一半的半拍，一共占满一点五拍，紧接着一个半拍八分音符补足整整两拍！"
+            },
+            {
+              "start": 14.128,
+              "end": 22.097,
+              "text": "也就是三比一的黄金比例，心里默默数出一、二、三、哒，绝不会拖拍或赶拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-2.mp3",
+          "durationSec": 15.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.295,
+              "text": "现在进入二四拍四小节附点四分听记台！"
+            },
+            {
+              "start": 4.245,
+              "end": 15.912,
+              "text": "每一格代表一整小节两拍，盲听标准木鱼预备拍，用附点四分加八分、二分长音与双八分精准拼写出四小节节奏！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.46,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.706,
+              "text": "再来检验你的反抢拍耳朵！"
+            },
+            {
+              "start": 2.656,
+              "end": 13.411,
+              "text": "听下面两遍巴赫风格的附点乐句：哪一遍严格守住了三比一的附点时值，而哪一遍把附点偷懒唱成了平庸的双八分？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-4.mp3",
+          "durationSec": 15.26,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.195,
+              "text": "来看林汐老师在三角钢琴上示范经典的附点推进旋律：左手稳健打出一、二、一、二恒定脉冲，右手在第二拍后半拍精准弹出那个短促轻盈的附点尾巴！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep07/xiaoxiao/beat-5.mp3",
+          "durationSec": 13.01,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.29,
+              "text": "恭喜攻克第七课！"
+            },
+            {
+              "start": 2.24,
+              "end": 6.732,
+              "text": "附点四分已经为你注入了古典音乐的推进动力。"
+            },
+            {
+              "start": 6.732,
+              "end": 12.956,
+              "text": "下一课，我们将挑战考级与艺考的头号节拍杀手——小切分节奏！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-0.mp3",
+          "durationSec": 20.45,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.769,
+              "text": "欢迎来到二年级第二单元！"
+            },
+            {
+              "start": 2.719,
+              "end": 14.987,
+              "text": "如果说四分音符是平缓散步，八分音符是均匀小跑，那么今天的主角——附点四分音符配八分音符，就像昂首挺胸向前大跨一步再轻巧跟进！"
+            },
+            {
+              "start": 14.987,
+              "end": 20.374,
+              "text": "先盲听下面两组节奏：哪一组带有清晰的前长后短推进力？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-1.mp3",
+          "durationSec": 22.32,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.375,
+              "text": "解开附点四分的精确数学密码：四分音符占一拍，加上附点增加自身一半的半拍，一共占满一点五拍，紧接着一个半拍八分音符补足整整两拍！"
+            },
+            {
+              "start": 13.325,
+              "end": 22.268,
+              "text": "也就是三比一的黄金比例，心里默默数出一、二、三、哒，绝不会拖拍或赶拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-2.mp3",
+          "durationSec": 15.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.071,
+              "text": "现在进入二四拍四小节附点四分听记台！"
+            },
+            {
+              "start": 4.021,
+              "end": 14.936,
+              "text": "每一格代表一整小节两拍，盲听标准木鱼预备拍，用附点四分加八分、二分长音与双八分精准拼写出四小节节奏！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-3.mp3",
+          "durationSec": 12.36,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.718,
+              "text": "再来检验你的反抢拍耳朵！"
+            },
+            {
+              "start": 2.668,
+              "end": 12.294,
+              "text": "听下面两遍巴赫风格的附点乐句：哪一遍严格守住了三比一的附点时值，而哪一遍把附点偷懒唱成了平庸的双八分？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-4.mp3",
+          "durationSec": 14.86,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.844,
+              "text": "来看林汐老师在三角钢琴上示范经典的附点推进旋律：左手稳健打出一、二、一、二恒定脉冲，右手在第二拍后半拍精准弹出那个短促轻盈的附点尾巴！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep07/yunxi/beat-5.mp3",
+          "durationSec": 12.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.047,
+              "text": "恭喜攻克第七课！"
+            },
+            {
+              "start": 1.997,
+              "end": 6.314,
+              "text": "附点四分已经为你注入了古典音乐的推进动力。"
+            },
+            {
+              "start": 6.314,
+              "end": 12.538,
+              "text": "下一课，我们将挑战考级与艺考的头号节拍杀手——小切分节奏！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

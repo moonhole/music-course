@@ -109,14 +109,29 @@ export function evaluateFlashcardSession(
 // 2. EIGHTH-NOTE SUBDIVISION EVENNESS & 2-BAR RHYTHM DICTATION (Ep08, Ep12)
 // ============================================================================
 
-export type RhythmDictationBrick = 'quarter' | 'eighth-pair' | 'quarter-rest';
+export type RhythmDictationBrick =
+  | 'quarter'
+  | 'eighth-pair'
+  | 'quarter-rest'
+  | 'sixteenth-quad'
+  | 'dotted-quarter-eighth'
+  | 'syncopation'
+  | 'half'
+  | 'dotted-half';
 
 export interface DictationPatternSpec {
   id: string;
   label: string;
   hint: string;
-  /** Exactly 4 one-beat slots representing 2 measures of 2/4 time */
-  slots: [RhythmDictationBrick, RhythmDictationBrick, RhythmDictationBrick, RhythmDictationBrick];
+  /**
+   * 'beat-24' (default): 4 one-beat slots = 2 bars of 2/4
+   * 'beat-34': 6 one-beat slots = 2 bars of 3/4
+   * 'bar-24': 4 two-beat macro slots = 4 bars of 2/4 (supports dotted-quarter-eighth & syncopation!)
+   */
+  mode?: 'beat-24' | 'beat-34' | 'bar-24';
+  /** Custom brick palette override when teaching Grade 2 advanced rhythms */
+  palette?: RhythmDictationBrick[];
+  slots: RhythmDictationBrick[];
 }
 
 export const EP08_DICTATION_PATTERNS: DictationPatternSpec[] = [

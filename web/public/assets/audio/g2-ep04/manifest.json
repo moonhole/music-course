@@ -1,0 +1,214 @@
+{
+  "episode": "g2-u1-l04",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.43,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.289,
+              "text": "同样只弹钢琴白键、一个升降号都不加，为什么有的曲子像正午阳光般明朗，有的曲子却像月夜湖水般深沉忧郁呢？"
+            },
+            {
+              "start": 11.289,
+              "end": 18.346,
+              "text": "先盲听两段同样只用白键弹奏的旋律：哪一段是柔和深沉的 a 自然小调？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-1.mp3",
+          "durationSec": 21.02,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.073,
+              "text": "秘密在于起点不同导致的半音位移！"
+            },
+            {
+              "start": 4.023,
+              "end": 20.963,
+              "text": "C 自然大调以多为主音，遵循全全半全全全半的明亮阶梯；而把主音移到它的关系小调拉，自然白键就排出了全半全全半全全的 a 自然小调，主音上方立刻出现温柔的小三度！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.88,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.034,
+              "text": "现在启动大小调双色彩盲听辨别台！"
+            },
+            {
+              "start": 3.984,
+              "end": 14.804,
+              "text": "接下来连续播放五段白键旋律，混合 C 自然大调与 a 自然小调，请用耳朵直接捕捉明亮与月光两种调性重心！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.552,
+              "text": "请你在钢琴上亲手走一遍 a 自然小调音阶骨架：从低音拉出发，经过西、多、来、米，感受拉到多之间只有三个半音的幽深色彩！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.47,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.388,
+              "text": "听林汐老师用同一组节奏素材分别在 C 自然大调与 a 自然小调上示范对比：同样不碰一颗黑键，仅仅改变主音引力，音乐情绪就能瞬间昼夜切换！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep04/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.83,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.586,
+              "text": "太敏锐了！"
+            },
+            {
+              "start": 1.536,
+              "end": 6.992,
+              "text": "你已经正式建立自然大调与自然小调双调性色彩听觉。"
+            },
+            {
+              "start": 6.992,
+              "end": 14.778,
+              "text": "下一课，我们把三四拍和 c1 到 c2 全八度结合起来，挑战无伴奏圆舞曲视唱！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-0.mp3",
+          "durationSec": 18.1,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.248,
+              "text": "同样只弹钢琴白键、一个升降号都不加，为什么有的曲子像正午阳光般明朗，有的曲子却像月夜湖水般深沉忧郁呢？"
+            },
+            {
+              "start": 11.198,
+              "end": 18.041,
+              "text": "先盲听两段同样只用白键弹奏的旋律：哪一段是柔和深沉的 a 自然小调？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-1.mp3",
+          "durationSec": 19.99,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.006,
+              "text": "秘密在于起点不同导致的半音位移！"
+            },
+            {
+              "start": 3.956,
+              "end": 19.922,
+              "text": "C 自然大调以多为主音，遵循全全半全全全半的明亮阶梯；而把主音移到它的关系小调拉，自然白键就排出了全半全全半全全的 a 自然小调，主音上方立刻出现温柔的小三度！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-2.mp3",
+          "durationSec": 14.45,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.839,
+              "text": "现在启动大小调双色彩盲听辨别台！"
+            },
+            {
+              "start": 3.789,
+              "end": 14.395,
+              "text": "接下来连续播放五段白键旋律，混合 C 自然大调与 a 自然小调，请用耳朵直接捕捉明亮与月光两种调性重心！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-3.mp3",
+          "durationSec": 12.31,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.292,
+              "text": "请你在钢琴上亲手走一遍 a 自然小调音阶骨架：从低音拉出发，经过西、多、来、米，感受拉到多之间只有三个半音的幽深色彩！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-4.mp3",
+          "durationSec": 13.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.684,
+              "text": "听林汐老师用同一组节奏素材分别在 C 自然大调与 a 自然小调上示范对比：同样不碰一颗黑键，仅仅改变主音引力，音乐情绪就能瞬间昼夜切换！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep04/yunxi/beat-5.mp3",
+          "durationSec": 14.69,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.558,
+              "text": "太敏锐了！"
+            },
+            {
+              "start": 1.508,
+              "end": 6.998,
+              "text": "你已经正式建立自然大调与自然小调双调性色彩听觉。"
+            },
+            {
+              "start": 6.997,
+              "end": 14.626,
+              "text": "下一课，我们把三四拍和 c1 到 c2 全八度结合起来，挑战无伴奏圆舞曲视唱！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "episode": "g2-u1-l01",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.303,
+              "text": "欢迎晋级二年级！"
+            },
+            {
+              "start": 2.253,
+              "end": 12.422,
+              "text": "一年级我们征服了右手的高音谱表，从今天起，正式打开左手低音世界的大门——低音 F 谱号与大谱表！"
+            },
+            {
+              "start": 12.422,
+              "end": 18.529,
+              "text": "先听下面两段钢琴声音：哪一段落在浑厚深沉的左手低音区？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-1.mp3",
+          "durationSec": 23.59,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.136,
+              "text": "记住大谱表的绝妙镜面秘密！"
+            },
+            {
+              "start": 3.086,
+              "end": 14.271,
+              "text": "高音谱号的螺旋圆心锁住第二线梭，而低音谱号的两个小圆点死死夹住第四线低音发，也就是一百七十四点六赫兹。"
+            },
+            {
+              "start": 14.271,
+              "end": 23.529,
+              "text": "而我们最熟悉的中央多，正好悬在两张谱表正中间，既是高音下加一线，又是低音上加一线！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-2.mp3",
+          "durationSec": 15.86,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.253,
+              "text": "现在进入大谱表镜面锚定台！"
+            },
+            {
+              "start": 3.203,
+              "end": 15.807,
+              "text": "请你分别在高音与低音两张谱表上精准点亮中央多、低音第四线发、低音第二间低音多、低音第一线低音梭和高音第二线梭五个地标！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.11,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.771,
+              "text": "考考你的双手读谱听力！"
+            },
+            {
+              "start": 2.721,
+              "end": 14.049,
+              "text": "接下来播放低音谱表与高音谱表的核心锚点音高，请结合宣纸低音谱面，听辨出刚才奏响的是低音发还是更低的低音多！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-4.mp3",
+          "durationSec": 16.1,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.029,
+              "text": "来看林汐老师在三角钢琴上的大谱表双手合奏示范：左手五指稳扎低音多与第四线低音发，右手歌唱高音旋律，感受钢琴八十八个键瞬间连通成一座宏伟立体大厅！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep01/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.5,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.758,
+              "text": "恭喜攻克二年级第一课！"
+            },
+            {
+              "start": 2.708,
+              "end": 7.942,
+              "text": "你已经拿到了专业钢琴与管弦总谱的双谱表通行证。"
+            },
+            {
+              "start": 7.943,
+              "end": 14.44,
+              "text": "下一课，我们将冲刺二楼全景——c1 到 c2 全八度音位闪电闪卡！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-0.mp3",
+          "durationSec": 17.02,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.099,
+              "text": "欢迎晋级二年级！"
+            },
+            {
+              "start": 2.049,
+              "end": 11.095,
+              "text": "一年级我们征服了右手的高音谱表，从今天起，正式打开左手低音世界的大门——低音 F 谱号与大谱表！"
+            },
+            {
+              "start": 11.095,
+              "end": 16.958,
+              "text": "先听下面两段钢琴声音：哪一段落在浑厚深沉的左手低音区？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-1.mp3",
+          "durationSec": 21.46,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.156,
+              "text": "记住大谱表的绝妙镜面秘密！"
+            },
+            {
+              "start": 3.106,
+              "end": 13.222,
+              "text": "高音谱号的螺旋圆心锁住第二线梭，而低音谱号的两个小圆点死死夹住第四线低音发，也就是一百七十四点六赫兹。"
+            },
+            {
+              "start": 13.222,
+              "end": 21.392,
+              "text": "而我们最熟悉的中央多，正好悬在两张谱表正中间，既是高音下加一线，又是低音上加一线！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-2.mp3",
+          "durationSec": 14.21,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.091,
+              "text": "现在进入大谱表镜面锚定台！"
+            },
+            {
+              "start": 3.041,
+              "end": 14.149,
+              "text": "请你分别在高音与低音两张谱表上精准点亮中央多、低音第四线发、低音第二间低音多、低音第一线低音梭和高音第二线梭五个地标！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-3.mp3",
+          "durationSec": 12.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.434,
+              "text": "考考你的双手读谱听力！"
+            },
+            {
+              "start": 2.384,
+              "end": 12.912,
+              "text": "接下来播放低音谱表与高音谱表的核心锚点音高，请结合宣纸低音谱面，听辨出刚才奏响的是低音发还是更低的低音多！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-4.mp3",
+          "durationSec": 14.93,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.921,
+              "text": "来看林汐老师在三角钢琴上的大谱表双手合奏示范：左手五指稳扎低音多与第四线低音发，右手歌唱高音旋律，感受钢琴八十八个键瞬间连通成一座宏伟立体大厅！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep01/yunxi/beat-5.mp3",
+          "durationSec": 14.26,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.756,
+              "text": "恭喜攻克二年级第一课！"
+            },
+            {
+              "start": 2.706,
+              "end": 7.448,
+              "text": "你已经拿到了专业钢琴与管弦总谱的双谱表通行证。"
+            },
+            {
+              "start": 7.448,
+              "end": 14.188,
+              "text": "下一课，我们将冲刺二楼全景——c1 到 c2 全八度音位闪电闪卡！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

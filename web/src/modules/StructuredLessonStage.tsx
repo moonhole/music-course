@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { DynamicsEnvelopeBench } from '../components/DynamicsEnvelopeBench';
 import { EmbeddedTeacherDemo, type EmbeddedDemoPreset } from '../components/EmbeddedTeacherDemo';
+import { GrandStaffBench, type GrandStaffAnchorTarget } from '../components/GrandStaffBench';
 import { IntervalEarBench } from '../components/IntervalEarBench';
 import { MiniComposerBench } from '../components/MiniComposerBench';
 import { PentatonicImprovBench, type PentatonicModeId } from '../components/PentatonicImprovBench';
@@ -52,6 +53,14 @@ export type StructuredBeatPayload =
       }>;
       options: Array<{ id: string; label: string; ok: boolean; explanation: string }>;
       staffPreview?: Array<{ midi: number; beats: number; measure: number; label?: string }>;
+      staffClef?: 'treble' | 'bass';
+      staffTimeSig?: [number, number];
+    }
+  | {
+      kind: 'grand-staff';
+      title: string;
+      subtitle: string;
+      targets?: GrandStaffAnchorTarget[];
     }
   | {
       kind: 'pentatonic-improv';
@@ -272,7 +281,8 @@ export const StructuredLessonStage: React.FC<StructuredLessonStageProps> = ({
           {payload.staffPreview && payload.staffPreview.length > 0 && (
             <StaffNotation
               notes={payload.staffPreview}
-              timeSignature={[4, 4]}
+              clef={payload.staffClef ?? 'treble'}
+              timeSignature={payload.staffTimeSig ?? [4, 4]}
               showSolfege={false}
               height={146}
               editionTitle="宣纸听辨参照谱（点击任意音符试听）"
@@ -325,6 +335,17 @@ export const StructuredLessonStage: React.FC<StructuredLessonStageProps> = ({
             </div>
           )}
         </div>
+      );
+
+    case 'grand-staff':
+      return (
+        <GrandStaffBench
+          key={`${spec.key}-${beatIdx}`}
+          title={payload.title}
+          subtitle={payload.subtitle}
+          targets={payload.targets}
+          onComplete={() => markBeatDone(beatIdx)}
+        />
       );
 
     case 'pentatonic-improv':

@@ -1,0 +1,214 @@
+{
+  "episode": "g2-u3-l17",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.78,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.68,
+              "text": "一年级我们记熟了挨着走的级进三音组，而二年级附小考官的杀手锏，是藏着三度、四度、五度小跳的三音旋律组！"
+            },
+            {
+              "start": 11.68,
+              "end": 19.714,
+              "text": "先热身盲听下面这组包含跳进的三音动机，感受它是先大步向上跳还是向下落？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-1.mp3",
+          "durationSec": 16.58,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.51,
+              "text": "攻克跳进三音组的考场秘诀就是和弦框架定位法：耳朵不要孤立地去记三个散落的音，而是瞬间把它们套进主和弦多米梭或纯四纯五骨架里，记忆速度立刻翻三倍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.74,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.102,
+              "text": "现在开启二年级附小高阶三音跳进记忆重建台！"
+            },
+            {
+              "start": 5.052,
+              "end": 14.674,
+              "text": "连续攻克五组含大三度、纯四度与纯五度跳进的盲听考题，直接用琴键精准还原在宣纸谱面上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.86,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.865,
+              "text": "紧接着把跳进记忆迁移到嗓音上！"
+            },
+            {
+              "start": 3.815,
+              "end": 14.792,
+              "text": "进入 c1 到 c2 跳进无伴奏视唱台，仅听一声基准中央多，干净唱准含主和弦分解与纯四跳进的四小节旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-4.mp3",
+          "durationSec": 10.2,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.13,
+              "text": "跟着林汐老师示范走一遍跳进三音动机与视唱旋律，感受钢琴手型跨度与内心音程坐标的高度一致！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep17/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.417,
+              "text": "太稳了！"
+            },
+            {
+              "start": 1.367,
+              "end": 7.838,
+              "text": "你已经达到央音与上音附小低段三音组记忆与跳进视唱高水准。"
+            },
+            {
+              "start": 7.839,
+              "end": 14.545,
+              "text": "下一课是第三单元阶段验收考场，检验你的立体和声与记忆真本领！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-0.mp3",
+          "durationSec": 18.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.094,
+              "text": "一年级我们记熟了挨着走的级进三音组，而二年级附小考官的杀手锏，是藏着三度、四度、五度小跳的三音旋律组！"
+            },
+            {
+              "start": 11.044,
+              "end": 18.402,
+              "text": "先热身盲听下面这组包含跳进的三音动机，感受它是先大步向上跳还是向下落？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-1.mp3",
+          "durationSec": 15.67,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.656,
+              "text": "攻克跳进三音组的考场秘诀就是和弦框架定位法：耳朵不要孤立地去记三个散落的音，而是瞬间把它们套进主和弦多米梭或纯四纯五骨架里，记忆速度立刻翻三倍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-2.mp3",
+          "durationSec": 14.66,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.766,
+              "text": "现在开启二年级附小高阶三音跳进记忆重建台！"
+            },
+            {
+              "start": 4.716,
+              "end": 14.6,
+              "text": "连续攻克五组含大三度、纯四度与纯五度跳进的盲听考题，直接用琴键精准还原在宣纸谱面上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-3.mp3",
+          "durationSec": 14.52,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.916,
+              "text": "紧接着把跳进记忆迁移到嗓音上！"
+            },
+            {
+              "start": 3.866,
+              "end": 14.446,
+              "text": "进入 c1 到 c2 跳进无伴奏视唱台，仅听一声基准中央多，干净唱准含主和弦分解与纯四跳进的四小节旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-4.mp3",
+          "durationSec": 9.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.895,
+              "text": "跟着林汐老师示范走一遍跳进三音动机与视唱旋律，感受钢琴手型跨度与内心音程坐标的高度一致！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep17/yunxi/beat-5.mp3",
+          "durationSec": 13.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.429,
+              "text": "太稳了！"
+            },
+            {
+              "start": 1.379,
+              "end": 7.139,
+              "text": "你已经达到央音与上音附小低段三音组记忆与跳进视唱高水准。"
+            },
+            {
+              "start": 7.139,
+              "end": 13.647,
+              "text": "下一课是第三单元阶段验收考场，检验你的立体和声与记忆真本领！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

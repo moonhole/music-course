@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u4-l20",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.06,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.872,
+              "text": "在单旋律世界里，左手只是简单敲拍子的伴奏；但在巴赫的复调殿堂里，左手和右手是两位平等对话的歌唱家！"
+            },
+            {
+              "start": 10.872,
+              "end": 20.013,
+              "text": "先闭眼细听《小步舞曲》里右手旋律与左手低音的走向：当右手往上走时，左手悄悄往哪儿走了？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.76,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.816,
+              "text": "这就是复调音乐最精妙的力学平衡——反向进行！"
+            },
+            {
+              "start": 4.766,
+              "end": 17.696,
+              "text": "当高声部下行时低声部上行，或者高声部上行时低声部下行，就像两艘迎面优雅错开的帆船，让两个声部既独立清晰又紧紧咬合！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-2.mp3",
+          "durationSec": 15.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.844,
+              "text": "现在开启巴赫《小步舞曲》高低声部反向进行交互解剖台！"
+            },
+            {
+              "start": 5.794,
+              "end": 14.935,
+              "text": "先分别点击独听高声部与独听低声部，再找出总谱里清晰呈现「一上一下」反向进行的关键小节！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.08,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.029,
+              "text": "耳朵对位检验！"
+            },
+            {
+              "start": 1.979,
+              "end": 13.021,
+              "text": "盲听下面两组双声部片段：哪一组两个声部像照镜子一样一上一下展开反向进行，而不是一起往同一个方向平行挪动？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.42,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.349,
+              "text": "来看林汐老师慢速清晰示范巴赫高低声部反向进行：紧盯键盘上左手与右手手指像镜像一样拉开或聚拢，体会三百年前巴洛克大师的几何建筑美！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep20/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.599,
+              "text": "令人赞叹！"
+            },
+            {
+              "start": 1.549,
+              "end": 8.528,
+              "text": "你不仅会弹巴赫，还能像音乐学院附中生一样看穿总谱里的复调反向进行！"
+            },
+            {
+              "start": 8.529,
+              "end": 14.076,
+              "text": "下一课，我们将破译乐谱上所有的意大利速度与表情密码！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-0.mp3",
+          "durationSec": 19.46,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.359,
+              "text": "在单旋律世界里，左手只是简单敲拍子的伴奏；但在巴赫的复调殿堂里，左手和右手是两位平等对话的歌唱家！"
+            },
+            {
+              "start": 10.309,
+              "end": 19.394,
+              "text": "先闭眼细听《小步舞曲》里右手旋律与左手低音的走向：当右手往上走时，左手悄悄往哪儿走了？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-1.mp3",
+          "durationSec": 17.21,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.663,
+              "text": "这就是复调音乐最精妙的力学平衡——反向进行！"
+            },
+            {
+              "start": 4.613,
+              "end": 17.139,
+              "text": "当高声部下行时低声部上行，或者高声部上行时低声部下行，就像两艘迎面优雅错开的帆船，让两个声部既独立清晰又紧紧咬合！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-2.mp3",
+          "durationSec": 14.59,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.926,
+              "text": "现在开启巴赫《小步舞曲》高低声部反向进行交互解剖台！"
+            },
+            {
+              "start": 5.876,
+              "end": 14.536,
+              "text": "先分别点击独听高声部与独听低声部，再找出总谱里清晰呈现「一上一下」反向进行的关键小节！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-3.mp3",
+          "durationSec": 12.43,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.841,
+              "text": "耳朵对位检验！"
+            },
+            {
+              "start": 1.791,
+              "end": 12.371,
+              "text": "盲听下面两组双声部片段：哪一组两个声部像照镜子一样一上一下展开反向进行，而不是一起往同一个方向平行挪动？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-4.mp3",
+          "durationSec": 13.73,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.71,
+              "text": "来看林汐老师慢速清晰示范巴赫高低声部反向进行：紧盯键盘上左手与右手手指像镜像一样拉开或聚拢，体会三百年前巴洛克大师的几何建筑美！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep20/yunxi/beat-5.mp3",
+          "durationSec": 13.75,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.712,
+              "text": "令人赞叹！"
+            },
+            {
+              "start": 1.662,
+              "end": 8.183,
+              "text": "你不仅会弹巴赫，还能像音乐学院附中生一样看穿总谱里的复调反向进行！"
+            },
+            {
+              "start": 8.183,
+              "end": 13.686,
+              "text": "下一课，我们将破译乐谱上所有的意大利速度与表情密码！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u3-l16",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.729,
+              "text": "同样只用宫商角徵羽这五个中国五声音阶白键，为什么有的民歌温柔典雅，有的却明朗豪迈像山歌一样奔放呢？"
+            },
+            {
+              "start": 10.729,
+              "end": 18.515,
+              "text": "先盲听两段同样用这五个音弹奏的旋律：哪一段把结尾稳稳落在高亢明亮的梭上？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.985,
+              "text": "这就是中国民族调式最迷人的同音不同心魔法！"
+            },
+            {
+              "start": 4.935,
+              "end": 17.904,
+              "text": "以多为主音收尾的叫做 C 宫调式，中正典雅；把同一套五个音改以梭为主音中心，就化作明快奔放、极富中国北方民歌色彩的 G 徵调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-2.mp3",
+          "durationSec": 15.29,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.738,
+              "text": "现在进入中国五声 G 徵调式左手根音弹唱台！"
+            },
+            {
+              "start": 4.688,
+              "end": 15.222,
+              "text": "系统为你开启深沉的 G3 持续低音支柱，请你用右手自由即兴敲出六个五声音符，最后潇洒稳落在主音梭上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.67,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.238,
+              "text": "耳朵辨调大检验！"
+            },
+            {
+              "start": 2.188,
+              "end": 12.618,
+              "text": "接下来盲听一段以梭为最终归宿音的五声旋律，判断它属于温柔中正的 C 宫调式，还是明快爽朗的 G 徵调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-4.mp3",
+          "durationSec": 13.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.646,
+              "text": "来看林汐老师示范这首左手 G3 根音托底、右手 G 徵五声弹唱的四小节东方小品，感受同一套五声素材如何因主音切换焕发全新生命力！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep16/xiaoxiao/beat-5.mp3",
+          "durationSec": 15.89,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.029,
+              "text": "太有东方韵味了！"
+            },
+            {
+              "start": 1.979,
+              "end": 7.669,
+              "text": "你已经打通中西大调、小调与五声宫徵四大调性听觉。"
+            },
+            {
+              "start": 7.669,
+              "end": 15.833,
+              "text": "下一课，我们冲刺央音附小低段硬核指标——三音跳进记忆与 c1 到 c2 跳进视唱！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-0.mp3",
+          "durationSec": 17.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.437,
+              "text": "同样只用宫商角徵羽这五个中国五声音阶白键，为什么有的民歌温柔典雅，有的却明朗豪迈像山歌一样奔放呢？"
+            },
+            {
+              "start": 10.387,
+              "end": 17.913,
+              "text": "先盲听两段同样用这五个音弹奏的旋律：哪一段把结尾稳稳落在高亢明亮的梭上？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-1.mp3",
+          "durationSec": 17.59,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.114,
+              "text": "这就是中国民族调式最迷人的同音不同心魔法！"
+            },
+            {
+              "start": 5.064,
+              "end": 17.538,
+              "text": "以多为主音收尾的叫做 C 宫调式，中正典雅；把同一套五个音改以梭为主音中心，就化作明快奔放、极富中国北方民歌色彩的 G 徵调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-2.mp3",
+          "durationSec": 14.4,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.444,
+              "text": "现在进入中国五声 G 徵调式左手根音弹唱台！"
+            },
+            {
+              "start": 4.394,
+              "end": 14.342,
+              "text": "系统为你开启深沉的 G3 持续低音支柱，请你用右手自由即兴敲出六个五声音符，最后潇洒稳落在主音梭上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-3.mp3",
+          "durationSec": 11.95,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.279,
+              "text": "耳朵辨调大检验！"
+            },
+            {
+              "start": 2.229,
+              "end": 11.894,
+              "text": "接下来盲听一段以梭为最终归宿音的五声旋律，判断它属于温柔中正的 C 宫调式，还是明快爽朗的 G 徵调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-4.mp3",
+          "durationSec": 12.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.898,
+              "text": "来看林汐老师示范这首左手 G3 根音托底、右手 G 徵五声弹唱的四小节东方小品，感受同一套五声素材如何因主音切换焕发全新生命力！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep16/yunxi/beat-5.mp3",
+          "durationSec": 15.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.035,
+              "text": "太有东方韵味了！"
+            },
+            {
+              "start": 1.985,
+              "end": 7.823,
+              "text": "你已经打通中西大调、小调与五声宫徵四大调性听觉。"
+            },
+            {
+              "start": 7.822,
+              "end": 15.567,
+              "text": "下一课，我们冲刺央音附小低段硬核指标——三音跳进记忆与 c1 到 c2 跳进视唱！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

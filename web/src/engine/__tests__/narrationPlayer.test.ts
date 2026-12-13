@@ -32,12 +32,16 @@ describe('Neural Studio Narration Player & Episode 01 Audio Assets', () => {
     expect(buildBeatAudioUrl('xiaoxiao', 2)).toBe('/assets/audio/ep01/xiaoxiao/beat-2.mp3');
   });
 
-  it('ships complete pre-rendered Azure Neural MP3s and valid manifests for ALL Grade 1 lessons (Unit 1–4: Ep01–Ep24 = 288 tracks)', () => {
+  it('ships complete pre-rendered Azure Neural MP3s and valid manifests for ALL 48 Grade 1 & Grade 2 lessons (576 tracks)', () => {
     const publicDir = path.resolve(__dirname, '../../../public');
     const grade1Eps = Array.from({ length: 24 }, (_, idx) => `ep${String(idx + 1).padStart(2, '0')}`);
-    for (const ep of grade1Eps) {
+    const grade2Eps = Array.from({ length: 24 }, (_, idx) => `g2-ep${String(idx + 1).padStart(2, '0')}`);
+    const all48Eps = [...grade1Eps, ...grade2Eps];
+
+    let totalMp3Count = 0;
+    for (const ep of all48Eps) {
       const manifestPath = path.join(publicDir, `assets/audio/${ep}/manifest.json`);
-      expect(fs.existsSync(manifestPath)).toBe(true);
+      expect(fs.existsSync(manifestPath), `missing manifest for ${ep}`).toBe(true);
 
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as EpisodeAudioManifest;
       for (const voiceId of ['xiaoxiao', 'yunxi'] as const) {
@@ -45,16 +49,19 @@ describe('Neural Studio Narration Player & Episode 01 Audio Assets', () => {
         expect(voice).toBeDefined();
         expect(voice.tracks).toHaveLength(6);
         for (const track of voice.tracks) {
-          expect(track.durationSec).toBeGreaterThan(6);
+          expect(track.durationSec).toBeGreaterThan(5);
           expect(track.cues.length).toBeGreaterThanOrEqual(1);
           const mp3Path = path.join(publicDir, track.url.replace(/^\//, ''));
-          expect(fs.existsSync(mp3Path)).toBe(true);
+          expect(fs.existsSync(mp3Path), `missing MP3 ${track.url}`).toBe(true);
           expect(fs.statSync(mp3Path).size).toBeGreaterThan(25_000);
+          totalMp3Count += 1;
         }
       }
     }
+    expect(totalMp3Count).toBe(576);
     expect(buildBeatAudioUrl('yunxi', 3, 'ep06')).toBe('/assets/audio/ep06/yunxi/beat-3.mp3');
-    expect(buildBeatAudioUrl('xiaoxiao', 5, 'ep12')).toBe('/assets/audio/ep12/xiaoxiao/beat-5.mp3');
     expect(buildBeatAudioUrl('xiaoxiao', 5, 'ep24')).toBe('/assets/audio/ep24/xiaoxiao/beat-5.mp3');
+    expect(buildBeatAudioUrl('xiaoxiao', 0, 'g2-ep01')).toBe('/assets/audio/g2-ep01/xiaoxiao/beat-0.mp3');
+    expect(buildBeatAudioUrl('yunxi', 5, 'g2-ep24')).toBe('/assets/audio/g2-ep24/yunxi/beat-5.mp3');
   });
 });

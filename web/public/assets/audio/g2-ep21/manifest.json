@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u4-l21",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-0.mp3",
+          "durationSec": 22.63,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.185,
+              "text": "翻开任何一份原版古典总谱，左上角和音符下方都写满神秘的意大利文：Allegro、Andante、Crescendo、Ritardando！"
+            },
+            {
+              "start": 11.185,
+              "end": 17.279,
+              "text": "它们绝不是枯燥的英文单词，而是作曲家留下的声学物理指令！"
+            },
+            {
+              "start": 17.279,
+              "end": 22.565,
+              "text": "先盲听两段演奏：哪一段是轻快奔跑的快板 Allegro？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-1.mp3",
+          "durationSec": 22.2,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 22.135,
+              "text": "把四个艺考高频意大利指令和物理刻度绑定起来：Allegro 快板就像欢快小跑，每分钟一百二十拍以上；Andante 行板就像从容散步，每分钟七十六拍左右；Crescendo 是分贝稳步爬升的渐强，Ritardando 是像列车进站般优雅放缓的渐慢！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.09,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.529,
+              "text": "现在开启渐强与渐弱分贝实时控制包络台！"
+            },
+            {
+              "start": 4.479,
+              "end": 14.036,
+              "text": "试着用均匀稳定的气息或滑块推起一条平滑的 Crescendo 渐强弧线，再优雅地收拢成 Diminuendo 渐弱！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.693,
+              "text": "来一道全真乐理实听题！"
+            },
+            {
+              "start": 2.643,
+              "end": 12.838,
+              "text": "盲听下面这段尾声演奏：它的速度正在像列车缓缓靠站一样逐渐放慢，对应哪一个专业意大利表情术语？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.11,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.049,
+              "text": "来看林汐老师在同一条乐句里综合示范行板、渐强到高潮再优雅渐慢收束：感受专业音乐家如何把纸面上的意大利符号变成有血有肉的呼吸！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep21/xiaoxiao/beat-5.mp3",
+          "durationSec": 17.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.524,
+              "text": "恭喜攻克第二十一课！"
+            },
+            {
+              "start": 2.474,
+              "end": 8.841,
+              "text": "以后翻开任何原版 Urtext 总谱，这些意大利密码再也难不倒你！"
+            },
+            {
+              "start": 8.841,
+              "end": 17.552,
+              "text": "下一课，轮到你当小作曲家，亲手谱写一首带左手低音的二重奏并转入 AI 实时跟奏！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-0.mp3",
+          "durationSec": 21.74,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.888,
+              "text": "翻开任何一份原版古典总谱，左上角和音符下方都写满神秘的意大利文：Allegro、Andante、Crescendo、Ritardando！"
+            },
+            {
+              "start": 10.838,
+              "end": 16.637,
+              "text": "它们绝不是枯燥的英文单词，而是作曲家留下的声学物理指令！"
+            },
+            {
+              "start": 16.637,
+              "end": 21.676,
+              "text": "先盲听两段演奏：哪一段是轻快奔跑的快板 Allegro？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-1.mp3",
+          "durationSec": 20.28,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 20.203,
+              "text": "把四个艺考高频意大利指令和物理刻度绑定起来：Allegro 快板就像欢快小跑，每分钟一百二十拍以上；Andante 行板就像从容散步，每分钟七十六拍左右；Crescendo 是分贝稳步爬升的渐强，Ritardando 是像列车进站般优雅放缓的渐慢！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-2.mp3",
+          "durationSec": 12.86,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.89,
+              "text": "现在开启渐强与渐弱分贝实时控制包络台！"
+            },
+            {
+              "start": 3.84,
+              "end": 12.809,
+              "text": "试着用均匀稳定的气息或滑块推起一条平滑的 Crescendo 渐强弧线，再优雅地收拢成 Diminuendo 渐弱！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-3.mp3",
+          "durationSec": 11.57,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.55,
+              "text": "来一道全真乐理实听题！"
+            },
+            {
+              "start": 2.5,
+              "end": 11.508,
+              "text": "盲听下面这段尾声演奏：它的速度正在像列车缓缓靠站一样逐渐放慢，对应哪一个专业意大利表情术语？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-4.mp3",
+          "durationSec": 13.25,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.233,
+              "text": "来看林汐老师在同一条乐句里综合示范行板、渐强到高潮再优雅渐慢收束：感受专业音乐家如何把纸面上的意大利符号变成有血有肉的呼吸！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep21/yunxi/beat-5.mp3",
+          "durationSec": 17.28,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.524,
+              "text": "恭喜攻克第二十一课！"
+            },
+            {
+              "start": 2.474,
+              "end": 8.698,
+              "text": "以后翻开任何原版 Urtext 总谱，这些意大利密码再也难不倒你！"
+            },
+            {
+              "start": 8.698,
+              "end": 17.203,
+              "text": "下一课，轮到你当小作曲家，亲手谱写一首带左手低音的二重奏并转入 AI 实时跟奏！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

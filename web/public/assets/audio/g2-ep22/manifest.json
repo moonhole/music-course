@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u4-l22",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.4,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.055,
+              "text": "作曲并不是遥不可及的魔法，只要掌握了主音引力、节奏动机与低音支柱，八岁的你也能写出结构严谨的双声部小品！"
+            },
+            {
+              "start": 11.055,
+              "end": 20.326,
+              "text": "先听一段我们用 a 自然小调写出的四小节双声部小曲，感受主低音拉与属低音米托住旋律的呼吸！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.54,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 17.474,
+              "text": "记住小作曲家双声部黄金法则：第一小节从主音出发亮明调性，第二第三小节展开旋律起伏并配以下属或属低音制造张力，第四小节右手与左手共同稳稳落回主音画上完美句号！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-2.mp3",
+          "durationSec": 17.18,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.214,
+              "text": "现在进入双声部迷你作曲台！"
+            },
+            {
+              "start": 3.164,
+              "end": 17.109,
+              "text": "请你在 a 自然小调音池里谱写属于自己的四小节原创旋律，系统会自动为你匹配深沉优雅的左手低音进行，谱写完成立刻试听你的双声部处女作！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.74,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.329,
+              "text": "检验你的结构直觉！"
+            },
+            {
+              "start": 2.279,
+              "end": 12.67,
+              "text": "如果一首 a 自然小调小品在第 4 小节结尾停在悬空的米上、左手停在属音上，听起来像句号还是问号呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-4.mp3",
+          "durationSec": 15.29,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.474,
+              "text": "来看林汐老师示范如何把四小节小调旋律加上饱满的左手低音弹成音乐会安可小品！"
+            },
+            {
+              "start": 8.424,
+              "end": 15.234,
+              "text": "你还可以点击下方按钮直接去数字老师播放器开启 AI 实时逐音跟奏！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep22/xiaoxiao/beat-5.mp3",
+          "durationSec": 12.17,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.86,
+              "text": "太有成就感了！"
+            },
+            {
+              "start": 1.81,
+              "end": 6.237,
+              "text": "你已经正式拥有了自己的第一首双声部原创作品。"
+            },
+            {
+              "start": 6.237,
+              "end": 12.109,
+              "text": "下一课是二年级最硬核的实战演练——附小低段全真模拟考！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-0.mp3",
+          "durationSec": 18.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.192,
+              "text": "作曲并不是遥不可及的魔法，只要掌握了主音引力、节奏动机与低音支柱，八岁的你也能写出结构严谨的双声部小品！"
+            },
+            {
+              "start": 10.142,
+              "end": 18.853,
+              "text": "先听一段我们用 a 自然小调写出的四小节双声部小曲，感受主低音拉与属低音米托住旋律的呼吸！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-1.mp3",
+          "durationSec": 16.42,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.35,
+              "text": "记住小作曲家双声部黄金法则：第一小节从主音出发亮明调性，第二第三小节展开旋律起伏并配以下属或属低音制造张力，第四小节右手与左手共同稳稳落回主音画上完美句号！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-2.mp3",
+          "durationSec": 15.74,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.937,
+              "text": "现在进入双声部迷你作曲台！"
+            },
+            {
+              "start": 2.887,
+              "end": 15.671,
+              "text": "请你在 a 自然小调音池里谱写属于自己的四小节原创旋律，系统会自动为你匹配深沉优雅的左手低音进行，谱写完成立刻试听你的双声部处女作！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-3.mp3",
+          "durationSec": 11.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.202,
+              "text": "检验你的结构直觉！"
+            },
+            {
+              "start": 2.152,
+              "end": 11.907,
+              "text": "如果一首 a 自然小调小品在第 4 小节结尾停在悬空的米上、左手停在属音上，听起来像句号还是问号呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-4.mp3",
+          "durationSec": 14.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.834,
+              "text": "来看林汐老师示范如何把四小节小调旋律加上饱满的左手低音弹成音乐会安可小品！"
+            },
+            {
+              "start": 7.784,
+              "end": 14.562,
+              "text": "你还可以点击下方按钮直接去数字老师播放器开启 AI 实时逐音跟奏！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep22/yunxi/beat-5.mp3",
+          "durationSec": 11.83,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.841,
+              "text": "太有成就感了！"
+            },
+            {
+              "start": 1.791,
+              "end": 6.018,
+              "text": "你已经正式拥有了自己的第一首双声部原创作品。"
+            },
+            {
+              "start": 6.018,
+              "end": 11.753,
+              "text": "下一课是二年级最硬核的实战演练——附小低段全真模拟考！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

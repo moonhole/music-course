@@ -1,8 +1,10 @@
 import type { EmbeddedDemoPreset } from '../components/EmbeddedTeacherDemo';
-import type { EpisodeAudioKey, Grade1EpisodeKey } from '../engine/narrationPlayer';
+import type { EpisodeAudioKey } from '../engine/narrationPlayer';
 import type { StructuredLessonSpec } from '../modules/StructuredLessonStage';
 import { GRADE1_SEM2_LESSONS } from './grade1Sem2Lessons';
 import { UNIT2_LESSON_COURSES } from './grade1Unit2Scripts';
+import { GRADE2_SEM1_LESSONS } from './grade2Sem1Lessons';
+import { GRADE2_SEM2_LESSONS } from './grade2Sem2Lessons';
 
 export interface StoryBeatSpec {
   id: number;
@@ -416,14 +418,18 @@ export function structuredToCourseSpec(spec: StructuredLessonSpec): LessonCourse
 
 export const STRUCTURED_LESSONS: Partial<Record<EpisodeAudioKey, StructuredLessonSpec>> = {
   ...GRADE1_SEM2_LESSONS,
+  ...GRADE2_SEM1_LESSONS,
+  ...GRADE2_SEM2_LESSONS,
 };
 
-const GRADE1_SEM2_COURSES = Object.fromEntries(
-  Object.entries(GRADE1_SEM2_LESSONS).map(([k, spec]) => [k, structuredToCourseSpec(spec)]),
-) as Record<keyof typeof GRADE1_SEM2_LESSONS, LessonCourseSpec>;
+const ALL_STRUCTURED_COURSES = Object.fromEntries(
+  Object.entries(STRUCTURED_LESSONS).map(([k, spec]) => [k, structuredToCourseSpec(spec!)]),
+) as Record<
+  keyof typeof GRADE1_SEM2_LESSONS | keyof typeof GRADE2_SEM1_LESSONS | keyof typeof GRADE2_SEM2_LESSONS,
+  LessonCourseSpec
+>;
 
-export const LESSON_COURSES: Partial<Record<EpisodeAudioKey, LessonCourseSpec>> &
-  Record<Grade1EpisodeKey, LessonCourseSpec> = {
+export const LESSON_COURSES: Record<EpisodeAudioKey, LessonCourseSpec> = {
   ep01: {
     key: 'ep01',
     lessonNumber: 1,
@@ -473,7 +479,7 @@ export const LESSON_COURSES: Partial<Record<EpisodeAudioKey, LessonCourseSpec>> 
     beats: EP06_BEATS,
   },
   ...UNIT2_LESSON_COURSES,
-  ...GRADE1_SEM2_COURSES,
+  ...ALL_STRUCTURED_COURSES,
 };
 
 export function getLessonCourse(key: EpisodeAudioKey): LessonCourseSpec {

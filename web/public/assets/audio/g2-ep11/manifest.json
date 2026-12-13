@@ -1,0 +1,214 @@
+{
+  "episode": "g2-u2-l11",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.75,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.576,
+              "text": "在八度以内，还有一对极富歌唱性与深情张力的宽音程：大六度与小六度！"
+            },
+            {
+              "start": 7.526,
+              "end": 19.674,
+              "text": "先盲听下面两组六度双音：哪一组像清晨拉开窗帘般开阔明朗、频率比五比三的大六度，哪一组是带着淡淡哀愁的小六度？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-1.mp3",
+          "durationSec": 19.99,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.82,
+              "text": "记住大小六度的速算秘诀：大六度包含九个半音，比如多到拉，明亮抒情；小六度只有八个半音，比如米到高音多，包含两个天然半音，因此带着强烈的抒情叹息感！"
+            },
+            {
+              "start": 15.82,
+              "end": 19.922,
+              "text": "而且六度恰好是三度的上下倒影转位！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-2.mp3",
+          "durationSec": 17.66,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.373,
+              "text": "现在启动八度内全自然音程全景攻坚台！"
+            },
+            {
+              "start": 4.323,
+              "end": 17.604,
+              "text": "本关涵盖小二度、大二度、小三度、大三度、纯四度、纯五度、小六度、大六度与纯八度，展现你作为准专业苗子的硬核听觉分辨率！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.25,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.177,
+              "text": "在三角钢琴键床上亲手按响多到拉的大六度与米到高音多的小六度，感受宽跨度手指张力与耳朵里五比三、八比五和声共鸣的完美对应！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.11,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.036,
+              "text": "听林汐老师用连续六度双音示范经典古典旋律：大六度如暖阳流淌，小六度如微风叹息，正是它们赋予了莫扎特与肖邦动人心弦的歌唱灵魂！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep11/xiaoxiao/beat-5.mp3",
+          "durationSec": 13.1,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.652,
+              "text": "太震撼了！"
+            },
+            {
+              "start": 1.602,
+              "end": 5.404,
+              "text": "你已经集齐八度内全部核心自然音程！"
+            },
+            {
+              "start": 5.404,
+              "end": 13.034,
+              "text": "下一课是二年级上学期半期全真考核，准备好刷新你的双期进阶曲线档案吧！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-0.mp3",
+          "durationSec": 18.07,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.202,
+              "text": "在八度以内，还有一对极富歌唱性与深情张力的宽音程：大六度与小六度！"
+            },
+            {
+              "start": 7.152,
+              "end": 18.003,
+              "text": "先盲听下面两组六度双音：哪一组像清晨拉开窗帘般开阔明朗、频率比五比三的大六度，哪一组是带着淡淡哀愁的小六度？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-1.mp3",
+          "durationSec": 19.37,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.857,
+              "text": "记住大小六度的速算秘诀：大六度包含九个半音，比如多到拉，明亮抒情；小六度只有八个半音，比如米到高音多，包含两个天然半音，因此带着强烈的抒情叹息感！"
+            },
+            {
+              "start": 14.807,
+              "end": 19.304,
+              "text": "而且六度恰好是三度的上下倒影转位！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-2.mp3",
+          "durationSec": 16.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.135,
+              "text": "现在启动八度内全自然音程全景攻坚台！"
+            },
+            {
+              "start": 4.085,
+              "end": 16.649,
+              "text": "本关涵盖小二度、大二度、小三度、大三度、纯四度、纯五度、小六度、大六度与纯八度，展现你作为准专业苗子的硬核听觉分辨率！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-3.mp3",
+          "durationSec": 12.12,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.112,
+              "text": "在三角钢琴键床上亲手按响多到拉的大六度与米到高音多的小六度，感受宽跨度手指张力与耳朵里五比三、八比五和声共鸣的完美对应！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-4.mp3",
+          "durationSec": 13.51,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.504,
+              "text": "听林汐老师用连续六度双音示范经典古典旋律：大六度如暖阳流淌，小六度如微风叹息，正是它们赋予了莫扎特与肖邦动人心弦的歌唱灵魂！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep11/yunxi/beat-5.mp3",
+          "durationSec": 12.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.661,
+              "text": "太震撼了！"
+            },
+            {
+              "start": 1.611,
+              "end": 5.361,
+              "text": "你已经集齐八度内全部核心自然音程！"
+            },
+            {
+              "start": 5.361,
+              "end": 12.565,
+              "text": "下一课是二年级上学期半期全真考核，准备好刷新你的双期进阶曲线档案吧！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

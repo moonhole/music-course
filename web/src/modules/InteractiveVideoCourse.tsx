@@ -15,6 +15,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import rawGrade1 from '@data/grade1-lessons.json';
+import rawGrade2 from '@data/grade2-lessons.json';
 import { BrassPitchGauge } from '../components/BrassPitchGauge';
 import { EmbeddedTeacherDemo } from '../components/EmbeddedTeacherDemo';
 import { StaffNotation } from '../components/StaffNotation';
@@ -75,7 +76,8 @@ interface Grade1Syllabus {
   }>;
 }
 
-const syllabus = rawGrade1 as unknown as Grade1Syllabus;
+const syllabusG1 = rawGrade1 as unknown as Grade1Syllabus;
+const syllabusG2 = rawGrade2 as unknown as Grade1Syllabus;
 
 interface InteractiveVideoCourseProps {
   onCourseTelemetry?: (jndCents: number, radarPitchScore: number) => void;
@@ -92,16 +94,27 @@ interface InteractiveVideoCourseProps {
   }) => void;
 }
 
-const UNIT1_KEYS: EpisodeAudioKey[] = ['ep01', 'ep02', 'ep03', 'ep04', 'ep05', 'ep06'];
-const UNIT2_KEYS: Unit2LessonKey[] = ['ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12'];
-const UNIT3_KEYS: EpisodeAudioKey[] = ['ep13', 'ep14', 'ep15', 'ep16', 'ep17', 'ep18'];
-const UNIT4_KEYS: EpisodeAudioKey[] = ['ep19', 'ep20', 'ep21', 'ep22', 'ep23', 'ep24'];
+const G1_UNIT1_KEYS: EpisodeAudioKey[] = ['ep01', 'ep02', 'ep03', 'ep04', 'ep05', 'ep06'];
+const G1_UNIT2_KEYS: Unit2LessonKey[] = ['ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12'];
+const G1_UNIT3_KEYS: EpisodeAudioKey[] = ['ep13', 'ep14', 'ep15', 'ep16', 'ep17', 'ep18'];
+const G1_UNIT4_KEYS: EpisodeAudioKey[] = ['ep19', 'ep20', 'ep21', 'ep22', 'ep23', 'ep24'];
+const G2_UNIT1_KEYS: EpisodeAudioKey[] = ['g2-ep01', 'g2-ep02', 'g2-ep03', 'g2-ep04', 'g2-ep05', 'g2-ep06'];
+const G2_UNIT2_KEYS: EpisodeAudioKey[] = ['g2-ep07', 'g2-ep08', 'g2-ep09', 'g2-ep10', 'g2-ep11', 'g2-ep12'];
+const G2_UNIT3_KEYS: EpisodeAudioKey[] = ['g2-ep13', 'g2-ep14', 'g2-ep15', 'g2-ep16', 'g2-ep17', 'g2-ep18'];
+const G2_UNIT4_KEYS: EpisodeAudioKey[] = ['g2-ep19', 'g2-ep20', 'g2-ep21', 'g2-ep22', 'g2-ep23', 'g2-ep24'];
+
 const ALL_PLAYABLE_LESSONS: EpisodeAudioKey[] = [
-  ...UNIT1_KEYS,
-  ...UNIT2_KEYS,
-  ...UNIT3_KEYS,
-  ...UNIT4_KEYS,
+  ...G1_UNIT1_KEYS,
+  ...G1_UNIT2_KEYS,
+  ...G1_UNIT3_KEYS,
+  ...G1_UNIT4_KEYS,
+  ...G2_UNIT1_KEYS,
+  ...G2_UNIT2_KEYS,
+  ...G2_UNIT3_KEYS,
+  ...G2_UNIT4_KEYS,
 ];
+
+const UNIT2_KEYS = G1_UNIT2_KEYS;
 
 export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
   onCourseTelemetry,
@@ -172,6 +185,23 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
 
   const course = getLessonCourse(activeLesson);
   const beat = course.beats[beatIdx] ?? course.beats[0];
+  const isGrade2 = activeLesson.startsWith('g2-');
+  const activeSyllabus = isGrade2 ? syllabusG2 : syllabusG1;
+  const activeGradeUnits: Array<{ label: string; keys: EpisodeAudioKey[] }> = isGrade2
+    ? [
+        { label: '第一单元 · 01–06', keys: G2_UNIT1_KEYS },
+        { label: '第二单元 · 07–12', keys: G2_UNIT2_KEYS },
+        { label: '第三单元 · 13–18', keys: G2_UNIT3_KEYS },
+        { label: '第四单元 · 19–24', keys: G2_UNIT4_KEYS },
+      ]
+    : [
+        { label: '第一单元 · 01–06', keys: G1_UNIT1_KEYS },
+        { label: '第二单元 · 07–12', keys: G1_UNIT2_KEYS as EpisodeAudioKey[] },
+        { label: '第三单元 · 13–18', keys: G1_UNIT3_KEYS },
+        { label: '第四单元 · 19–24', keys: G1_UNIT4_KEYS },
+      ];
+  const activeUnitKeys =
+    activeGradeUnits.find((u) => u.keys.includes(activeLesson))?.keys ?? activeGradeUnits[0].keys;
 
   useEffect(() => {
     activeLessonRef.current = activeLesson;
@@ -810,20 +840,43 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Course Bar with Full Unit 1 (Ep01–Ep06) Switcher & Neural Persona Control */}
+      {/* Top Course Bar with Full Grade 1 & Grade 2 (48 Lessons) Switcher & Neural Persona Control */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#d4a853]/28 bg-[#17120e] px-5 py-4 shadow-[0_12px_32px_rgba(5,3,1,0.45)]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            {/* Unit Selector Pill (All 4 Grade 1 Units: L01–L24) */}
+            {/* Grade Switcher Pill (G1 24 Lessons | G2 24 Lessons) */}
+            <div className="inline-flex rounded-sm border border-[#d4a853]/75 bg-[#291b10] p-0.5 text-[11px] shadow">
+              <button
+                type="button"
+                onClick={() => {
+                  if (isGrade2) switchLesson('ep01', false);
+                }}
+                className={`cursor-pointer rounded-sm px-2.5 py-1 font-display font-bold transition ${
+                  !isGrade2
+                    ? 'bg-[#d4a853] text-[#17110c]'
+                    : 'text-[#e5dac9] hover:text-[#fff8ee]'
+                }`}
+              >
+                一年级 G1 · 24课
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!isGrade2) switchLesson('g2-ep01', false);
+                }}
+                className={`cursor-pointer rounded-sm px-2.5 py-1 font-display font-bold transition ${
+                  isGrade2
+                    ? 'bg-[#d4a853] text-[#17110c]'
+                    : 'text-[#e5dac9] hover:text-[#fff8ee]'
+                }`}
+              >
+                二年级 G2 · 24课
+              </button>
+            </div>
+
+            {/* Unit Selector Pill (All 4 Units of Active Grade) */}
             <div className="inline-flex flex-wrap rounded-sm border border-[#d4a853]/55 bg-[#201710] p-0.5 text-[11px]">
-              {(
-                [
-                  { label: '第一单元 · 01–06', keys: UNIT1_KEYS },
-                  { label: '第二单元 · 07–12', keys: UNIT2_KEYS as EpisodeAudioKey[] },
-                  { label: '第三单元 · 13–18', keys: UNIT3_KEYS },
-                  { label: '第四单元 · 19–24', keys: UNIT4_KEYS },
-                ] as const
-              ).map((u) => {
+              {activeGradeUnits.map((u) => {
                 const isUnitActive = u.keys.includes(activeLesson);
                 return (
                   <button
@@ -846,14 +899,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
 
             {/* Active Unit 6-Lesson Switcher */}
             <div className="inline-flex flex-wrap rounded-sm border border-[#d4a853]/40 bg-[#120e0b] p-0.5 text-[11px]">
-              {(UNIT1_KEYS.includes(activeLesson)
-                ? UNIT1_KEYS
-                : (UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson)
-                  ? (UNIT2_KEYS as EpisodeAudioKey[])
-                  : UNIT3_KEYS.includes(activeLesson)
-                    ? UNIT3_KEYS
-                    : UNIT4_KEYS
-              ).map((key) => {
+              {activeUnitKeys.map((key) => {
                 const item = getLessonCourse(key);
                 const isCur = activeLesson === key;
                 const isSavedDone = completedLessonKeys.includes(key);
@@ -877,7 +923,12 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
               })}
             </div>
           </div>
-          <h2 className="font-display text-xl font-bold text-[#f6efe2]">{course.title}</h2>
+          <h2 className="font-display text-xl font-bold text-[#f6efe2]">
+            <span className="mr-2 rounded-sm border border-[#d4a853]/40 bg-[#251b12] px-2 py-0.5 font-mono-num text-xs font-bold text-[#e4c686]">
+              {isGrade2 ? 'G2' : 'G1'}
+            </span>
+            {course.title}
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -924,28 +975,56 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/45 bg-[#221912] px-3.5 py-2 text-xs font-semibold text-[#f5eee2] hover:border-[#d4a853]"
           >
             <BookOpen className="h-3.5 w-3.5 text-[#d4a853]" />
-            {showAllLessons ? '收起 24 课时总课表' : '展开一年级 24 课时总课表'}
+            {showAllLessons
+              ? '收起 48 课时总课表'
+              : `展开${isGrade2 ? '二年级' : '一年级'} 24 课总课表（共 48 课）`}
           </button>
         </div>
       </div>
 
-      {/* Expandable 24-Lesson Grade 1 Curriculum Roadmap */}
+      {/* Expandable 48-Lesson Grade 1 & Grade 2 Curriculum Roadmap */}
       {showAllLessons && (
         <div className="urtext-sheet rounded-xl border border-[#c9b898] p-6 space-y-5 shadow-[0_14px_38px_rgba(6,3,1,0.5)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#2c221a] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2c221a] pb-3">
             <div>
               <div className="font-latin text-xs tracking-[0.22em] text-[#6d5943] uppercase">
-                Grade 1 · 24 Interactive Video Lessons
+                {isGrade2 ? 'Grade 2 · 24 Interactive Video Lessons' : 'Grade 1 · 24 Interactive Video Lessons'}
               </div>
-              <h3 className="font-display text-xl font-bold text-[#1d1713]">{syllabus.courseTitle}</h3>
+              <h3 className="font-display text-xl font-bold text-[#1d1713]">{activeSyllabus.courseTitle}</h3>
             </div>
-            <span className="text-xs font-semibold text-[#8f2026]">
-              {syllabus.ageRange} · {syllabus.lessonDurationMin} · 一年级上下学期全部 24 课（U1–U4）已 100% 开放实机互动
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-sm border border-[#8f5a12]/50 bg-[#f4ead7] p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isGrade2) switchLesson('ep01', false);
+                  }}
+                  className={`cursor-pointer rounded-sm px-3 py-1 font-bold ${
+                    !isGrade2 ? 'bg-[#8f2026] text-[#fff8ee]' : 'text-[#4a3a2a]'
+                  }`}
+                >
+                  一年级 G1 (24课)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isGrade2) switchLesson('g2-ep01', false);
+                  }}
+                  className={`cursor-pointer rounded-sm px-3 py-1 font-bold ${
+                    isGrade2 ? 'bg-[#8f2026] text-[#fff8ee]' : 'text-[#4a3a2a]'
+                  }`}
+                >
+                  二年级 G2 (24课)
+                </button>
+              </div>
+              <span className="text-xs font-semibold text-[#8f2026]">
+                {activeSyllabus.ageRange} · 一二年级全 48 课已 100% 开放实机互动
+              </span>
+            </div>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            {syllabus.units.map((unit) => (
+            {activeSyllabus.units.map((unit) => (
               <div key={unit.id} className="space-y-2.5 rounded-lg border border-[#d3c3a6] bg-[#faf4e8]/80 p-4">
                 <div className="flex items-baseline justify-between gap-2 border-b border-[#d6c7ac] pb-2">
                   <div className="font-display text-sm font-bold text-[#1d1713]">{unit.title}</div>
@@ -956,14 +1035,16 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
                   {unit.lessons.map((lesson) => {
                     const targetKey: EpisodeAudioKey | null =
                       lesson.number >= 1 && lesson.number <= 24
-                        ? (`ep${String(lesson.number).padStart(2, '0')}` as EpisodeAudioKey)
+                        ? (`${isGrade2 ? 'g2-' : ''}ep${String(lesson.number).padStart(2, '0')}` as EpisodeAudioKey)
                         : null;
                     const isCurrent = targetKey === activeLesson;
+                    const isCompleted = targetKey ? completedLessonKeys.includes(targetKey) : false;
                     return (
                       <div key={lesson.id} className="flex items-start justify-between gap-3 py-2 text-xs">
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 font-semibold text-[#1d1713]">
                             <span className="font-mono-num text-[#8f5a12]">
+                              {isCompleted ? '✓ ' : ''}
                               {String(lesson.number).padStart(2, '0')}
                             </span>
                             <span className="truncate">{lesson.title}</span>
@@ -1789,7 +1870,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
                 <div className="max-w-3xl space-y-1">
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
                     <span className="font-display font-bold text-[#d4a853]">
-                      [{VOICE_PERSONA_META.find((v) => v.id === voicePersona)?.shortName} · Azure Neural · 第 {String(course.lessonNumber).padStart(2, '0')} 课]
+                      [{VOICE_PERSONA_META.find((v) => v.id === voicePersona)?.shortName} · Azure Neural · {isGrade2 ? '二年级' : '一年级'}第 {String(course.lessonNumber).padStart(2, '0')} 课]
                     </span>
                     <span className="font-mono-num text-[#9e907f]">
                       {formatPlaybackTime(audioTimeSec)} /{' '}

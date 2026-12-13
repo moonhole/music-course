@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u2-l09",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.35,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.503,
+              "text": "一根横杠连起两个八分音符，是一拍切两半；如果顶部出现两根并排的平直符杠，把四个音符串成一排，那就是一拍切四份的十六分音符均分型！"
+            },
+            {
+              "start": 13.503,
+              "end": 20.287,
+              "text": "先听下面两段节奏：哪一段一拍里干脆利落地跑出了四个均匀的音点？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.35,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.896,
+              "text": "十六分均分型最大的敌人就是前紧后松或者跑偏抢拍。"
+            },
+            {
+              "start": 5.846,
+              "end": 17.291,
+              "text": "记住专业念法 Ti-ri-ti-ri，四个音颗粒分明、严格占满百分之二十五各四分之一拍，重音只轻轻落在第一个音上！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.27,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.389,
+              "text": "现在进入四小节十六分均分与附点切分综合听记台！"
+            },
+            {
+              "start": 5.339,
+              "end": 16.198,
+              "text": "本关汇聚四分、双八分、四十六分、附点与小切分，是二年级省统考核心节奏题型，竖起耳朵全神贯注！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.084,
+              "text": "考考你的眼力与音值组合法！"
+            },
+            {
+              "start": 3.034,
+              "end": 14.909,
+              "text": "在二四拍总谱里，四个十六分音符必须用双平直符杠连成一整拍，请找出下面完全符合专业出版规范的十六分拍点写法！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-4.mp3",
+          "durationSec": 13.49,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.411,
+              "text": "来看林汐老师在三角钢琴上示范颗粒感十足的十六分跑动：手指指尖独立站立、手腕平稳不晃动，四个音像珍珠滚落玉盘般均匀透亮！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep09/xiaoxiao/beat-5.mp3",
+          "durationSec": 16.54,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.277,
+              "text": "恭喜通关第九课！"
+            },
+            {
+              "start": 2.227,
+              "end": 10.131,
+              "text": "你已经拿下了二年级全部核心节奏武器：三四拍、附点、小切分与十六分均分。"
+            },
+            {
+              "start": 10.13,
+              "end": 16.471,
+              "text": "从下一课起，我们将开启八度内全自然音程的声学与数理大攻坚！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-0.mp3",
+          "durationSec": 18.58,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.266,
+              "text": "一根横杠连起两个八分音符，是一拍切两半；如果顶部出现两根并排的平直符杠，把四个音符串成一排，那就是一拍切四份的十六分音符均分型！"
+            },
+            {
+              "start": 12.216,
+              "end": 18.518,
+              "text": "先听下面两段节奏：哪一段一拍里干脆利落地跑出了四个均匀的音点？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-1.mp3",
+          "durationSec": 15.96,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.643,
+              "text": "十六分均分型最大的敌人就是前紧后松或者跑偏抢拍。"
+            },
+            {
+              "start": 5.593,
+              "end": 15.902,
+              "text": "记住专业念法 Ti-ri-ti-ri，四个音颗粒分明、严格占满百分之二十五各四分之一拍，重音只轻轻落在第一个音上！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-2.mp3",
+          "durationSec": 15.41,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.986,
+              "text": "现在进入四小节十六分均分与附点切分综合听记台！"
+            },
+            {
+              "start": 4.936,
+              "end": 15.348,
+              "text": "本关汇聚四分、双八分、四十六分、附点与小切分，是二年级省统考核心节奏题型，竖起耳朵全神贯注！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-3.mp3",
+          "durationSec": 14.18,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.872,
+              "text": "考考你的眼力与音值组合法！"
+            },
+            {
+              "start": 2.822,
+              "end": 14.111,
+              "text": "在二四拍总谱里，四个十六分音符必须用双平直符杠连成一整拍，请找出下面完全符合专业出版规范的十六分拍点写法！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-4.mp3",
+          "durationSec": 12.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.473,
+              "text": "来看林汐老师在三角钢琴上示范颗粒感十足的十六分跑动：手指指尖独立站立、手腕平稳不晃动，四个音像珍珠滚落玉盘般均匀透亮！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep09/yunxi/beat-5.mp3",
+          "durationSec": 15.07,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.035,
+              "text": "恭喜通关第九课！"
+            },
+            {
+              "start": 1.985,
+              "end": 9.317,
+              "text": "你已经拿下了二年级全部核心节奏武器：三四拍、附点、小切分与十六分均分。"
+            },
+            {
+              "start": 9.317,
+              "end": 15.013,
+              "text": "从下一课起，我们将开启八度内全自然音程的声学与数理大攻坚！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

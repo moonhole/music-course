@@ -737,7 +737,7 @@ export const ParallaxShowcase: React.FC<ParallaxShowcaseProps> = ({ onEnterLab }
             data-qa-text="s2-cta"
             className="cursor-pointer rounded-sm bg-[#1b140f] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-[#f5eee2] transition hover:bg-[#33261d]"
           >
-            试听一年级互动视频课
+            试听一二年级 48 节互动课
           </button>
           <button
             type="button"

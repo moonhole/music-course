@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u2-l08",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.42,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.357,
+              "text": "平时强拍总乖乖落在每一小节的第一拍，但如果有人突然把重音偷偷抢到了半拍之后的正中间，音乐立刻就会迸发出迷人的摇摆与弹性！"
+            },
+            {
+              "start": 12.357,
+              "end": 20.339,
+              "text": "先盲听下面两组两拍节奏：哪一组是中间最长最重、两头短促的小切分节奏？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-1.mp3",
+          "durationSec": 20.18,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.43,
+              "text": "记住小切分节奏的精确拆解：半拍八分音符、加一拍四分音符、再加半拍八分音符，合起来刚好两拍！"
+            },
+            {
+              "start": 10.43,
+              "end": 20.118,
+              "text": "用口诀念做短、长、短，Ti、Ta、Ti，重音大胆地推在正中间那个跨过拍点的四分音符上！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.06,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.568,
+              "text": "现在进入四小节小切分与附点综合听记台！"
+            },
+            {
+              "start": 4.518,
+              "end": 13.997,
+              "text": "仔细区分前长后短的附点四分与两头短中间长的小切分，把四小节考题一拍不差地还原在宣纸上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.097,
+              "text": "来一次考场高频陷阱排查！"
+            },
+            {
+              "start": 3.047,
+              "end": 12.409,
+              "text": "对比听下面两段新疆舞曲风切分旋律：哪一段稳稳把中间的长音拖满整拍，没有被重音带快抢拍？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.04,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.984,
+              "text": "来看林汐老师示范双手切分律动：左手像稳如泰山的机械钟表死守一二拍正点，右手灵巧地把重音切进拍点之间，感受纵横交错的张力美学！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep08/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.9,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.573,
+              "text": "太带感了！"
+            },
+            {
+              "start": 1.523,
+              "end": 4.882,
+              "text": "小切分节奏从此再也难不倒你。"
+            },
+            {
+              "start": 4.883,
+              "end": 14.844,
+              "text": "下一课，我们把一拍精准切分成四等份——迎来疾风骤雨般的十六分音符均分型与四小节综合大听写！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-0.mp3",
+          "durationSec": 18.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.849,
+              "text": "平时强拍总乖乖落在每一小节的第一拍，但如果有人突然把重音偷偷抢到了半拍之后的正中间，音乐立刻就会迸发出迷人的摇摆与弹性！"
+            },
+            {
+              "start": 10.799,
+              "end": 17.938,
+              "text": "先盲听下面两组两拍节奏：哪一组是中间最长最重、两头短促的小切分节奏？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-1.mp3",
+          "durationSec": 19.75,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.367,
+              "text": "记住小切分节奏的精确拆解：半拍八分音符、加一拍四分音符、再加半拍八分音符，合起来刚好两拍！"
+            },
+            {
+              "start": 9.317,
+              "end": 19.691,
+              "text": "用口诀念做短、长、短，Ti、Ta、Ti，重音大胆地推在正中间那个跨过拍点的四分音符上！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-2.mp3",
+          "durationSec": 13.66,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.199,
+              "text": "现在进入四小节小切分与附点综合听记台！"
+            },
+            {
+              "start": 4.149,
+              "end": 13.582,
+              "text": "仔细区分前长后短的附点四分与两头短中间长的小切分，把四小节考题一拍不差地还原在宣纸上！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-3.mp3",
+          "durationSec": 11.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.666,
+              "text": "来一次考场高频陷阱排查！"
+            },
+            {
+              "start": 2.616,
+              "end": 11.07,
+              "text": "对比听下面两段新疆舞曲风切分旋律：哪一段稳稳把中间的长音拖满整拍，没有被重音带快抢拍？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-4.mp3",
+          "durationSec": 13.66,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.632,
+              "text": "来看林汐老师示范双手切分律动：左手像稳如泰山的机械钟表死守一二拍正点，右手灵巧地把重音切进拍点之间，感受纵横交错的张力美学！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep08/yunxi/beat-5.mp3",
+          "durationSec": 14.21,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.622,
+              "text": "太带感了！"
+            },
+            {
+              "start": 1.572,
+              "end": 4.691,
+              "text": "小切分节奏从此再也难不倒你。"
+            },
+            {
+              "start": 4.691,
+              "end": 14.137,
+              "text": "下一课，我们把一拍精准切分成四等份——迎来疾风骤雨般的十六分音符均分型与四小节综合大听写！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

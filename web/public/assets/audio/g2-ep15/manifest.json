@@ -1,0 +1,204 @@
+{
+  "episode": "g2-u3-l15",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-0.mp3",
+          "durationSec": 17.81,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 17.747,
+              "text": "昨天我们在阳光明媚的 C 大调搭出了辉煌的一、四、五、一进行；今天全白键不动，把重心移到 a 自然小调，听听同样的一、四、五、一连接如何瞬间化作深邃迷人的暗夜叙事诗！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-1.mp3",
+          "durationSec": 13.97,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.919,
+              "text": "在 a 自然小调里，三大功能柱全都是温柔深沉的小三和弦：一级主和弦 Am，四级下属和弦 Dm，五级自然小属和弦 Em，最后再次收拢回 Am！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-2.mp3",
+          "durationSec": 15.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.847,
+              "text": "现在启动 a 自然小调一级、四级、五级、一级柱式和弦拼搭台！"
+            },
+            {
+              "start": 6.797,
+              "end": 15.547,
+              "text": "亲手依次构建 Am、Dm、Em、Am 四个原位小三和弦，听听它们首尾呼应的深情呼吸感！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.126,
+              "text": "来一次大小调和声进行盲听终极对决！"
+            },
+            {
+              "start": 4.076,
+              "end": 13.855,
+              "text": "听下面两段柱式和弦连接：哪一段是温暖明快的 C 大调进行，哪一段是深沉诗意的 a 自然小调进行？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-4.mp3",
+          "durationSec": 15.72,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.651,
+              "text": "来看林汐老师完整示范双手 a 自然小调一、四、五、一连接：左手低音拉、来、米、拉缓缓铺陈，右手小三和弦柔和沉静，如同一幅月下水墨夜景！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep15/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.16,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.394,
+              "text": "恭喜通关第十五课！"
+            },
+            {
+              "start": 2.344,
+              "end": 7.149,
+              "text": "你已经同时驾驭大调与小调两大基础和声引擎。"
+            },
+            {
+              "start": 7.148,
+              "end": 14.101,
+              "text": "下一课，我们回到东方古韵世界，揭开同音不同心的五声 G 徵调式魔法！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-0.mp3",
+          "durationSec": 17.5,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 17.486,
+              "text": "昨天我们在阳光明媚的 C 大调搭出了辉煌的一、四、五、一进行；今天全白键不动，把重心移到 a 自然小调，听听同样的一、四、五、一连接如何瞬间化作深邃迷人的暗夜叙事诗！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-1.mp3",
+          "durationSec": 13.32,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.31,
+              "text": "在 a 自然小调里，三大功能柱全都是温柔深沉的小三和弦：一级主和弦 Am，四级下属和弦 Dm，五级自然小属和弦 Em，最后再次收拢回 Am！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-2.mp3",
+          "durationSec": 15.5,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.596,
+              "text": "现在启动 a 自然小调一级、四级、五级、一级柱式和弦拼搭台！"
+            },
+            {
+              "start": 6.546,
+              "end": 15.438,
+              "text": "亲手依次构建 Am、Dm、Em、Am 四个原位小三和弦，听听它们首尾呼应的深情呼吸感！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-3.mp3",
+          "durationSec": 12.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.045,
+              "text": "来一次大小调和声进行盲听终极对决！"
+            },
+            {
+              "start": 3.995,
+              "end": 12.423,
+              "text": "听下面两段柱式和弦连接：哪一段是温暖明快的 C 大调进行，哪一段是深沉诗意的 a 自然小调进行？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-4.mp3",
+          "durationSec": 15.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.604,
+              "text": "来看林汐老师完整示范双手 a 自然小调一、四、五、一连接：左手低音拉、来、米、拉缓缓铺陈，右手小三和弦柔和沉静，如同一幅月下水墨夜景！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep15/yunxi/beat-5.mp3",
+          "durationSec": 13.58,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.266,
+              "text": "恭喜通关第十五课！"
+            },
+            {
+              "start": 2.216,
+              "end": 6.855,
+              "text": "你已经同时驾驭大调与小调两大基础和声引擎。"
+            },
+            {
+              "start": 6.856,
+              "end": 13.531,
+              "text": "下一课，我们回到东方古韵世界，揭开同音不同心的五声 G 徵调式魔法！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

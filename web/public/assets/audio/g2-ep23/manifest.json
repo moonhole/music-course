@@ -1,0 +1,244 @@
+{
+  "episode": "g2-u4-l23",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-0.mp3",
+          "durationSec": 23.11,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.451,
+              "text": "欢迎走进二年级附小低段全真模拟考场！"
+            },
+            {
+              "start": 4.401,
+              "end": 20.612,
+              "text": "本场模拟严格对齐央音与上音附小低段面试及省统考前瞻要求：涵盖三音跳进记忆、大小三和弦原位盲听、四小节附点切分听记与三四拍 c1 到 c2 无伴奏视唱！"
+            },
+            {
+              "start": 20.612,
+              "end": 23.06,
+              "text": "深呼吸，准备亮剑！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-1.mp3",
+          "durationSec": 10.63,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.761,
+              "text": "第一关：附小三音跳进记忆还原！"
+            },
+            {
+              "start": 3.711,
+              "end": 10.56,
+              "text": "全神贯注盲听每一组三音动机，用最快的速度在宣纸上精准复现！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-2.mp3",
+          "durationSec": 9.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.18,
+              "text": "第二关：大三和弦与小三和弦原位综合盲听！"
+            },
+            {
+              "start": 5.13,
+              "end": 9.544,
+              "text": "精准锁定每一个和弦的明暗色彩与三音位置！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-3.mp3",
+          "durationSec": 9.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.948,
+              "text": "第三关：二年级四小节附点与小切分进阶节奏听写！"
+            },
+            {
+              "start": 5.898,
+              "end": 9.544,
+              "text": "守住木鱼内心恒拍，零失误落笔！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-4.mp3",
+          "durationSec": 9.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.649,
+              "text": "第四关：三四拍 c1 到 c2 宽音域无伴奏终极视唱！"
+            },
+            {
+              "start": 5.599,
+              "end": 9.857,
+              "text": "边划三拍子边干净零滑音唱完整曲！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep23/xiaoxiao/beat-5.mp3",
+          "durationSec": 17.47,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.797,
+              "text": "全真模拟考圆满落幕！"
+            },
+            {
+              "start": 2.747,
+              "end": 7.382,
+              "text": "你用硬核数据证明了自己的专业音乐认知实力。"
+            },
+            {
+              "start": 7.383,
+              "end": 17.396,
+              "text": "下一课，我们一起步入二年级年度结业盛典，正式签发对标省统考百分之二十四的音乐认知晋级白皮书！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-0.mp3",
+          "durationSec": 21.07,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.341,
+              "text": "欢迎走进二年级附小低段全真模拟考场！"
+            },
+            {
+              "start": 4.291,
+              "end": 18.196,
+              "text": "本场模拟严格对齐央音与上音附小低段面试及省统考前瞻要求：涵盖三音跳进记忆、大小三和弦原位盲听、四小节附点切分听记与三四拍 c1 到 c2 无伴奏视唱！"
+            },
+            {
+              "start": 18.196,
+              "end": 21.018,
+              "text": "深呼吸，准备亮剑！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-1.mp3",
+          "durationSec": 10.68,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.71,
+              "text": "第一关：附小三音跳进记忆还原！"
+            },
+            {
+              "start": 3.66,
+              "end": 10.619,
+              "text": "全神贯注盲听每一组三音动机，用最快的速度在宣纸上精准复现！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-2.mp3",
+          "durationSec": 9.46,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.089,
+              "text": "第二关：大三和弦与小三和弦原位综合盲听！"
+            },
+            {
+              "start": 5.039,
+              "end": 9.395,
+              "text": "精准锁定每一个和弦的明暗色彩与三音位置！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-3.mp3",
+          "durationSec": 9.38,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.488,
+              "text": "第三关：二年级四小节附点与小切分进阶节奏听写！"
+            },
+            {
+              "start": 5.438,
+              "end": 9.317,
+              "text": "守住木鱼内心恒拍，零失误落笔！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-4.mp3",
+          "durationSec": 9.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.643,
+              "text": "第四关：三四拍 c1 到 c2 宽音域无伴奏终极视唱！"
+            },
+            {
+              "start": 5.593,
+              "end": 9.923,
+              "text": "边划三拍子边干净零滑音唱完整曲！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep23/yunxi/beat-5.mp3",
+          "durationSec": 16.9,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.859,
+              "text": "全真模拟考圆满落幕！"
+            },
+            {
+              "start": 2.809,
+              "end": 7.384,
+              "text": "你用硬核数据证明了自己的专业音乐认知实力。"
+            },
+            {
+              "start": 7.384,
+              "end": 16.83,
+              "text": "下一课，我们一起步入二年级年度结业盛典，正式签发对标省统考百分之二十四的音乐认知晋级白皮书！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

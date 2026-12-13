@@ -1,0 +1,214 @@
+{
+  "episode": "g2-u1-l05",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.42,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.622,
+              "text": "二年级附小考纲核心指标之一，就是边划三四拍三角形、边无伴奏唱准 c1 到 c2 宽音域旋律！"
+            },
+            {
+              "start": 9.622,
+              "end": 19.336,
+              "text": "先听下面这段含主和弦分解小跳的圆舞曲示范：注意每小节第一拍的自然重音与高音 c2 的气息托举！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.38,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 17.318,
+              "text": "记住三四拍高音跳进视唱三大要诀：第一，第一拍重音轻落不砸嗓；第二，唱到高音 c2 前提前深吸气抬高软腭；第三，附点二分音符必须划满一二三整整三拍再收尾！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.144,
+              "text": "现在正式进入三四拍 c1 到 c2 无伴奏圆舞曲视唱监测台！"
+            },
+            {
+              "start": 6.094,
+              "end": 16.745,
+              "text": "系统只给一声标准中央多基准音，请你边划三拍子边干净唱完四小节旋律，接受 AI 音准红铅笔检验！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.698,
+              "text": "在宣纸红铅笔谱面上复盘刚才的三四拍视唱！"
+            },
+            {
+              "start": 4.648,
+              "end": 12.63,
+              "text": "重点检查高音 c2 是否偏低，以及每小节结尾三拍长音有没有提前偷懒断气。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-4.mp3",
+          "durationSec": 11.45,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.393,
+              "text": "跟着林汐老师的三角钢琴三四拍示范复核一遍：听左手圆舞曲低音如何托住右手 c1 到 c2 的分解主和弦优美弧线！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep05/xiaoxiao/beat-5.mp3",
+          "durationSec": 15.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.469,
+              "text": "了不起！"
+            },
+            {
+              "start": 1.419,
+              "end": 8.333,
+              "text": "你已经拿下二年级第一个里程碑：三四拍 c1 到 c2 全八度无伴奏视唱。"
+            },
+            {
+              "start": 8.333,
+              "end": 15.091,
+              "text": "下一课是第一单元阶段声学体检，检验你的大谱表与三拍子真功夫！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-0.mp3",
+          "durationSec": 17.38,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.478,
+              "text": "二年级附小考纲核心指标之一，就是边划三四拍三角形、边无伴奏唱准 c1 到 c2 宽音域旋律！"
+            },
+            {
+              "start": 8.428,
+              "end": 17.32,
+              "text": "先听下面这段含主和弦分解小跳的圆舞曲示范：注意每小节第一拍的自然重音与高音 c2 的气息托举！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-1.mp3",
+          "durationSec": 16.03,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.016,
+              "text": "记住三四拍高音跳进视唱三大要诀：第一，第一拍重音轻落不砸嗓；第二，唱到高音 c2 前提前深吸气抬高软腭；第三，附点二分音符必须划满一二三整整三拍再收尾！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-2.mp3",
+          "durationSec": 16.15,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.965,
+              "text": "现在正式进入三四拍 c1 到 c2 无伴奏圆舞曲视唱监测台！"
+            },
+            {
+              "start": 5.915,
+              "end": 16.083,
+              "text": "系统只给一声标准中央多基准音，请你边划三拍子边干净唱完四小节旋律，接受 AI 音准红铅笔检验！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-3.mp3",
+          "durationSec": 12.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.509,
+              "text": "在宣纸红铅笔谱面上复盘刚才的三四拍视唱！"
+            },
+            {
+              "start": 4.459,
+              "end": 12.088,
+              "text": "重点检查高音 c2 是否偏低，以及每小节结尾三拍长音有没有提前偷懒断气。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-4.mp3",
+          "durationSec": 10.3,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.295,
+              "text": "跟着林汐老师的三角钢琴三四拍示范复核一遍：听左手圆舞曲低音如何托住右手 c1 到 c2 的分解主和弦优美弧线！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep05/yunxi/beat-5.mp3",
+          "durationSec": 13.9,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.558,
+              "text": "了不起！"
+            },
+            {
+              "start": 1.508,
+              "end": 7.719,
+              "text": "你已经拿下二年级第一个里程碑：三四拍 c1 到 c2 全八度无伴奏视唱。"
+            },
+            {
+              "start": 7.719,
+              "end": 13.827,
+              "text": "下一课是第一单元阶段声学体检，检验你的大谱表与三拍子真功夫！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

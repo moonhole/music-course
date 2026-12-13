@@ -1,0 +1,224 @@
+{
+  "episode": "g2-u1-l03",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.22,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.359,
+              "text": "如果二四拍像士兵迈着整齐的左右步伐，四四拍像庄严的四柱大厅，那三四拍就像在金色大厅旋转的圆舞曲：强、弱、弱，蹦嚓嚓！"
+            },
+            {
+              "start": 13.359,
+              "end": 19.166,
+              "text": "先盲听下面两段钢琴伴奏：哪一段是三四拍圆舞曲律动？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-1.mp3",
+          "durationSec": 21.62,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.534,
+              "text": "在三四拍里，全音符四拍太大装不进一小节，二分音符两拍又少了一拍，于是音乐家发明了附点魔法！"
+            },
+            {
+              "start": 10.534,
+              "end": 21.537,
+              "text": "在音符右边点一颗小圆点，就代表增加它自身时值的一半：二分音符两拍加上一半一拍，正好拖满整整三拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.54,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.839,
+              "text": "现在进入三四拍圆舞曲节奏听记台！"
+            },
+            {
+              "start": 3.789,
+              "end": 14.466,
+              "text": "每小节有三拍，先听三声木鱼预备拍，再把四分音符、双八分均分与四分休止精准填进六拍宣纸格子！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-3.mp3",
+          "durationSec": 16.87,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.985,
+              "text": "接着来检验三四拍三角形划拍法与长音控制！"
+            },
+            {
+              "start": 4.935,
+              "end": 16.797,
+              "text": "右手向下画第一强拍、向右画第二弱拍、斜向上收回第三弱拍，听听下面哪一小节的附点二分音符稳稳拖满了整整三拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-4.mp3",
+          "durationSec": 12.82,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.747,
+              "text": "看林汐老师在三角钢琴上示范三四拍圆舞曲：左手第一拍浑厚落底，第二第三拍轻巧托起，右手拉出如丝绸般旋转的三拍旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep03/xiaoxiao/beat-5.mp3",
+          "durationSec": 13.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.264,
+              "text": "恭喜通过第三课！"
+            },
+            {
+              "start": 2.214,
+              "end": 7.487,
+              "text": "你已经掌握三四拍强弱弱律动与附点二分数学法则。"
+            },
+            {
+              "start": 7.487,
+              "end": 13.867,
+              "text": "下一课，我们要推开一扇充满月光与诗意的新大门——a 自然小调！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-0.mp3",
+          "durationSec": 18.82,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.491,
+              "text": "如果二四拍像士兵迈着整齐的左右步伐，四四拍像庄严的四柱大厅，那三四拍就像在金色大厅旋转的圆舞曲：强、弱、弱，蹦嚓嚓！"
+            },
+            {
+              "start": 13.441,
+              "end": 18.763,
+              "text": "先盲听下面两段钢琴伴奏：哪一段是三四拍圆舞曲律动？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-1.mp3",
+          "durationSec": 19.73,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.87,
+              "text": "在三四拍里，全音符四拍太大装不进一小节，二分音符两拍又少了一拍，于是音乐家发明了附点魔法！"
+            },
+            {
+              "start": 9.82,
+              "end": 19.665,
+              "text": "在音符右边点一颗小圆点，就代表增加它自身时值的一半：二分音符两拍加上一半一拍，正好拖满整整三拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-2.mp3",
+          "durationSec": 13.56,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.529,
+              "text": "现在进入三四拍圆舞曲节奏听记台！"
+            },
+            {
+              "start": 3.479,
+              "end": 13.505,
+              "text": "每小节有三拍，先听三声木鱼预备拍，再把四分音符、双八分均分与四分休止精准填进六拍宣纸格子！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-3.mp3",
+          "durationSec": 15.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.779,
+              "text": "接着来检验三四拍三角形划拍法与长音控制！"
+            },
+            {
+              "start": 4.729,
+              "end": 15.837,
+              "text": "右手向下画第一强拍、向右画第二弱拍、斜向上收回第三弱拍，听听下面哪一小节的附点二分音符稳稳拖满了整整三拍！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-4.mp3",
+          "durationSec": 12.07,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.06,
+              "text": "看林汐老师在三角钢琴上示范三四拍圆舞曲：左手第一拍浑厚落底，第二第三拍轻巧托起，右手拉出如丝绸般旋转的三拍旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep03/yunxi/beat-5.mp3",
+          "durationSec": 13.56,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.022,
+              "text": "恭喜通过第三课！"
+            },
+            {
+              "start": 1.972,
+              "end": 6.959,
+              "text": "你已经掌握三四拍强弱弱律动与附点二分数学法则。"
+            },
+            {
+              "start": 6.959,
+              "end": 13.505,
+              "text": "下一课，我们要推开一扇充满月光与诗意的新大门——a 自然小调！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

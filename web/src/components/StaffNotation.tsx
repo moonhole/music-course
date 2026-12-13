@@ -14,6 +14,7 @@ export interface StaffNoteItem {
 
 interface StaffNotationProps {
   notes: StaffNoteItem[];
+  clef?: 'treble' | 'bass';
   keySignature?: number; // positive = sharps, negative = flats
   timeSignature?: [number, number];
   activeIndex?: number | null;
@@ -39,12 +40,20 @@ const PC_TO_FLAT_DIATONIC: Array<[number, '' | '#' | 'b']> = [
 const SHARP_LETTER_ORDER = [3, 0, 4, 1, 5]; // F, C, G, D, A
 const FLAT_LETTER_ORDER = [6, 2, 5, 1, 4];  // B, E, A, D, G
 
-function midiToStaffPosition(midi: number, keySig: number): { stepFromE4: number; accidentalSymbol: string } {
+function midiToStaffPosition(
+  midi: number,
+  keySig: number,
+  clef: 'treble' | 'bass' = 'treble',
+): { stepFromE4: number; accidentalSymbol: string } {
   const preferFlats = keySig < 0;
   const pc = ((Math.round(midi) % 12) + 12) % 12;
   const octave = Math.floor(Math.round(midi) / 12) - 1;
   const [letterIdx, rawAcc] = (preferFlats ? PC_TO_FLAT_DIATONIC : PC_TO_SHARP_DIATONIC)[pc];
-  const stepFromE4 = (octave - 4) * 7 + (letterIdx - 2);
+  // Treble bottom line = E4 (oct 4, letter 2); Bass bottom line = G2 (oct 2, letter 4)
+  const stepFromE4 =
+    clef === 'bass'
+      ? (octave - 2) * 7 + (letterIdx - 4)
+      : (octave - 4) * 7 + (letterIdx - 2);
 
   let keyAcc: '' | '#' | 'b' = '';
   if (keySig > 0 && SHARP_LETTER_ORDER.slice(0, keySig).includes(letterIdx)) {
@@ -69,6 +78,7 @@ function midiToStaffPosition(midi: number, keySig: number): { stepFromE4: number
  */
 export const StaffNotation: React.FC<StaffNotationProps> = ({
   notes,
+  clef = 'treble',
   keySignature = 0,
   timeSignature = [4, 4],
   activeIndex = null,
@@ -138,16 +148,32 @@ export const StaffNotation: React.FC<StaffNotationProps> = ({
         <line x1={svgWidth - 25} x2={svgWidth - 25} y1={stepToY(8)} y2={stepToY(0)} stroke="#2a211a" strokeWidth={1.15} />
         <line x1={svgWidth - 18} x2={svgWidth - 18} y1={stepToY(8)} y2={stepToY(0)} stroke="#1d1713" strokeWidth={3.6} />
 
-        {/* Engraved Treble Clef */}
-        <text
-          x={22}
-          y={stepToY(1.15)}
-          fontSize="60"
-          fill="#1d1713"
-          fontFamily="Bravura, 'Apple Symbols', 'Segoe UI Symbol', serif"
-        >
-          𝄞
-        </text>
+        {/* Engraved Clef (Treble G-Clef or Vector Bass F-Clef) */}
+        {clef === 'bass' ? (
+          <g fill="#1d1713" stroke="#1d1713">
+            {/* F3 anchor ball on 4th line (step 6) + calligraphic sweeping ear down to line 1 */}
+            <circle cx={31} cy={stepToY(6)} r={4.2} stroke="none" />
+            <path
+              d={`M 30 ${stepToY(6)} C 29 ${stepToY(8.3)}, 46 ${stepToY(8.4)}, 46 ${stepToY(5.6)} C 46 ${stepToY(2.8)}, 36 ${stepToY(1.1)}, 24 ${stepToY(-0.2)}`}
+              fill="none"
+              strokeWidth={3.1}
+              strokeLinecap="round"
+            />
+            {/* Iconic Bass Clef dual dots straddling 4th line (F3) */}
+            <circle cx={52.5} cy={stepToY(7)} r={2.3} stroke="none" />
+            <circle cx={52.5} cy={stepToY(5)} r={2.3} stroke="none" />
+          </g>
+        ) : (
+          <text
+            x={22}
+            y={stepToY(1.15)}
+            fontSize="60"
+            fill="#1d1713"
+            fontFamily="Bravura, 'Apple Symbols', 'Segoe UI Symbol', serif"
+          >
+            𝄞
+          </text>
+        )}
 
         {/* Key Signature */}
         {keySignature > 0 &&
@@ -190,7 +216,7 @@ export const StaffNotation: React.FC<StaffNotationProps> = ({
         {/* Notes, barlines, conservatory red-pencil annotations */}
         {notes.map((note, idx) => {
           const x = leftMargin + idx * noteSpacing + 14;
-          const { stepFromE4, accidentalSymbol } = midiToStaffPosition(note.midi, keySignature);
+          const { stepFromE4, accidentalSymbol } = midiToStaffPosition(note.midi, keySignature, clef);
           const y = stepToY(stepFromE4);
           const ink = getNoteInk(note, idx);
           const isHalf = note.beats >= 2;

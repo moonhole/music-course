@@ -1,0 +1,244 @@
+{
+  "episode": "g2-u2-l12",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.5,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.633,
+              "text": "欢迎来到二年级上学期半期综合考核现场！"
+            },
+            {
+              "start": 4.583,
+              "end": 14.101,
+              "text": "整整十二周的硬核打磨，你从大谱表、三四拍一路攻克到附点、切分、十六分与全自然音程。"
+            },
+            {
+              "start": 14.102,
+              "end": 20.417,
+              "text": "今天通过四站半期机考，签发你的二年级上学期双期进阶档案！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-1.mp3",
+          "durationSec": 13.39,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.191,
+              "text": "第一关：八度内全自然音程盲听大考！"
+            },
+            {
+              "start": 4.141,
+              "end": 13.334,
+              "text": "涵盖大小二三六度与纯四五八度，在钢琴与小提琴真声中沉着判断，检验你的听觉精准度！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-2.mp3",
+          "durationSec": 11.45,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.165,
+              "text": "第二关：四小节进阶节奏听记考核！"
+            },
+            {
+              "start": 4.115,
+              "end": 11.381,
+              "text": "完整融合附点四分、小切分与十六分均分型，听准预备拍，沉稳落笔！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-3.mp3",
+          "durationSec": 9.55,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.659,
+              "text": "第三关：c1 到 c2 宽音域三秒极速闪卡！"
+            },
+            {
+              "start": 4.609,
+              "end": 9.492,
+              "text": "用最快的固定调条件反射拿下全八度识谱满分！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-4.mp3",
+          "durationSec": 10.85,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.441,
+              "text": "第四关：三四拍 c1 到 c2 无伴奏半期终极视唱！"
+            },
+            {
+              "start": 5.391,
+              "end": 10.795,
+              "text": "稳定划拍，干脆零滑音起音，展示你半年的惊人蜕变！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep12/xiaoxiao/beat-5.mp3",
+          "durationSec": 19.22,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.685,
+              "text": "二年级上学期半期综合评测全部圆满收官！"
+            },
+            {
+              "start": 4.635,
+              "end": 9.088,
+              "text": "你的《G2 上学期双期进阶档案》已经正式封存。"
+            },
+            {
+              "start": 9.089,
+              "end": 19.154,
+              "text": "下学期第三单元，我们将踏入立体和声殿堂——亲手搭建大小三和弦与 I、IV、V、I 功能进行！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-0.mp3",
+          "durationSec": 19.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.483,
+              "text": "欢迎来到二年级上学期半期综合考核现场！"
+            },
+            {
+              "start": 4.433,
+              "end": 13.66,
+              "text": "整整十二周的硬核打磨，你从大谱表、三四拍一路攻克到附点、切分、十六分与全自然音程。"
+            },
+            {
+              "start": 13.66,
+              "end": 19.73,
+              "text": "今天通过四站半期机考，签发你的二年级上学期双期进阶档案！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-1.mp3",
+          "durationSec": 12.89,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.096,
+              "text": "第一关：八度内全自然音程盲听大考！"
+            },
+            {
+              "start": 4.046,
+              "end": 12.835,
+              "text": "涵盖大小二三六度与纯四五八度，在钢琴与小提琴真声中沉着判断，检验你的听觉精准度！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-2.mp3",
+          "durationSec": 10.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.032,
+              "text": "第二关：四小节进阶节奏听记考核！"
+            },
+            {
+              "start": 3.982,
+              "end": 10.863,
+              "text": "完整融合附点四分、小切分与十六分均分型，听准预备拍，沉稳落笔！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-3.mp3",
+          "durationSec": 9.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.599,
+              "text": "第三关：c1 到 c2 宽音域三秒极速闪卡！"
+            },
+            {
+              "start": 4.549,
+              "end": 9.858,
+              "text": "用最快的固定调条件反射拿下全八度识谱满分！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-4.mp3",
+          "durationSec": 10.66,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.089,
+              "text": "第四关：三四拍 c1 到 c2 无伴奏半期终极视唱！"
+            },
+            {
+              "start": 5.039,
+              "end": 10.606,
+              "text": "稳定划拍，干脆零滑音起音，展示你半年的惊人蜕变！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep12/yunxi/beat-5.mp3",
+          "durationSec": 19.49,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.573,
+              "text": "二年级上学期半期综合评测全部圆满收官！"
+            },
+            {
+              "start": 4.523,
+              "end": 9.111,
+              "text": "你的《G2 上学期双期进阶档案》已经正式封存。"
+            },
+            {
+              "start": 9.111,
+              "end": 19.42,
+              "text": "下学期第三单元，我们将踏入立体和声殿堂——亲手搭建大小三和弦与 I、IV、V、I 功能进行！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

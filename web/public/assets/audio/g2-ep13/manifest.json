@@ -1,0 +1,254 @@
+{
+  "episode": "g2-u3-l13",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-0.mp3",
+          "durationSec": 22.61,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.657,
+              "text": "欢迎进入二年级下学期第三单元！"
+            },
+            {
+              "start": 3.607,
+              "end": 8.88,
+              "text": "从今天起，音乐从两条线正式立体成一座和声大厦！"
+            },
+            {
+              "start": 8.88,
+              "end": 13.568,
+              "text": "三个隔线叠罗汉的音同时敲响，就叫三和弦。"
+            },
+            {
+              "start": 13.568,
+              "end": 22.552,
+              "text": "先盲听下面两个原位三和弦：哪一个像清晨阳光般明朗辉煌，哪一个像秋夜微风般深沉忧郁？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-1.mp3",
+          "durationSec": 24.31,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.542,
+              "text": "揭开三和弦色彩的神奇开关——中间的三音！"
+            },
+            {
+              "start": 4.492,
+              "end": 18.802,
+              "text": "大三和弦底层是大三度四个半音、上层是小三度三个半音，上下合起来稳稳框住一个纯五度；小三和弦正好反过来，底下小三度、上面大三度。"
+            },
+            {
+              "start": 18.802,
+              "end": 24.245,
+              "text": "只要把中间三音悄悄降下半个音，阳光立刻化作月光！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.75,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.128,
+              "text": "现在开启大三和弦与小三和弦原位盲听实验台！"
+            },
+            {
+              "start": 5.078,
+              "end": 16.68,
+              "text": "系统将随机奏响 C、F、G、Dm、Em、Am 六个自然三和弦，请你凭借色彩直觉与三音位置一一精准判别！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.76,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.157,
+              "text": "在三角钢琴键盘上亲手敲响 C 大三和弦与 a 小三和弦！"
+            },
+            {
+              "start": 6.107,
+              "end": 14.688,
+              "text": "注意把一、三、五指同时稳稳按到底，听清三个琴键合成一个完整音响柱的立体共振！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-4.mp3",
+          "durationSec": 15.82,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.755,
+              "text": "来看林汐老师同屏示范大小三和弦色彩对比：右手同步落下柱式和弦，左手轻托根音低音，感受和声如何像画家的调色盘一样瞬间改变整首乐曲的冷暖色调！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep13/xiaoxiao/beat-5.mp3",
+          "durationSec": 17.54,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.459,
+              "text": "恭喜拿下第十三课！"
+            },
+            {
+              "start": 2.409,
+              "end": 8.216,
+              "text": "你已经能一耳朵听辨大小三和弦并找到决定冷暖的三音开关。"
+            },
+            {
+              "start": 8.216,
+              "end": 17.487,
+              "text": "下一课，我们将把三个柱式和弦连成音乐世界最伟大的引擎——C 大调一、四、五、一进行！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-0.mp3",
+          "durationSec": 21.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.491,
+              "text": "欢迎进入二年级下学期第三单元！"
+            },
+            {
+              "start": 3.441,
+              "end": 8.66,
+              "text": "从今天起，音乐从两条线正式立体成一座和声大厦！"
+            },
+            {
+              "start": 8.66,
+              "end": 13.261,
+              "text": "三个隔线叠罗汉的音同时敲响，就叫三和弦。"
+            },
+            {
+              "start": 13.26,
+              "end": 21.533,
+              "text": "先盲听下面两个原位三和弦：哪一个像清晨阳光般明朗辉煌，哪一个像秋夜微风般深沉忧郁？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-1.mp3",
+          "durationSec": 23.47,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.38,
+              "text": "揭开三和弦色彩的神奇开关——中间的三音！"
+            },
+            {
+              "start": 4.33,
+              "end": 17.771,
+              "text": "大三和弦底层是大三度四个半音、上层是小三度三个半音，上下合起来稳稳框住一个纯五度；小三和弦正好反过来，底下小三度、上面大三度。"
+            },
+            {
+              "start": 17.771,
+              "end": 23.415,
+              "text": "只要把中间三音悄悄降下半个音，阳光立刻化作月光！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-2.mp3",
+          "durationSec": 17.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.973,
+              "text": "现在开启大三和弦与小三和弦原位盲听实验台！"
+            },
+            {
+              "start": 4.923,
+              "end": 17.075,
+              "text": "系统将随机奏响 C、F、G、Dm、Em、Am 六个自然三和弦，请你凭借色彩直觉与三音位置一一精准判别！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-3.mp3",
+          "durationSec": 14.52,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.527,
+              "text": "在三角钢琴键盘上亲手敲响 C 大三和弦与 a 小三和弦！"
+            },
+            {
+              "start": 5.477,
+              "end": 14.459,
+              "text": "注意把一、三、五指同时稳稳按到底，听清三个琴键合成一个完整音响柱的立体共振！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-4.mp3",
+          "durationSec": 14.57,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.547,
+              "text": "来看林汐老师同屏示范大小三和弦色彩对比：右手同步落下柱式和弦，左手轻托根音低音，感受和声如何像画家的调色盘一样瞬间改变整首乐曲的冷暖色调！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep13/yunxi/beat-5.mp3",
+          "durationSec": 16.78,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.151,
+              "text": "恭喜拿下第十三课！"
+            },
+            {
+              "start": 2.101,
+              "end": 7.449,
+              "text": "你已经能一耳朵听辨大小三和弦并找到决定冷暖的三音开关。"
+            },
+            {
+              "start": 7.448,
+              "end": 16.701,
+              "text": "下一课，我们将把三个柱式和弦连成音乐世界最伟大的引擎——C 大调一、四、五、一进行！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

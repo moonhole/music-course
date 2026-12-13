@@ -38,8 +38,8 @@ import type { StudentTelemetry } from './types/curriculum';
 const TABS: Array<{ id: LabTargetTab; label: string; shortDesc: string; icon: React.ReactNode }> = [
   {
     id: 'course',
-    label: '一年级互动课',
-    shortDesc: '上学期 01–12 课全开放',
+    label: '一二年级互动课',
+    shortDesc: 'G1–G2 共 48 课全开放',
     icon: <Clapperboard className="h-4 w-4" />,
   },
   {

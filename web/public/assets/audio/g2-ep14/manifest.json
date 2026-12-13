@@ -1,0 +1,214 @@
+{
+  "episode": "g2-u3-l14",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-0.mp3",
+          "durationSec": 21.12,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.464,
+              "text": "如果单个三和弦是一块精致的积木，那把主和弦、下属和弦、属和弦连起来，就构成了一座完整的音乐故事：出发、远行、悬念、回家！"
+            },
+            {
+              "start": 13.464,
+              "end": 21.042,
+              "text": "先听下面这段 C 大调和弦进行，感受最后落回主和弦瞬间的踏实圆满感！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-1.mp3",
+          "durationSec": 16.7,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.628,
+              "text": "记住 C 大调的三大和声支柱：一级主和弦 C 是温暖的家，四级下属和弦 F 是走出家门的开阔田野，五级属和弦 G 带着强烈的牵引张力，把我们稳稳送回一级主和弦 C！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-2.mp3",
+          "durationSec": 17.45,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.599,
+              "text": "现在进入 C 大调一级、四级、五级、一级柱式和弦拼搭台！"
+            },
+            {
+              "start": 6.549,
+              "end": 17.382,
+              "text": "请你依次在键盘与界面上亲手拼出 C、F、G、C 四个原位三和弦，并一键试听整段辉煌的和声连接！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.71,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.836,
+              "text": "考考你的和声功能听辨力！"
+            },
+            {
+              "start": 2.786,
+              "end": 14.648,
+              "text": "盲听下面一段和弦进行，当它停在充满悬念、好像话还没说完的半空中时，你听出它停在了一级主和弦还是五级属和弦吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-4.mp3",
+          "durationSec": 14.71,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.648,
+              "text": "来看林汐老师示范双手 C 大调一、四、五、一柱式原位连接：左手根音 C、F、G、C 如定海神针般移动，右手三个手指整齐同步落地！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep14/xiaoxiao/beat-5.mp3",
+          "durationSec": 18.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.417,
+              "text": "太稳了！"
+            },
+            {
+              "start": 1.367,
+              "end": 9.987,
+              "text": "你已经掌握了全世界无数古典与现代名曲共同的和声骨架：C 大调一、四、五、一。"
+            },
+            {
+              "start": 9.987,
+              "end": 17.943,
+              "text": "下一课，我们把这套和声引擎搬进月光世界——征服 a 自然小调小三和弦进行！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-0.mp3",
+          "durationSec": 21.29,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.439,
+              "text": "如果单个三和弦是一块精致的积木，那把主和弦、下属和弦、属和弦连起来，就构成了一座完整的音乐故事：出发、远行、悬念、回家！"
+            },
+            {
+              "start": 13.389,
+              "end": 21.237,
+              "text": "先听下面这段 C 大调和弦进行，感受最后落回主和弦瞬间的踏实圆满感！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-1.mp3",
+          "durationSec": 15.89,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.888,
+              "text": "记住 C 大调的三大和声支柱：一级主和弦 C 是温暖的家，四级下属和弦 F 是走出家门的开阔田野，五级属和弦 G 带着强烈的牵引张力，把我们稳稳送回一级主和弦 C！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-2.mp3",
+          "durationSec": 18.05,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.88,
+              "text": "现在进入 C 大调一级、四级、五级、一级柱式和弦拼搭台！"
+            },
+            {
+              "start": 6.83,
+              "end": 17.99,
+              "text": "请你依次在键盘与界面上亲手拼出 C、F、G、C 四个原位三和弦，并一键试听整段辉煌的和声连接！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-3.mp3",
+          "durationSec": 14.5,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.64,
+              "text": "考考你的和声功能听辨力！"
+            },
+            {
+              "start": 2.59,
+              "end": 14.433,
+              "text": "盲听下面一段和弦进行，当它停在充满悬念、好像话还没说完的半空中时，你听出它停在了一级主和弦还是五级属和弦吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-4.mp3",
+          "durationSec": 15.05,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.037,
+              "text": "来看林汐老师示范双手 C 大调一、四、五、一柱式原位连接：左手根音 C、F、G、C 如定海神针般移动，右手三个手指整齐同步落地！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep14/yunxi/beat-5.mp3",
+          "durationSec": 17.71,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.429,
+              "text": "太稳了！"
+            },
+            {
+              "start": 1.379,
+              "end": 10.116,
+              "text": "你已经掌握了全世界无数古典与现代名曲共同的和声骨架：C 大调一、四、五、一。"
+            },
+            {
+              "start": 10.116,
+              "end": 17.642,
+              "text": "下一课，我们把这套和声引擎搬进月光世界——征服 a 自然小调小三和弦进行！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

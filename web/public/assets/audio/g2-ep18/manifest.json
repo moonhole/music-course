@@ -1,0 +1,244 @@
+{
+  "episode": "g2-u3-l18",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.72,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.516,
+              "text": "欢迎走进二年级第三单元阶段验收考场！"
+            },
+            {
+              "start": 4.466,
+              "end": 17.096,
+              "text": "今天我们将分四站闭环校验：大小三和弦原位盲听、C 大调功能进行拼搭、附小三音跳进记忆以及 c1 到 c2 无伴奏跳进视唱。"
+            },
+            {
+              "start": 17.096,
+              "end": 18.645,
+              "text": "准备好了吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-1.mp3",
+          "durationSec": 11.33,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.126,
+              "text": "第一站：大小三和弦原位盲听检验！"
+            },
+            {
+              "start": 4.076,
+              "end": 11.277,
+              "text": "靠阳光与月光的色彩直觉与三音位置，迅速精准判定每一个和弦属性！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-2.mp3",
+          "durationSec": 10.9,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.248,
+              "text": "第二站：C 大调一级、四级、五级、一级柱式原位拼搭！"
+            },
+            {
+              "start": 6.198,
+              "end": 10.833,
+              "text": "把三大和声支柱完整连接起来并试听共鸣！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-3.mp3",
+          "durationSec": 9.91,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.777,
+              "text": "第三站：附小低段高阶三音跳进记忆测试！"
+            },
+            {
+              "start": 4.727,
+              "end": 9.844,
+              "text": "沉心静听每一组三音跳进，精准复现在宣纸上！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-4.mp3",
+          "durationSec": 8.9,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.751,
+              "text": "第四站：c1 到 c2 无伴奏跳进视唱验收！"
+            },
+            {
+              "start": 4.701,
+              "end": 8.855,
+              "text": "守住起音零滑音与高音 c2 稳定气息！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep18/xiaoxiao/beat-5.mp3",
+          "durationSec": 18.31,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.514,
+              "text": "第三单元阶段验收全线飘红！"
+            },
+            {
+              "start": 3.464,
+              "end": 7.826,
+              "text": "你的和声与调式认知成长档案已正式生成。"
+            },
+            {
+              "start": 7.826,
+              "end": 18.243,
+              "text": "最后六周第四单元，我们将走进古典音乐殿堂，亲手解剖巴赫《G 大调小步舞曲》并冲刺二年级结业白皮书！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-0.mp3",
+          "durationSec": 17.52,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.135,
+              "text": "欢迎走进二年级第三单元阶段验收考场！"
+            },
+            {
+              "start": 4.085,
+              "end": 15.631,
+              "text": "今天我们将分四站闭环校验：大小三和弦原位盲听、C 大调功能进行拼搭、附小三音跳进记忆以及 c1 到 c2 无伴奏跳进视唱。"
+            },
+            {
+              "start": 15.631,
+              "end": 17.448,
+              "text": "准备好了吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-1.mp3",
+          "durationSec": 11.38,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.045,
+              "text": "第一站：大小三和弦原位盲听检验！"
+            },
+            {
+              "start": 3.995,
+              "end": 11.315,
+              "text": "靠阳光与月光的色彩直觉与三音位置，迅速精准判定每一个和弦属性！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-2.mp3",
+          "durationSec": 11.52,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.661,
+              "text": "第二站：C 大调一级、四级、五级、一级柱式原位拼搭！"
+            },
+            {
+              "start": 6.611,
+              "end": 11.456,
+              "text": "把三大和声支柱完整连接起来并试听共鸣！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-3.mp3",
+          "durationSec": 9.98,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.638,
+              "text": "第三站：附小低段高阶三音跳进记忆测试！"
+            },
+            {
+              "start": 4.588,
+              "end": 9.923,
+              "text": "沉心静听每一组三音跳进，精准复现在宣纸上！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-4.mp3",
+          "durationSec": 9.05,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.638,
+              "text": "第四站：c1 到 c2 无伴奏跳进视唱验收！"
+            },
+            {
+              "start": 4.588,
+              "end": 8.982,
+              "text": "守住起音零滑音与高音 c2 稳定气息！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep18/yunxi/beat-5.mp3",
+          "durationSec": 17.78,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.207,
+              "text": "第三单元阶段验收全线飘红！"
+            },
+            {
+              "start": 3.157,
+              "end": 7.306,
+              "text": "你的和声与调式认知成长档案已正式生成。"
+            },
+            {
+              "start": 7.307,
+              "end": 17.719,
+              "text": "最后六周第四单元，我们将走进古典音乐殿堂，亲手解剖巴赫《G 大调小步舞曲》并冲刺二年级结业白皮书！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

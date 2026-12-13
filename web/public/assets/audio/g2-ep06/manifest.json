@@ -1,0 +1,244 @@
+{
+  "episode": "g2-u1-l06",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.32,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.308,
+              "text": "欢迎来到二年级第一单元阶段验收考场！"
+            },
+            {
+              "start": 4.258,
+              "end": 16.953,
+              "text": "今天我们要依次通过四站体检：大谱表高低音坐标定位、c1 到 c2 全八度闪电闪卡、大小调盲听与三四拍圆舞曲无伴奏视唱。"
+            },
+            {
+              "start": 16.953,
+              "end": 19.245,
+              "text": "准备好迎接挑战了吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-1.mp3",
+          "durationSec": 14.21,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.904,
+              "text": "第一关：大谱表高低音双坐标锚定！"
+            },
+            {
+              "start": 3.854,
+              "end": 14.127,
+              "text": "请在高音与低音双谱表上准确点亮中央多、低音第四线发、低音多与高音梭，零犹豫展现你的双谱表视野！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-2.mp3",
+          "durationSec": 11.93,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.115,
+              "text": "第二关：c1 到 c2 全八度无简谱三秒闪卡！"
+            },
+            {
+              "start": 5.065,
+              "end": 11.875,
+              "text": "全部八个高音谱表音符随机出现，请凭借三座锚点灯塔闪电命中！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.24,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.102,
+              "text": "第三关：三四拍附点二分与大小调综合验收！"
+            },
+            {
+              "start": 5.052,
+              "end": 12.187,
+              "text": "请先听准三四拍预备拍，再精准拼写出完整的三四拍圆舞曲节奏短句！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-4.mp3",
+          "durationSec": 11.47,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.985,
+              "text": "第四关：三四拍 c1 到 c2 无伴奏终极视唱！"
+            },
+            {
+              "start": 4.935,
+              "end": 11.419,
+              "text": "拿出稳健的呼吸与三角形划拍，唱出你最清澈平稳的三拍旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep06/xiaoxiao/beat-5.mp3",
+          "durationSec": 18.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.139,
+              "text": "二年级第一单元全真体检圆满过关！"
+            },
+            {
+              "start": 4.089,
+              "end": 8.555,
+              "text": "你的大谱表视野与三拍子稳态已全部达标。"
+            },
+            {
+              "start": 8.555,
+              "end": 17.93,
+              "text": "下周起正式进入硬核第二单元：攻克附点四分、小切分、十六分与八度内全部自然音程！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-0.mp3",
+          "durationSec": 17.57,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.89,
+              "text": "欢迎来到二年级第一单元阶段验收考场！"
+            },
+            {
+              "start": 3.84,
+              "end": 15.103,
+              "text": "今天我们要依次通过四站体检：大谱表高低音坐标定位、c1 到 c2 全八度闪电闪卡、大小调盲听与三四拍圆舞曲无伴奏视唱。"
+            },
+            {
+              "start": 15.103,
+              "end": 17.513,
+              "text": "准备好迎接挑战了吗？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-1.mp3",
+          "durationSec": 13.18,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.697,
+              "text": "第一关：大谱表高低音双坐标锚定！"
+            },
+            {
+              "start": 3.647,
+              "end": 13.106,
+              "text": "请在高音与低音双谱表上准确点亮中央多、低音第四线发、低音多与高音梭，零犹豫展现你的双谱表视野！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-2.mp3",
+          "durationSec": 12.14,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.269,
+              "text": "第二关：c1 到 c2 全八度无简谱三秒闪卡！"
+            },
+            {
+              "start": 5.219,
+              "end": 12.088,
+              "text": "全部八个高音谱表音符随机出现，请凭借三座锚点灯塔闪电命中！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-3.mp3",
+          "durationSec": 11.69,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.818,
+              "text": "第三关：三四拍附点二分与大小调综合验收！"
+            },
+            {
+              "start": 4.768,
+              "end": 11.624,
+              "text": "请先听准三四拍预备拍，再精准拼写出完整的三四拍圆舞曲节奏短句！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-4.mp3",
+          "durationSec": 11.54,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.818,
+              "text": "第四关：三四拍 c1 到 c2 无伴奏终极视唱！"
+            },
+            {
+              "start": 4.768,
+              "end": 11.469,
+              "text": "拿出稳健的呼吸与三角形划拍，唱出你最清澈平稳的三拍旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/g2-ep06/yunxi/beat-5.mp3",
+          "durationSec": 18.1,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.122,
+              "text": "二年级第一单元全真体检圆满过关！"
+            },
+            {
+              "start": 4.072,
+              "end": 8.376,
+              "text": "你的大谱表视野与三拍子稳态已全部达标。"
+            },
+            {
+              "start": 8.376,
+              "end": 18.028,
+              "text": "下周起正式进入硬核第二单元：攻克附点四分、小切分、十六分与八度内全部自然音程！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
