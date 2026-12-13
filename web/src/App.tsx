@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpenCheck,
   Clapperboard,
   Compass,
   Ear,
@@ -11,9 +12,20 @@ import {
   Sparkles,
   UserRoundCheck,
 } from 'lucide-react';
+import { LearningProfileDrawer } from './components/LearningProfileDrawer';
 import { ParallaxShowcase, type LabTargetTab } from './components/ParallaxShowcase';
 import { pianoSynth, type AudioEngineStatus } from './engine/audioSynth';
+import type { FollowAlongSessionReport } from './engine/followAlongEngine';
 import type { SightSingingReport } from './engine/pitchDetector';
+import {
+  createEmptyProgressSnapshot,
+  loadStudentProgress,
+  recordFollowAlongPractice,
+  resolveMistakeEntry,
+  saveStudentProgress,
+  upsertMistakeEntry,
+  type StudentProgressSnapshot,
+} from './engine/studentProgressStore';
 import { AdaptiveEarLab } from './modules/AdaptiveEarLab';
 import { CurriculumExplorer } from './modules/CurriculumExplorer';
 import { DigitalTeacherPlayer } from './modules/DigitalTeacherPlayer';
@@ -33,7 +45,7 @@ const TABS: Array<{ id: LabTargetTab; label: string; shortDesc: string; icon: Re
   {
     id: 'teacher',
     label: '数字老师播放器',
-    shortDesc: '钢/吉/小提琴 · MIDI/XML',
+    shortDesc: '钢/吉/小提琴 · AI跟奏',
     icon: <UserRoundCheck className="h-4 w-4" />,
   },
   {
@@ -78,6 +90,11 @@ export const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<'showcase' | 'lab'>(initialView);
   const [activeTab, setActiveTab] = useState<LabTargetTab>(initialTab);
   const [audioStatus, setAudioStatus] = useState<AudioEngineStatus>(() => pianoSynth.getStatus());
+  const [studentProgress, setStudentProgress] = useState<StudentProgressSnapshot>(() =>
+    loadStudentProgress(),
+  );
+  const [profileOpen, setProfileOpen] = useState<boolean>(false);
+  const [externalLessonRequest, setExternalLessonRequest] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub = pianoSynth.subscribeStatus(setAudioStatus);
@@ -139,6 +156,34 @@ export const App: React.FC = () => {
       sightSingingAttempts: prev.sightSingingAttempts + 1,
       earAccuracyPct: prev.earAccuracyPct ?? radarPitchScore,
       earTotalAnswered: prev.earTotalAnswered + 6,
+    }));
+  };
+
+  const handlePracticeReport = (report: FollowAlongSessionReport) => {
+    setStudentProgress((prev) => {
+      let next = recordFollowAlongPractice(prev, {
+        programId: report.programId,
+        programTitle: report.programTitle,
+        instrument: report.instrument,
+        overallScore: report.overallScore,
+        pitchScore: report.pitchScore,
+        rhythmScore: report.rhythmScore,
+        avgAbsCents: report.avgAbsCents,
+      });
+      if (report.overallScore < 85 && report.weakestMeasure) {
+        next = upsertMistakeEntry(next, {
+          id: `follow-${report.programId}-m${report.weakestMeasure}`,
+          category: 'fingering',
+          label: `${report.programTitle} 第 ${report.weakestMeasure} 小节跟奏薄弱`,
+          detail: `实测均差 ±${report.avgAbsCents}¢ · 节奏 ±${report.avgAbsTimingMs}ms，建议 0.5x 慢速定格复练`,
+        });
+      }
+      return next;
+    });
+    setTelemetry((prev) => ({
+      ...prev,
+      sightSingingRmsCents: report.avgAbsCents,
+      sightSingingAttempts: prev.sightSingingAttempts + 1,
     }));
   };
 
@@ -212,9 +257,14 @@ export const App: React.FC = () => {
                 音乐厅混响：{audioStatus.reverbEnabled ? '开' : '关'}
               </button>
               <span className="h-3.5 w-px bg-[#d4a853]/25" />
-              <span className="font-mono-num text-[#e4c686]">
-                遥测：{telemetry.sightSingingAttempts} 视唱 / {telemetry.earTotalAnswered} 练耳 / {telemetry.harmonyExperimentsRun} 解剖
-              </span>
+              <button
+                type="button"
+                onClick={() => setProfileOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/45 bg-[#221912] px-2.5 py-1 text-[11px] font-semibold text-[#f2d699] transition hover:border-[#d4a853]"
+              >
+                <BookOpenCheck className="h-3.5 w-3.5 text-[#d4a853]" />
+                档案与错题 ({Object.keys(studentProgress.completedLessons).length}/48)
+              </button>
             </div>
           </div>
 
@@ -250,15 +300,51 @@ export const App: React.FC = () => {
           <InteractiveVideoCourse
             onCourseTelemetry={handleCourseTelemetry}
             onJumpToLab={(t) => setActiveTab(t)}
+            externalLessonKey={externalLessonRequest}
+            completedLessonKeys={Object.keys(studentProgress.completedLessons)}
+            onLessonCompleted={(rec) => {
+              setStudentProgress((prev) => {
+                const updated = {
+                  ...prev,
+                  completedLessons: {
+                    ...prev.completedLessons,
+                    [rec.lessonKey]: { ...rec, completedAt: new Date().toISOString() },
+                  },
+                  totalPracticeMinutes: prev.totalPracticeMinutes + 15,
+                  updatedAt: new Date().toISOString(),
+                };
+                saveStudentProgress(updated);
+                return updated;
+              });
+            }}
           />
         )}
-        {activeTab === 'teacher' && <DigitalTeacherPlayer />}
+        {activeTab === 'teacher' && (
+          <DigitalTeacherPlayer onPracticeReport={handlePracticeReport} />
+        )}
         {activeTab === 'curriculum' && <CurriculumExplorer />}
         {activeTab === 'sight' && <SightSingingLab onReportGenerated={handleSightReport} />}
         {activeTab === 'ear' && <AdaptiveEarLab onTelemetryUpdate={handleEarTelemetry} />}
         {activeTab === 'harmony' && <HarmonyAnatomyLab onExperimentRun={handleHarmonyExperiment} />}
         {activeTab === 'talent' && <TalentAndRoiLab telemetry={telemetry} />}
       </main>
+
+      <LearningProfileDrawer
+        open={profileOpen}
+        progress={studentProgress}
+        onClose={() => setProfileOpen(false)}
+        onResolveMistake={(id) => setStudentProgress((prev) => resolveMistakeEntry(prev, id))}
+        onJumpToLesson={(lessonKey) => {
+          setExternalLessonRequest(lessonKey);
+          setActiveTab('course');
+        }}
+        onJumpToTeacher={() => setActiveTab('teacher')}
+        onResetProgress={() => {
+          const fresh = createEmptyProgressSnapshot();
+          saveStudentProgress(fresh);
+          setStudentProgress(fresh);
+        }}
+      />
 
       {/* Conservatory Footer */}
       <footer className="border-t border-[#d4a853]/15 bg-[#0e0b09] py-4">

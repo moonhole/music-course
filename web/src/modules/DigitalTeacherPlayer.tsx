@@ -8,6 +8,7 @@ import {
   FileMusic,
   Guitar,
   Hand,
+  Mic,
   Music2,
   Pause,
   Play,
@@ -17,13 +18,25 @@ import {
   Upload,
   Volume2,
 } from 'lucide-react';
+import { FollowAlongControlPanel } from '../components/FollowAlongControlPanel';
 import { GuitarTeacherStage } from '../components/GuitarTeacherStage';
 import { PianoTeacherStage } from '../components/PianoTeacherStage';
 import { RoomAtmosphereBanner } from '../components/RoomAtmosphereBanner';
 import { StaffNotation, type StaffNoteItem } from '../components/StaffNotation';
 import { ViolinTeacherStage } from '../components/ViolinTeacherStage';
 import { pianoSynth } from '../engine/audioSynth';
+import {
+  computeStepTimingDeltaMs,
+  evaluateLivePitchForStep,
+  extractFollowAlongSteps,
+  STRICTNESS_CENTS_LIMIT,
+  summarizeFollowAlongSession,
+  type FollowAlongSessionReport,
+  type FollowAlongStepResult,
+  type FollowAlongStrictness,
+} from '../engine/followAlongEngine';
 import { midiToNoteName } from '../engine/musicTheory';
+import { detectPitchYIN } from '../engine/pitchDetector';
 import {
   buildSampleMidiBytes,
   buildSampleMusicXmlString,
@@ -96,16 +109,26 @@ function triggerBlobDownload(data: BlobPart, fileName: string, mime: string): vo
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export const DigitalTeacherPlayer: React.FC = () => {
+interface DigitalTeacherPlayerProps {
+  onPracticeReport?: (report: FollowAlongSessionReport) => void;
+}
+
+export const DigitalTeacherPlayer: React.FC<DigitalTeacherPlayerProps> = ({
+  onPracticeReport,
+}) => {
   const initialParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const pieceParam = initialParams?.get('piece');
   const workbenchParam = initialParams?.get('workbench');
+  const modeParam = initialParams?.get('mode');
   const initialPieceId =
     pieceParam && TEACHER_REPERTOIRE.some((p) => p.id === pieceParam)
       ? pieceParam
       : TEACHER_REPERTOIRE[0].id;
 
+  const [playerMode, setPlayerMode] = useState<'demo' | 'follow'>(
+    modeParam === 'follow' ? 'follow' : 'demo',
+  );
   const [repertoireFilter, setRepertoireFilter] = useState<'all' | InstrumentMode>('all');
   const [selectedId, setSelectedId] = useState<string>(initialPieceId);
   const [customProgram, setCustomProgram] = useState<TeacherScoreProgram | null>(null);
@@ -146,6 +169,34 @@ export const DigitalTeacherPlayer: React.FC = () => {
   const lastMetronomeBeatRef = useRef<number>(-1);
   const autoPlayOnSwitchRef = useRef<boolean>(false);
 
+  // AI Follow-Along ("Wait Mode") Real-Time Mic & Judge State
+  const [followStepIdx, setFollowStepIdx] = useState<number>(0);
+  const [followStrictness, setFollowStrictness] = useState<FollowAlongStrictness>('conservatory');
+  const [followMicActive, setFollowMicActive] = useState<boolean>(false);
+  const [followLiveMidi, setFollowLiveMidi] = useState<number | null>(null);
+  const [followLiveCents, setFollowLiveCents] = useState<number | null>(null);
+  const [followLockPct, setFollowLockPct] = useState<number>(0);
+  const [followStatusText, setFollowStatusText] = useState<string>(
+    '点击「开启麦克风实时跟奏」，或直接点击上方琴键 / 琴弦开始逐音评测',
+  );
+  const [followResults, setFollowResults] = useState<FollowAlongStepResult[]>([]);
+  const [followStreak, setFollowStreak] = useState<number>(0);
+  const [followLastTimingMs, setFollowLastTimingMs] = useState<number | null>(null);
+  const [followReport, setFollowReport] = useState<FollowAlongSessionReport | null>(null);
+  const [followSimulating, setFollowSimulating] = useState<boolean>(false);
+
+  const followMicRafRef = useRef<number | null>(null);
+  const followMicStreamRef = useRef<MediaStream | null>(null);
+  const followMicCtxRef = useRef<AudioContext | null>(null);
+  const followSimTimersRef = useRef<number[]>([]);
+  const followStepIdxRef = useRef<number>(0);
+  const followResultsRef = useRef<FollowAlongStepResult[]>([]);
+  const followStreakRef = useRef<number>(0);
+  const followMaxStreakRef = useRef<number>(0);
+  const followPrevBeatRef = useRef<number | null>(null);
+  const followPrevHitTsRef = useRef<number | null>(null);
+  const followStepHadMissRef = useRef<boolean>(false);
+
   const filteredRepertoire = useMemo(
     () =>
       repertoireFilter === 'all'
@@ -158,6 +209,276 @@ export const DigitalTeacherPlayer: React.FC = () => {
     if (selectedId === 'custom' && customProgram) return customProgram;
     return TEACHER_REPERTOIRE.find((p) => p.id === selectedId) ?? TEACHER_REPERTOIRE[0];
   }, [customProgram, selectedId]);
+
+  const followSteps = useMemo(
+    () => extractFollowAlongSteps(program, handFilter),
+    [handFilter, program],
+  );
+
+  const stopFollowMicAndSim = useCallback(() => {
+    if (followMicRafRef.current !== null) {
+      cancelAnimationFrame(followMicRafRef.current);
+      followMicRafRef.current = null;
+    }
+    if (followMicStreamRef.current) {
+      followMicStreamRef.current.getTracks().forEach((tr) => tr.stop());
+      followMicStreamRef.current = null;
+    }
+    if (followMicCtxRef.current) {
+      void followMicCtxRef.current.close();
+      followMicCtxRef.current = null;
+    }
+    followSimTimersRef.current.forEach((t) => window.clearTimeout(t));
+    followSimTimersRef.current = [];
+    setFollowMicActive(false);
+    setFollowSimulating(false);
+  }, []);
+
+  const resetFollowAlong = useCallback(
+    (stepsToUse = followSteps) => {
+      stopFollowMicAndSim();
+      followStepIdxRef.current = 0;
+      followResultsRef.current = [];
+      followStreakRef.current = 0;
+      followMaxStreakRef.current = 0;
+      followPrevBeatRef.current = null;
+      followPrevHitTsRef.current = null;
+      followStepHadMissRef.current = false;
+      setFollowStepIdx(0);
+      setFollowResults([]);
+      setFollowStreak(0);
+      setFollowLastTimingMs(null);
+      setFollowReport(null);
+      setFollowLiveMidi(null);
+      setFollowLiveCents(null);
+      setFollowLockPct(0);
+      setFollowStatusText('已就位第 1 音！对着麦克风奏响目标音，或点击舞台对应琴键/琴弦即可自动推进。');
+      const firstBeat = stepsToUse[0]?.startBeat ?? 0;
+      beatRef.current = firstBeat;
+      setCurrentBeat(firstBeat);
+    },
+    [followSteps, stopFollowMicAndSim],
+  );
+
+  const playInstrumentCue = useCallback(
+    (midi: number) => {
+      if (program.instrument === 'piano') {
+        pianoSynth.playNote(midi, 0.78, 0, 0.78, 'piano');
+      } else if (program.instrument === 'guitar') {
+        pianoSynth.playGuitarNote(midi, 1.0, 0, 0.78);
+      } else {
+        pianoSynth.playViolinNote(midi, 0.85, 0, 0.78, 'detache');
+      }
+    },
+    [program.instrument],
+  );
+
+  const commitFollowStep = useCallback(
+    (centsError: number, skipped: boolean, customTimingMs?: number) => {
+      const idx = followStepIdxRef.current;
+      const step = followSteps[idx];
+      if (!step) return;
+
+      const now = performance.now();
+      const effectiveBpm = program.bpm * speed;
+      const timingDeltaMs =
+        customTimingMs !== undefined
+          ? customTimingMs
+          : computeStepTimingDeltaMs(
+              followPrevBeatRef.current,
+              step.startBeat,
+              followPrevHitTsRef.current,
+              now,
+              effectiveBpm,
+            );
+
+      const firstTryClean = !skipped && !followStepHadMissRef.current && Math.abs(centsError) <= 22;
+      const status: FollowAlongStepResult['status'] = skipped
+        ? 'error'
+        : Math.abs(centsError) <= 18 && Math.abs(timingDeltaMs) <= 140
+          ? 'accurate'
+          : 'warning';
+
+      const entry: FollowAlongStepResult = {
+        stepIndex: idx,
+        targetMidi: step.targetMidi,
+        measure: step.measure,
+        centsError: skipped ? 0 : centsError,
+        timingDeltaMs: skipped ? 0 : timingDeltaMs,
+        firstTryClean,
+        skipped,
+        status,
+      };
+
+      const nextResults = [...followResultsRef.current, entry];
+      followResultsRef.current = nextResults;
+      setFollowResults(nextResults);
+
+      const nextStreak = skipped ? 0 : followStreakRef.current + 1;
+      followStreakRef.current = nextStreak;
+      setFollowStreak(nextStreak);
+      if (nextStreak > followMaxStreakRef.current) {
+        followMaxStreakRef.current = nextStreak;
+      }
+
+      if (!skipped) {
+        followPrevBeatRef.current = step.startBeat;
+        followPrevHitTsRef.current = now;
+        setFollowLastTimingMs(timingDeltaMs);
+      }
+      followStepHadMissRef.current = false;
+      setFollowLockPct(0);
+
+      const nextIdx = idx + 1;
+      followStepIdxRef.current = nextIdx;
+      setFollowStepIdx(nextIdx);
+
+      if (nextIdx >= followSteps.length) {
+        stopFollowMicAndSim();
+        const summary = summarizeFollowAlongSession(
+          program,
+          nextResults,
+          followMaxStreakRef.current,
+        );
+        setFollowReport(summary);
+        setFollowStatusText(summary.feedback);
+        onPracticeReport?.(summary);
+      } else {
+        const nextStep = followSteps[nextIdx];
+        beatRef.current = nextStep.startBeat + 0.02;
+        setCurrentBeat(nextStep.startBeat + 0.02);
+        setFollowStatusText(
+          skipped
+            ? `已跳过，现在等待第 ${nextIdx + 1} 音：${nextStep.actionHint}`
+            : `✓ 命中（${centsError >= 0 ? `+${centsError}` : centsError}¢）！自动推进至第 ${nextIdx + 1} 音：${nextStep.actionHint}`,
+        );
+      }
+    },
+    [followSteps, onPracticeReport, program, speed, stopFollowMicAndSim],
+  );
+
+  const handleToggleFollowMic = useCallback(async () => {
+    if (followMicActive) {
+      stopFollowMicAndSim();
+      setFollowStatusText('麦克风已关闭。可随时重新开启或点击舞台琴键/琴弦交互跟奏。');
+      return;
+    }
+
+    stopFollowMicAndSim();
+    if (followReport) resetFollowAlong();
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      followMicStreamRef.current = stream;
+      const audioCtx = new AudioContext();
+      followMicCtxRef.current = audioCtx;
+      const src = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      src.connect(analyser);
+      const buf = new Float32Array(analyser.fftSize);
+
+      setFollowMicActive(true);
+      setFollowStatusText('麦克风 YIN 基频追踪已激活！请弹/拉响当前高亮音高...');
+
+      let holdMs = 0;
+      let lastTs = performance.now();
+      let cooldownUntil = 0;
+
+      const loop = (now: number) => {
+        const dt = Math.min(80, now - lastTs);
+        lastTs = now;
+        const currStep = followSteps[followStepIdxRef.current];
+        if (!currStep) return;
+
+        if (now >= cooldownUntil) {
+          analyser.getFloatTimeDomainData(buf);
+          const det = detectPitchYIN(buf, audioCtx.sampleRate, { threshold: 0.16, rmsMin: 0.014 });
+          if (det && det.confidence >= 0.72) {
+            const match = evaluateLivePitchForStep(det.frequency, currStep, followStrictness);
+            setFollowLiveMidi(Math.round(det.midi));
+            setFollowLiveCents(match.centsError);
+
+            if (match.matched) {
+              const reqHold = STRICTNESS_CENTS_LIMIT[followStrictness].holdMs;
+              holdMs += dt;
+              const pct = Math.min(100, Math.round((holdMs / reqHold) * 100));
+              setFollowLockPct(pct);
+              if (holdMs >= reqHold) {
+                holdMs = 0;
+                cooldownUntil = now + 220;
+                commitFollowStep(match.centsError, false);
+              }
+            } else {
+              holdMs = Math.max(0, holdMs - dt * 0.7);
+              setFollowLockPct(Math.round((holdMs / STRICTNESS_CENTS_LIMIT[followStrictness].holdMs) * 100));
+              if (match.direction === 'wrong-note') {
+                followStepHadMissRef.current = true;
+                setFollowStatusText(
+                  `检测到 ${midiToNoteName(Math.round(det.midi))}，当前等待目标音 ${midiToNoteName(currStep.targetMidi)}`,
+                );
+              } else {
+                setFollowStatusText(
+                  `音高接近！当前偏${match.direction === 'flat' ? '低' : '高'} ${Math.abs(match.centsError)}¢，请微调锁定目标音`,
+                );
+              }
+            }
+          } else {
+            holdMs = Math.max(0, holdMs - dt * 0.5);
+            setFollowLockPct(Math.round((holdMs / STRICTNESS_CENTS_LIMIT[followStrictness].holdMs) * 100));
+          }
+        }
+        followMicRafRef.current = requestAnimationFrame(loop);
+      };
+      followMicRafRef.current = requestAnimationFrame(loop);
+    } catch {
+      setFollowStatusText('未获得麦克风权限——你可以直接点击上方 2.5D 舞台琴键/琴弦，或点「一键仿真跟奏演示」体验！');
+    }
+  }, [commitFollowStep, followMicActive, followReport, followSteps, followStrictness, resetFollowAlong, stopFollowMicAndSim]);
+
+  const handleRunFollowSimulation = useCallback(() => {
+    resetFollowAlong();
+    setFollowSimulating(true);
+    setFollowStatusText('AI 仿真跟奏运行中：模拟真实声学乐器逐音命中与微时值节奏...');
+
+    const stepIntervalMs = 240;
+    const total = followSteps.length;
+    followSteps.forEach((st, idx) => {
+      const t = window.setTimeout(() => {
+        const simCents = [3, -6, 9, -4, 12, -8, 5, -14, 7, -5][idx % 10];
+        const simTiming = [0, 22, -18, 34, -26, 48, -14, 30, -22, 16][idx % 10];
+        setFollowLiveMidi(st.targetMidi);
+        setFollowLiveCents(simCents);
+        setFollowLockPct(100);
+        playInstrumentCue(st.targetMidi);
+        commitFollowStep(simCents, false, idx === 0 ? 0 : simTiming);
+        if (idx === total - 1) setFollowSimulating(false);
+      }, idx * stepIntervalMs + 120);
+      followSimTimersRef.current.push(t);
+    });
+  }, [commitFollowStep, followSteps, playInstrumentCue, resetFollowAlong]);
+
+  const handleStageNotePlayed = useCallback(
+    (playedMidi: number) => {
+      playInstrumentCue(playedMidi);
+      if (playerMode !== 'follow' || followReport) return;
+      const step = followSteps[followStepIdxRef.current];
+      if (!step) return;
+      setFollowLiveMidi(playedMidi);
+      if (step.acceptableMidis.includes(playedMidi)) {
+        setFollowLiveCents(0);
+        setFollowLockPct(100);
+        commitFollowStep(0, false);
+      } else {
+        followStepHadMissRef.current = true;
+        setFollowLiveCents((playedMidi - step.targetMidi) * 100);
+        setFollowStatusText(
+          `点击了 ${midiToNoteName(playedMidi)}，当前需要演奏 ${step.actionHint}！`,
+        );
+      }
+    },
+    [commitFollowStep, followReport, followSteps, playInstrumentCue, playerMode],
+  );
 
   const stopPlayback = useCallback(() => {
     if (rafRef.current !== null) {
@@ -189,13 +510,25 @@ export const DigitalTeacherPlayer: React.FC = () => {
     setCurrentBeat(0);
     triggeredIdsRef.current.clear();
     lastMetronomeBeatRef.current = -1;
-    if (autoPlayOnSwitchRef.current) {
+    stopFollowMicAndSim();
+    followStepIdxRef.current = 0;
+    followResultsRef.current = [];
+    followStreakRef.current = 0;
+    followMaxStreakRef.current = 0;
+    followPrevBeatRef.current = null;
+    followPrevHitTsRef.current = null;
+    setFollowStepIdx(0);
+    setFollowResults([]);
+    setFollowStreak(0);
+    setFollowReport(null);
+    if (autoPlayOnSwitchRef.current && playerMode === 'demo') {
       autoPlayOnSwitchRef.current = false;
       setIsPlaying(true);
     } else {
+      autoPlayOnSwitchRef.current = false;
       stopPlayback();
     }
-  }, [program.id, stopPlayback]);
+  }, [playerMode, program.id, stopFollowMicAndSim, stopPlayback]);
 
   // 60fps Deterministic Score-to-Motion Clock + Synchronized Multi-Sample Audio Trigger Loop
   useEffect(() => {
@@ -308,8 +641,11 @@ export const DigitalTeacherPlayer: React.FC = () => {
   }, [isPlaying]);
 
   useEffect(() => {
-    return () => stopPlayback();
-  }, [stopPlayback]);
+    return () => {
+      stopPlayback();
+      stopFollowMicAndSim();
+    };
+  }, [stopFollowMicAndSim, stopPlayback]);
 
   // Evaluate deterministic kinematics at currentBeat
   const pianoFrame = useMemo(
@@ -327,22 +663,40 @@ export const DigitalTeacherPlayer: React.FC = () => {
     [currentBeat, handFilter, program],
   );
 
-  // Synced Henle-Urtext Staff notes across Piano, Guitar & Violin
+  // Synced Henle-Urtext Staff notes across Piano, Guitar & Violin (enriched with Follow-Along red-pencil marks!)
   const staffSyncData = useMemo(() => {
     const beatsPerBar = program.timeSignature[0];
+    const applyFollowMarks = (items: StaffNoteItem[], rawEvs: Array<{ startBeat: number }>) => {
+      if (playerMode !== 'follow' || followResults.length === 0) return items;
+      return items.map((item, i) => {
+        const evBeat = rawEvs[i]?.startBeat;
+        const matchedStep = followSteps.find((st) => Math.abs(st.startBeat - evBeat) <= 0.08);
+        const res = matchedStep ? followResults.find((r) => r.stepIndex === matchedStep.index) : undefined;
+        if (!res) return item;
+        return {
+          ...item,
+          status: res.status,
+          label: res.skipped ? '跳过' : `${res.status === 'accurate' ? '✓' : '△'} ${item.label ?? ''}`.trim(),
+        };
+      });
+    };
+
     if (program.instrument === 'piano' && program.pianoEvents) {
       const rightEvents = program.pianoEvents
         .filter((e) => e.hand === 'R')
         .sort((a, b) => a.startBeat - b.startBeat)
         .filter((_, idx, arr) => idx === 0 || Math.abs(arr[idx].startBeat - arr[idx - 1].startBeat) > 0.06)
         .slice(0, 16);
-      const notes: StaffNoteItem[] = rightEvents.map((e) => ({
-        midi: e.midi,
-        beats: Math.min(4, Math.max(0.5, e.durationBeats)),
-        measure: Math.floor(e.startBeat / beatsPerBar) + 1,
-        label: e.crossing ? `${e.finger}★` : `${e.finger}`,
-        highlight: e.crossing ? 'pianYin' : 'normal',
-      }));
+      const notes: StaffNoteItem[] = applyFollowMarks(
+        rightEvents.map((e) => ({
+          midi: e.midi,
+          beats: Math.min(4, Math.max(0.5, e.durationBeats)),
+          measure: Math.floor(e.startBeat / beatsPerBar) + 1,
+          label: e.crossing ? `${e.finger}★` : `${e.finger}`,
+          highlight: e.crossing ? 'pianYin' : 'normal',
+        })),
+        rightEvents,
+      );
       const activeIdx = rightEvents.findIndex(
         (e) => currentBeat >= e.startBeat && currentBeat < e.startBeat + e.durationBeats,
       );
@@ -355,13 +709,16 @@ export const DigitalTeacherPlayer: React.FC = () => {
         .sort((a, b) => a.startBeat - b.startBeat)
         .filter((_, idx, arr) => idx === 0 || Math.abs(arr[idx].startBeat - arr[idx - 1].startBeat) > 0.12)
         .slice(0, 16);
-      const notes: StaffNoteItem[] = guitarSeq.map((e) => ({
-        midi: Math.max(60, Math.min(79, e.midi + (e.midi < 58 ? 12 : 0))),
-        beats: Math.min(2, Math.max(0.5, e.durationBeats)),
-        measure: Math.floor(e.startBeat / beatsPerBar) + 1,
-        label: `${circled[e.string]}${e.fret} ${e.rightFinger}`,
-        highlight: e.barreFret ? 'pianYin' : 'normal',
-      }));
+      const notes: StaffNoteItem[] = applyFollowMarks(
+        guitarSeq.map((e) => ({
+          midi: Math.max(60, Math.min(79, e.midi + (e.midi < 58 ? 12 : 0))),
+          beats: Math.min(2, Math.max(0.5, e.durationBeats)),
+          measure: Math.floor(e.startBeat / beatsPerBar) + 1,
+          label: `${circled[e.string]}${e.fret} ${e.rightFinger}`,
+          highlight: e.barreFret ? 'pianYin' : 'normal',
+        })),
+        guitarSeq,
+      );
       const activeIdx = guitarSeq.findIndex(
         (e) => currentBeat >= e.startBeat && currentBeat < e.startBeat + e.durationBeats,
       );
@@ -372,20 +729,23 @@ export const DigitalTeacherPlayer: React.FC = () => {
       const violinSeq = [...program.violinEvents]
         .sort((a, b) => a.startBeat - b.startBeat)
         .slice(0, 16);
-      const notes: StaffNoteItem[] = violinSeq.map((e) => ({
-        midi: Math.max(55, Math.min(84, e.midi)),
-        beats: Math.min(4, Math.max(0.5, e.durationBeats)),
-        measure: Math.floor(e.startBeat / beatsPerBar) + 1,
-        label: `${e.bowDirection === 'down' ? 'Π' : 'V'} ${e.leftFinger}${e.shift ? '★' : ''}`,
-        highlight: e.shift ? 'pianYin' : 'normal',
-      }));
+      const notes: StaffNoteItem[] = applyFollowMarks(
+        violinSeq.map((e) => ({
+          midi: Math.max(55, Math.min(84, e.midi)),
+          beats: Math.min(4, Math.max(0.5, e.durationBeats)),
+          measure: Math.floor(e.startBeat / beatsPerBar) + 1,
+          label: `${e.bowDirection === 'down' ? 'Π' : 'V'} ${e.leftFinger}${e.shift ? '★' : ''}`,
+          highlight: e.shift ? 'pianYin' : 'normal',
+        })),
+        violinSeq,
+      );
       const activeIdx = violinSeq.findIndex(
         (e) => currentBeat >= e.startBeat && currentBeat < e.startBeat + e.durationBeats,
       );
       return { notes, activeIdx: activeIdx >= 0 ? activeIdx : null, rawEvents: violinSeq };
     }
     return { notes: [], activeIdx: null, rawEvents: [] };
-  }, [currentBeat, program]);
+  }, [currentBeat, followResults, followSteps, playerMode, program]);
 
   const beatPulse = pianoFrame?.beatPulse ?? guitarFrame?.beatPulse ?? violinFrame?.beatPulse ?? 0;
   const activeTip =
@@ -1025,28 +1385,43 @@ export const DigitalTeacherPlayer: React.FC = () => {
 
         {/* Right Main Wing: Exact Procedural Instrument & Hand Stage + Controls */}
         <div className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+          {/* Mode Switcher: Teacher Demo vs AI Real-Time Wait-Mode Follow-Along Judge */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-lg font-bold text-[#f6efe2]">{program.title}</h3>
               <p className="text-xs text-[#b5a795]">{program.subtitle}</p>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-[#b5a795]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#e2b659]" />
-                {program.instrument === 'piano'
-                  ? '右手 R (1-5)'
-                  : program.instrument === 'guitar'
-                    ? '右手拨弦 (p·i·m·a)'
-                    : '右手运弓 (Π下弓 / V上弓)'}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#5fa0d8]" />
-                {program.instrument === 'piano'
-                  ? '左手 L (1-5)'
-                  : program.instrument === 'guitar'
-                    ? '左手按品 (1-4)'
-                    : '左手把位与指法 (0-4)'}
-              </span>
+
+            <div className="inline-flex rounded-md border border-[#d4a853]/45 bg-[#120e0b] p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  stopFollowMicAndSim();
+                  setPlayerMode('demo');
+                }}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1.5 font-bold transition ${
+                  playerMode === 'demo'
+                    ? 'bg-[#d4a853] text-[#17110c]'
+                    : 'text-[#cfc2b0] hover:text-[#f6efe2]'
+                }`}
+              >
+                <Play className="h-3.5 w-3.5" /> 教师示范模式
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopPlayback();
+                  setPlayerMode('follow');
+                  resetFollowAlong();
+                }}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1.5 font-bold transition ${
+                  playerMode === 'follow'
+                    ? 'bg-[#34a87a] text-[#0c1712]'
+                    : 'text-[#a9d8c3] hover:text-[#f6efe2]'
+                }`}
+              >
+                <Mic className="h-3.5 w-3.5" /> AI 逐音跟奏评判 (Wait Mode)
+              </button>
             </div>
           </div>
 
@@ -1057,7 +1432,7 @@ export const DigitalTeacherPlayer: React.FC = () => {
               showFingerNumbers={showFingerNumbers}
               showNoteNames={showNoteNames}
               handFilter={handFilter}
-              onKeyClick={(midi) => pianoSynth.playNote(midi, 0.9, 0, 0.78, 'piano')}
+              onKeyClick={handleStageNotePlayed}
             />
           ) : program.instrument === 'guitar' && guitarFrame ? (
             <GuitarTeacherStage
@@ -1065,7 +1440,7 @@ export const DigitalTeacherPlayer: React.FC = () => {
               timeSec={animTimeSec}
               showFingerNumbers={showFingerNumbers}
               handFilter={handFilter}
-              onStringPluck={(midi) => pianoSynth.playGuitarNote(midi, 1.2, 0, 0.78)}
+              onStringPluck={handleStageNotePlayed}
             />
           ) : violinFrame ? (
             <ViolinTeacherStage
@@ -1073,12 +1448,37 @@ export const DigitalTeacherPlayer: React.FC = () => {
               timeSec={animTimeSec}
               showFingerNumbers={showFingerNumbers}
               handFilter={handFilter}
-              onStringBow={(midi) => pianoSynth.playViolinNote(midi, 1.1, 0, 0.78, 'detache')}
+              onStringBow={handleStageNotePlayed}
             />
           ) : null}
 
-          {/* Transport, Speed, Hand Isolation & Seekable Measure Timeline */}
-          <div className="rounded-xl border border-[#d4a853]/30 bg-[#17120e] p-4 space-y-3.5 shadow-[0_12px_28px_rgba(4,2,1,0.45)]">
+          {/* AI Follow-Along Wait-Mode Judge Deck OR Standard Demo Transport Controls */}
+          {playerMode === 'follow' ? (
+            <FollowAlongControlPanel
+              steps={followSteps}
+              currentStepIdx={followStepIdx}
+              strictness={followStrictness}
+              onChangeStrictness={setFollowStrictness}
+              micActive={followMicActive}
+              onToggleMic={() => void handleToggleFollowMic()}
+              liveDetectedMidi={followLiveMidi}
+              liveCents={followLiveCents}
+              liveLockPct={followLockPct}
+              liveStatusText={followStatusText}
+              streak={followStreak}
+              lastTimingMs={followLastTimingMs}
+              report={followReport}
+              onPlayTargetCue={() => {
+                const st = followSteps[followStepIdx];
+                if (st) playInstrumentCue(st.targetMidi);
+              }}
+              onSkipStep={() => commitFollowStep(0, true)}
+              onRestart={() => resetFollowAlong()}
+              onRunSimulation={handleRunFollowSimulation}
+              isSimulating={followSimulating}
+            />
+          ) : (
+            <div className="rounded-xl border border-[#d4a853]/30 bg-[#17120e] p-4 space-y-3.5 shadow-[0_12px_28px_rgba(4,2,1,0.45)]">
             {/* Seekable Timeline Scrubber with Measure Ticks */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px] text-[#a99b88]">
@@ -1216,6 +1616,7 @@ export const DigitalTeacherPlayer: React.FC = () => {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
 
