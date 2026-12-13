@@ -1,0 +1,224 @@
+{
+  "episode": "g1-u4-l22",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-0.mp3",
+          "durationSec": 20.4,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.651,
+              "text": "学了一整年声学物理、固定调五线谱、八分节奏、五声调式与问答终止，今天轮到你亲自当一次小小作曲家！"
+            },
+            {
+              "start": 10.651,
+              "end": 20.339,
+              "text": "先听一段用四小节写成的原创五声小曲，感受开头建立调性、中段展开、结尾完满回家的建筑美感！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-1.mp3",
+          "durationSec": 18.024,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.696,
+              "text": "打开宣纸四小节自主作曲工作台！"
+            },
+            {
+              "start": 3.646,
+              "end": 17.956,
+              "text": "你可以自由选择 C 宫五声或 C 自然大调，逐拍挑选音高谱写你的四小节原创旋律，AI 乐理助手会实时检验你的小节拍数与结尾主音收束是否规范！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.008,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.159,
+              "text": "作品谱写完成！"
+            },
+            {
+              "start": 2.109,
+              "end": 15.95,
+              "text": "现在一键启动智能主属伴奏引擎，为你的四小节原创旋律自动配上温暖的三角钢琴 C 与 G 和声低音，听听你人生第一首正规作品在独奏厅回响！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.008,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.467,
+              "text": "真正的作曲家不仅会写，更要能亲口唱出自己的作品！"
+            },
+            {
+              "start": 5.417,
+              "end": 12.956,
+              "text": "现在进入无伴奏原创首演环节，看着你刚刚谱写的乐谱，唱出属于自己的旋律吧！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-4.mp3",
+          "durationSec": 8.928,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.904,
+              "text": "听林汐老师用学院派织体为你演奏四小节创作范例，汲取乐句对称与结尾呼吸的灵感！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep22/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.376,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.224,
+              "text": "致敬小小作曲家！"
+            },
+            {
+              "start": 2.174,
+              "end": 8.307,
+              "text": "你人生第一首结构严谨的四小节原创作品已经载入个人音乐档案。"
+            },
+            {
+              "start": 8.307,
+              "end": 14.31,
+              "text": "下一课，我们将走进全真附小模拟考场进行心理脱敏预演！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep22/yunxi/beat-0.mp3",
+          "durationSec": 19.032,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.651,
+              "text": "学了一整年声学物理、固定调五线谱、八分节奏、五声调式与问答终止，今天轮到你亲自当一次小小作曲家！"
+            },
+            {
+              "start": 9.601,
+              "end": 18.97,
+              "text": "先听一段用四小节写成的原创五声小曲，感受开头建立调性、中段展开、结尾完满回家的建筑美感！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep22/yunxi/beat-1.mp3",
+          "durationSec": 17.304,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.594,
+              "text": "打开宣纸四小节自主作曲工作台！"
+            },
+            {
+              "start": 3.544,
+              "end": 17.242,
+              "text": "你可以自由选择 C 宫五声或 C 自然大调，逐拍挑选音高谱写你的四小节原创旋律，AI 乐理助手会实时检验你的小节拍数与结尾主音收束是否规范！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep22/yunxi/beat-2.mp3",
+          "durationSec": 14.904,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.138,
+              "text": "作品谱写完成！"
+            },
+            {
+              "start": 2.088,
+              "end": 14.846,
+              "text": "现在一键启动智能主属伴奏引擎，为你的四小节原创旋律自动配上温暖的三角钢琴 C 与 G 和声低音，听听你人生第一首正规作品在独奏厅回响！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep22/yunxi/beat-3.mp3",
+          "durationSec": 12.672,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.205,
+              "text": "真正的作曲家不仅会写，更要能亲口唱出自己的作品！"
+            },
+            {
+              "start": 5.155,
+              "end": 12.616,
+              "text": "现在进入无伴奏原创首演环节，看着你刚刚谱写的乐谱，唱出属于自己的旋律吧！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep22/yunxi/beat-4.mp3",
+          "durationSec": 8.904,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.89,
+              "text": "听林汐老师用学院派织体为你演奏四小节创作范例，汲取乐句对称与结尾呼吸的灵感！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep22/yunxi/beat-5.mp3",
+          "durationSec": 13.585,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.202,
+              "text": "致敬小小作曲家！"
+            },
+            {
+              "start": 2.152,
+              "end": 7.861,
+              "text": "你人生第一首结构严谨的四小节原创作品已经载入个人音乐档案。"
+            },
+            {
+              "start": 7.861,
+              "end": 13.518,
+              "text": "下一课，我们将走进全真附小模拟考场进行心理脱敏预演！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

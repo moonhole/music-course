@@ -19,6 +19,7 @@ import { BrassPitchGauge } from '../components/BrassPitchGauge';
 import { EmbeddedTeacherDemo } from '../components/EmbeddedTeacherDemo';
 import { StaffNotation } from '../components/StaffNotation';
 import { VibratingStringLab } from '../components/VibratingStringLab';
+import { StructuredLessonStage } from './StructuredLessonStage';
 import { Unit1UpperStage } from './Unit1UpperStage';
 import { Unit2Stage, type Unit2LessonKey } from './Unit2Stage';
 import {
@@ -26,7 +27,8 @@ import {
   EP02_BEAT2_TEACHER_DEMOS,
   EP02_OCTAVE_QUIZ_TRIALS,
   EP02_TARGET_C_MIDIS,
-  LESSON_COURSES,
+  getLessonCourse,
+  STRUCTURED_LESSONS,
   type OctaveQuizKind,
 } from '../data/grade1LessonScripts';
 import { pianoSynth } from '../engine/audioSynth';
@@ -92,7 +94,14 @@ interface InteractiveVideoCourseProps {
 
 const UNIT1_KEYS: EpisodeAudioKey[] = ['ep01', 'ep02', 'ep03', 'ep04', 'ep05', 'ep06'];
 const UNIT2_KEYS: Unit2LessonKey[] = ['ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12'];
-const ALL_PLAYABLE_LESSONS: EpisodeAudioKey[] = [...UNIT1_KEYS, ...UNIT2_KEYS];
+const UNIT3_KEYS: EpisodeAudioKey[] = ['ep13', 'ep14', 'ep15', 'ep16', 'ep17', 'ep18'];
+const UNIT4_KEYS: EpisodeAudioKey[] = ['ep19', 'ep20', 'ep21', 'ep22', 'ep23', 'ep24'];
+const ALL_PLAYABLE_LESSONS: EpisodeAudioKey[] = [
+  ...UNIT1_KEYS,
+  ...UNIT2_KEYS,
+  ...UNIT3_KEYS,
+  ...UNIT4_KEYS,
+];
 
 export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
   onCourseTelemetry,
@@ -161,7 +170,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
   const [ep02QuizResults, setEp02QuizResults] = useState<Array<{ id: number; correct: boolean }>>([]);
   const [ep02QuizFeedback, setEp02QuizFeedback] = useState<string | null>(null);
 
-  const course = LESSON_COURSES[activeLesson];
+  const course = getLessonCourse(activeLesson);
   const beat = course.beats[beatIdx] ?? course.beats[0];
 
   useEffect(() => {
@@ -459,7 +468,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
     (nextIdx: number, startNarration = true, lessonOverride?: EpisodeAudioKey) => {
       stopVocalMic();
       const targetLesson = lessonOverride ?? activeLessonRef.current;
-      const beatsList = LESSON_COURSES[targetLesson].beats;
+      const beatsList = getLessonCourse(targetLesson).beats;
       const clamped = Math.max(0, Math.min(beatsList.length - 1, nextIdx));
       activeBeatRef.current = clamped;
       setBeatIdx(clamped);
@@ -805,40 +814,47 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#d4a853]/28 bg-[#17120e] px-5 py-4 shadow-[0_12px_32px_rgba(5,3,1,0.45)]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            {/* Unit Selector Pill (Unit 1: 01-06 | Unit 2: 07-12) */}
-            <div className="inline-flex rounded-sm border border-[#d4a853]/55 bg-[#201710] p-0.5 text-[11px]">
-              <button
-                type="button"
-                onClick={() => {
-                  if (!UNIT1_KEYS.includes(activeLesson)) switchLesson('ep01', false);
-                }}
-                className={`cursor-pointer rounded-sm px-2.5 py-1 font-display font-bold transition ${
-                  UNIT1_KEYS.includes(activeLesson)
-                    ? 'bg-[#8f2026] text-[#fff8ee]'
-                    : 'text-[#cfc2b0] hover:text-[#f6efe2]'
-                }`}
-              >
-                第一单元 · 01–06
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (!(UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson)) switchLesson('ep07', false);
-                }}
-                className={`cursor-pointer rounded-sm px-2.5 py-1 font-display font-bold transition ${
-                  (UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson)
-                    ? 'bg-[#8f2026] text-[#fff8ee]'
-                    : 'text-[#cfc2b0] hover:text-[#f6efe2]'
-                }`}
-              >
-                第二单元 · 07–12
-              </button>
+            {/* Unit Selector Pill (All 4 Grade 1 Units: L01–L24) */}
+            <div className="inline-flex flex-wrap rounded-sm border border-[#d4a853]/55 bg-[#201710] p-0.5 text-[11px]">
+              {(
+                [
+                  { label: '第一单元 · 01–06', keys: UNIT1_KEYS },
+                  { label: '第二单元 · 07–12', keys: UNIT2_KEYS as EpisodeAudioKey[] },
+                  { label: '第三单元 · 13–18', keys: UNIT3_KEYS },
+                  { label: '第四单元 · 19–24', keys: UNIT4_KEYS },
+                ] as const
+              ).map((u) => {
+                const isUnitActive = u.keys.includes(activeLesson);
+                return (
+                  <button
+                    key={u.label}
+                    type="button"
+                    onClick={() => {
+                      if (!isUnitActive) switchLesson(u.keys[0], false);
+                    }}
+                    className={`cursor-pointer rounded-sm px-2.5 py-1 font-display font-bold transition ${
+                      isUnitActive
+                        ? 'bg-[#8f2026] text-[#fff8ee]'
+                        : 'text-[#cfc2b0] hover:text-[#f6efe2]'
+                    }`}
+                  >
+                    {u.label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Active Unit 6-Lesson Switcher */}
             <div className="inline-flex flex-wrap rounded-sm border border-[#d4a853]/40 bg-[#120e0b] p-0.5 text-[11px]">
-              {(UNIT1_KEYS.includes(activeLesson) ? UNIT1_KEYS : (UNIT2_KEYS as EpisodeAudioKey[])).map((key) => {
-                const item = LESSON_COURSES[key];
+              {(UNIT1_KEYS.includes(activeLesson)
+                ? UNIT1_KEYS
+                : (UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson)
+                  ? (UNIT2_KEYS as EpisodeAudioKey[])
+                  : UNIT3_KEYS.includes(activeLesson)
+                    ? UNIT3_KEYS
+                    : UNIT4_KEYS
+              ).map((key) => {
+                const item = getLessonCourse(key);
                 const isCur = activeLesson === key;
                 const isSavedDone = completedLessonKeys.includes(key);
                 return (
@@ -924,7 +940,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
               <h3 className="font-display text-xl font-bold text-[#1d1713]">{syllabus.courseTitle}</h3>
             </div>
             <span className="text-xs font-semibold text-[#8f2026]">
-              {syllabus.ageRange} · {syllabus.lessonDurationMin} · 上学期第一、二单元（第 01–12 课）现已全部开放实机试学
+              {syllabus.ageRange} · {syllabus.lessonDurationMin} · 一年级上下学期全部 24 课（U1–U4）已 100% 开放实机互动
             </span>
           </div>
 
@@ -939,7 +955,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
                 <div className="divide-y divide-[#e3d6be]">
                   {unit.lessons.map((lesson) => {
                     const targetKey: EpisodeAudioKey | null =
-                      lesson.number >= 1 && lesson.number <= 12
+                      lesson.number >= 1 && lesson.number <= 24
                         ? (`ep${String(lesson.number).padStart(2, '0')}` as EpisodeAudioKey)
                         : null;
                     const isCurrent = targetKey === activeLesson;
@@ -1049,7 +1065,19 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
 
           {/* Center-Stage Interactive Freeze-Frame Experience */}
           <div className="relative z-10 mx-auto max-w-5xl px-5 py-6 sm:px-8">
-            {(UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson) ? (
+            {STRUCTURED_LESSONS[activeLesson] ? (
+              <StructuredLessonStage
+                spec={STRUCTURED_LESSONS[activeLesson]!}
+                beatIdx={beatIdx}
+                markBeatDone={markBeatDone}
+                goToBeat={(next, start) => goToBeat(next, start)}
+                switchLesson={switchLesson}
+                onCourseTelemetry={onCourseTelemetry}
+                onJumpToLab={onJumpToLab}
+                onShowAllLessons={() => setShowAllLessons(true)}
+                onRestartCourse={handleRestartCourse}
+              />
+            ) : (UNIT2_KEYS as EpisodeAudioKey[]).includes(activeLesson) ? (
               <Unit2Stage
                 activeLesson={activeLesson as Unit2LessonKey}
                 beatIdx={beatIdx}

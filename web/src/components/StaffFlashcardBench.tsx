@@ -20,7 +20,10 @@ export const C1_G1_FLASHCARD_OPTIONS: FlashcardOption[] = [
   { midi: 62, helmholtz: 'd1', solfege: 'Re', anchorHint: '下加一间' },
   { midi: 64, helmholtz: 'e1', solfege: 'Mi', anchorHint: '第一线' },
   { midi: 65, helmholtz: 'f1', solfege: 'Fa', anchorHint: '第一间' },
-  { midi: 67, helmholtz: 'g1', solfege: 'Sol', anchorHint: '第二线（谱号中心）' },
+  { midi: 67, helmholtz: 'g1', solfege: 'Sol', anchorHint: '第二线（G 谱号中心）' },
+  { midi: 69, helmholtz: 'a1', solfege: 'La', anchorHint: '第二间（440 Hz 标准音）' },
+  { midi: 71, helmholtz: 'b1', solfege: 'Si', anchorHint: '第三线（谱表正中线）' },
+  { midi: 72, helmholtz: 'c2', solfege: 'Do2', anchorHint: '第三间（高八度 c2）' },
 ];
 
 interface StaffFlashcardBenchProps {
@@ -237,7 +240,7 @@ export const StaffFlashcardBench: React.FC<StaffFlashcardBenchProps> = ({
         </div>
       ) : started && !report ? (
         <div className="space-y-2.5">
-          <div className={`grid gap-2 ${options.length <= 3 ? 'grid-cols-3' : 'grid-cols-5'}`}>
+          <div className={`grid gap-2 ${options.length <= 3 ? 'grid-cols-3' : options.length <= 5 ? 'grid-cols-5' : 'grid-cols-4 sm:grid-cols-8'}`}>
             {options.map((opt) => (
               <button
                 key={opt.midi}

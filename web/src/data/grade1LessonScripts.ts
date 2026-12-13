@@ -1,5 +1,7 @@
 import type { EmbeddedDemoPreset } from '../components/EmbeddedTeacherDemo';
-import type { EpisodeAudioKey } from '../engine/narrationPlayer';
+import type { EpisodeAudioKey, Grade1EpisodeKey } from '../engine/narrationPlayer';
+import type { StructuredLessonSpec } from '../modules/StructuredLessonStage';
+import { GRADE1_SEM2_LESSONS } from './grade1Sem2Lessons';
 import { UNIT2_LESSON_COURSES } from './grade1Unit2Scripts';
 
 export interface StoryBeatSpec {
@@ -393,7 +395,35 @@ export const EP06_BEATS: StoryBeatSpec[] = [
   },
 ];
 
-export const LESSON_COURSES: Record<EpisodeAudioKey, LessonCourseSpec> = {
+export function structuredToCourseSpec(spec: StructuredLessonSpec): LessonCourseSpec {
+  return {
+    key: spec.key,
+    lessonNumber: spec.lessonNumber,
+    badge: spec.badge,
+    title: spec.title,
+    shortTitle: spec.shortTitle,
+    beats: spec.beats.map((b) => ({
+      id: b.id,
+      shortLabel: b.shortLabel,
+      actTitle: b.actTitle,
+      backdrop: b.backdrop,
+      narration: b.narration,
+      hasCheckpoint: b.hasCheckpoint,
+      checkpointTitle: b.checkpointTitle,
+    })),
+  };
+}
+
+export const STRUCTURED_LESSONS: Partial<Record<EpisodeAudioKey, StructuredLessonSpec>> = {
+  ...GRADE1_SEM2_LESSONS,
+};
+
+const GRADE1_SEM2_COURSES = Object.fromEntries(
+  Object.entries(GRADE1_SEM2_LESSONS).map(([k, spec]) => [k, structuredToCourseSpec(spec)]),
+) as Record<keyof typeof GRADE1_SEM2_LESSONS, LessonCourseSpec>;
+
+export const LESSON_COURSES: Partial<Record<EpisodeAudioKey, LessonCourseSpec>> &
+  Record<Grade1EpisodeKey, LessonCourseSpec> = {
   ep01: {
     key: 'ep01',
     lessonNumber: 1,
@@ -443,7 +473,12 @@ export const LESSON_COURSES: Record<EpisodeAudioKey, LessonCourseSpec> = {
     beats: EP06_BEATS,
   },
   ...UNIT2_LESSON_COURSES,
+  ...GRADE1_SEM2_COURSES,
 };
+
+export function getLessonCourse(key: EpisodeAudioKey): LessonCourseSpec {
+  return LESSON_COURSES[key] ?? LESSON_COURSES.ep01;
+}
 
 // ============================================================================
 // EMBEDDED DIGITAL TEACHER DEMONSTRATION PROGRAMS (Piano 10-Finger Exact IR)

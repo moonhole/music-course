@@ -1,0 +1,214 @@
+{
+  "episode": "g1-u3-l16",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.824,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.563,
+              "text": "真正的音乐家听完一句旋律不会立刻忘记，因为他们大脑里装了一台高清短时录音机，在认知科学里叫做听觉工作记忆。"
+            },
+            {
+              "start": 11.563,
+              "end": 19.753,
+              "text": "先来热身听记一组三个音的轮廓：它们是向上爬、向下走，还是先升后降的拱形？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-1.mp3",
+          "durationSec": 11.88,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.81,
+              "text": "记住三音旋律组记忆口诀：第一遍听整体轮廓高低方向，第二遍锁定第一个音和最后一个音的落点，中间音自然就浮现出来了！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.496,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.464,
+              "text": "现在开启五组三音旋律组工作记忆特训台！"
+            },
+            {
+              "start": 4.414,
+              "end": 14.427,
+              "text": "系统每题盲播一组三音旋律，请你先在心里回放一遍，随后直接在宣纸与琴键上精准还原全部三个音符！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-3.mp3",
+          "durationSec": 16.152,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.422,
+              "text": "来看看你的三音记忆准确率复盘！"
+            },
+            {
+              "start": 3.372,
+              "end": 16.08,
+              "text": "工作记忆容量是央音与上音附小面试区分顶尖苗子的核心指标，每天练五组三音听记，几个月后你甚至能一口气记住八小节旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-4.mp3",
+          "durationSec": 11.568,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.51,
+              "text": "看林汐老师用三音动机串起一段灵动的旋律问答：每一个三音小组像搭积木一样反复呼应，这就是作曲家写歌的秘密武器。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep16/xiaoxiao/beat-5.mp3",
+          "durationSec": 11.688,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.547,
+              "text": "太厉害了！"
+            },
+            {
+              "start": 1.497,
+              "end": 4.713,
+              "text": "你的大脑录音机已经正式启动。"
+            },
+            {
+              "start": 4.714,
+              "end": 11.628,
+              "text": "下一课，我们要让左手正式上岗，为你的五声旋律配上厚实的主属低音！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep16/yunxi/beat-0.mp3",
+          "durationSec": 18.408,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.411,
+              "text": "真正的音乐家听完一句旋律不会立刻忘记，因为他们大脑里装了一台高清短时录音机，在认知科学里叫做听觉工作记忆。"
+            },
+            {
+              "start": 10.361,
+              "end": 18.338,
+              "text": "先来热身听记一组三个音的轮廓：它们是向上爬、向下走，还是先升后降的拱形？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep16/yunxi/beat-1.mp3",
+          "durationSec": 11.184,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.171,
+              "text": "记住三音旋律组记忆口诀：第一遍听整体轮廓高低方向，第二遍锁定第一个音和最后一个音的落点，中间音自然就浮现出来了！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep16/yunxi/beat-2.mp3",
+          "durationSec": 13.152,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.877,
+              "text": "现在开启五组三音旋律组工作记忆特训台！"
+            },
+            {
+              "start": 3.827,
+              "end": 13.092,
+              "text": "系统每题盲播一组三音旋律，请你先在心里回放一遍，随后直接在宣纸与琴键上精准还原全部三个音符！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep16/yunxi/beat-3.mp3",
+          "durationSec": 15.072,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.233,
+              "text": "来看看你的三音记忆准确率复盘！"
+            },
+            {
+              "start": 3.183,
+              "end": 15.013,
+              "text": "工作记忆容量是央音与上音附小面试区分顶尖苗子的核心指标，每天练五组三音听记，几个月后你甚至能一口气记住八小节旋律！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep16/yunxi/beat-4.mp3",
+          "durationSec": 10.896,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.875,
+              "text": "看林汐老师用三音动机串起一段灵动的旋律问答：每一个三音小组像搭积木一样反复呼应，这就是作曲家写歌的秘密武器。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep16/yunxi/beat-5.mp3",
+          "durationSec": 11.256,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.468,
+              "text": "太厉害了！"
+            },
+            {
+              "start": 1.418,
+              "end": 4.343,
+              "text": "你的大脑录音机已经正式启动。"
+            },
+            {
+              "start": 4.343,
+              "end": 11.186,
+              "text": "下一课，我们要让左手正式上岗，为你的五声旋律配上厚实的主属低音！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

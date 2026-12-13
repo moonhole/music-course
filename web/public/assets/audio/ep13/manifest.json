@@ -1,0 +1,244 @@
+{
+  "episode": "g1-u3-l13",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.224,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.67,
+              "text": "欢迎进入一年级下学期第三单元！"
+            },
+            {
+              "start": 3.62,
+              "end": 10.847,
+              "text": "今天我们推开东方雅室的大门，探索少两个音的魔力：中国 C 宫五声调式。"
+            },
+            {
+              "start": 10.846,
+              "end": 19.166,
+              "text": "先盲听下面两段旋律：哪一段一听就有行云流水的东方古风韵味，完全没有半音摩擦呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-1.mp3",
+          "durationSec": 19.416,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.769,
+              "text": "猜得太准了！"
+            },
+            {
+              "start": 1.719,
+              "end": 12.878,
+              "text": "西方自然大调有七个音，而中国传统五声调式只保留宫商角徵羽五个骨干音，主动藏起了容易产生紧张半音的发和西。"
+            },
+            {
+              "start": 12.878,
+              "end": 19.349,
+              "text": "现在请对比试听两种调式，记住东方五声清澈空灵的调性色彩！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-2.mp3",
+          "durationSec": 17.016,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.316,
+              "text": "现在钢琴键床已经为你熄灭了发和西两扇门，只点亮宫商角徵羽五个白键！"
+            },
+            {
+              "start": 7.266,
+              "end": 16.954,
+              "text": "请你在五声即兴台上自由弹奏六个音组成你的第一句古风短句，听听为什么无论怎么排列都和谐动听！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-3.mp3",
+          "durationSec": 15.504,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.303,
+              "text": "耳朵大检验开启！"
+            },
+            {
+              "start": 2.253,
+              "end": 15.443,
+              "text": "接下来连续播放五段短旋律，混合中国 C 宫五声调式与西方自然大调，考考你能不能不看谱、仅凭有没有半音倾倒感瞬间分辨中西调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-4.mp3",
+          "durationSec": 13.056,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.995,
+              "text": "来看林汐老师在三角钢琴上示范这首古风五声小曲：右手清澈流淌在宫商角徵羽五个音上，左手空五度托底，如水墨画卷般舒展。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep13/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.473,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.459,
+              "text": "恭喜通过第十三课！"
+            },
+            {
+              "start": 2.409,
+              "end": 6.367,
+              "text": "你已经建立起中西双调式听觉坐标系。"
+            },
+            {
+              "start": 6.367,
+              "end": 14.414,
+              "text": "下一课，我们把刚藏起来的米发请回显微镜下，揭开大三度与小三度的微距离秘密！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep13/yunxi/beat-0.mp3",
+          "durationSec": 18.0,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.529,
+              "text": "欢迎进入一年级下学期第三单元！"
+            },
+            {
+              "start": 3.479,
+              "end": 9.858,
+              "text": "今天我们推开东方雅室的大门，探索少两个音的魔力：中国 C 宫五声调式。"
+            },
+            {
+              "start": 9.858,
+              "end": 17.938,
+              "text": "先盲听下面两段旋律：哪一段一听就有行云流水的东方古风韵味，完全没有半音摩擦呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep13/yunxi/beat-1.mp3",
+          "durationSec": 18.936,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.803,
+              "text": "猜得太准了！"
+            },
+            {
+              "start": 1.753,
+              "end": 12.475,
+              "text": "西方自然大调有七个音，而中国传统五声调式只保留宫商角徵羽五个骨干音，主动藏起了容易产生紧张半音的发和西。"
+            },
+            {
+              "start": 12.474,
+              "end": 18.879,
+              "text": "现在请对比试听两种调式，记住东方五声清澈空灵的调性色彩！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep13/yunxi/beat-2.mp3",
+          "durationSec": 16.176,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.764,
+              "text": "现在钢琴键床已经为你熄灭了发和西两扇门，只点亮宫商角徵羽五个白键！"
+            },
+            {
+              "start": 6.714,
+              "end": 16.121,
+              "text": "请你在五声即兴台上自由弹奏六个音组成你的第一句古风短句，听听为什么无论怎么排列都和谐动听！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep13/yunxi/beat-3.mp3",
+          "durationSec": 14.664,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.125,
+              "text": "耳朵大检验开启！"
+            },
+            {
+              "start": 2.075,
+              "end": 14.614,
+              "text": "接下来连续播放五段短旋律，混合中国 C 宫五声调式与西方自然大调，考考你能不能不看谱、仅凭有没有半音倾倒感瞬间分辨中西调式！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep13/yunxi/beat-4.mp3",
+          "durationSec": 12.12,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.099,
+              "text": "来看林汐老师在三角钢琴上示范这首古风五声小曲：右手清澈流淌在宫商角徵羽五个音上，左手空五度托底，如水墨画卷般舒展。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep13/yunxi/beat-5.mp3",
+          "durationSec": 14.016,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.241,
+              "text": "恭喜通过第十三课！"
+            },
+            {
+              "start": 2.191,
+              "end": 6.07,
+              "text": "你已经建立起中西双调式听觉坐标系。"
+            },
+            {
+              "start": 6.07,
+              "end": 13.944,
+              "text": "下一课，我们把刚藏起来的米发请回显微镜下，揭开大三度与小三度的微距离秘密！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "episode": "g1-u4-l19",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-0.mp3",
+          "durationSec": 21.648,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.474,
+              "text": "欢迎进入一年级压轴第四单元！"
+            },
+            {
+              "start": 3.424,
+              "end": 12.226,
+              "text": "今天我们彻底告别小学生式听歌画画，拿真实古典总谱像建筑师一样解剖莫扎特《小星星》！"
+            },
+            {
+              "start": 12.227,
+              "end": 21.589,
+              "text": "先对比听下面两个版本的第四小节尾音：哪一个像说完半句话打了个问号，让人忍不住想听下半句？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-1.mp3",
+          "durationSec": 19.368,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.795,
+              "text": "抓得太准了！"
+            },
+            {
+              "start": 1.745,
+              "end": 19.297,
+              "text": "古典乐句就像聊天：前四小节叫做上句，最后停在属功能音上，像一个充满期待的问号，专业术语叫半终止；后四小节叫做下句，稳稳落回主音多，像干脆的句号，叫做完满终止！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-2.mp3",
+          "durationSec": 14.592,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.071,
+              "text": "现在打开宣纸总谱解剖台！"
+            },
+            {
+              "start": 3.021,
+              "end": 14.531,
+              "text": "请你在《小星星》主题总谱上，亲手圈出问号上句与句号下句的终止落音，并试听故意破坏尾音悬空不落回主音的奇异效果！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.008,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.876,
+              "text": "检验你的乐句终止听觉！"
+            },
+            {
+              "start": 2.826,
+              "end": 12.943,
+              "text": "接下来听三段古典短句结尾，判断它停在了让人意犹未尽的问号半终止，还是尘埃落定的句号完满终止！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-4.mp3",
+          "durationSec": 12.096,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.044,
+              "text": "来看林汐老师双手演绎莫扎特《小星星》原版主属织体：注意听第四小节半终止时的轻轻呼吸，与第八小节完满终止的圆满收束！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep19/xiaoxiao/beat-5.mp3",
+          "durationSec": 15.336,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.459,
+              "text": "恭喜通过第十九课！"
+            },
+            {
+              "start": 2.409,
+              "end": 7.018,
+              "text": "你已经学会用音乐语法读懂四加四问答结构。"
+            },
+            {
+              "start": 7.018,
+              "end": 15.286,
+              "text": "下一课，我们开启总谱 X 光机，透视莫扎特如何把《小星星》变身成华丽的变奏曲！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep19/yunxi/beat-0.mp3",
+          "durationSec": 19.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.297,
+              "text": "欢迎进入一年级压轴第四单元！"
+            },
+            {
+              "start": 3.247,
+              "end": 11.082,
+              "text": "今天我们彻底告别小学生式听歌画画，拿真实古典总谱像建筑师一样解剖莫扎特《小星星》！"
+            },
+            {
+              "start": 11.082,
+              "end": 19.845,
+              "text": "先对比听下面两个版本的第四小节尾音：哪一个像说完半句话打了个问号，让人忍不住想听下半句？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep19/yunxi/beat-1.mp3",
+          "durationSec": 17.808,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.764,
+              "text": "抓得太准了！"
+            },
+            {
+              "start": 1.714,
+              "end": 17.745,
+              "text": "古典乐句就像聊天：前四小节叫做上句，最后停在属功能音上，像一个充满期待的问号，专业术语叫半终止；后四小节叫做下句，稳稳落回主音多，像干脆的句号，叫做完满终止！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep19/yunxi/beat-2.mp3",
+          "durationSec": 13.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.988,
+              "text": "现在打开宣纸总谱解剖台！"
+            },
+            {
+              "start": 2.938,
+              "end": 13.853,
+              "text": "请你在《小星星》主题总谱上，亲手圈出问号上句与句号下句的终止落音，并试听故意破坏尾音悬空不落回主音的奇异效果！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep19/yunxi/beat-3.mp3",
+          "durationSec": 12.624,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.885,
+              "text": "检验你的乐句终止听觉！"
+            },
+            {
+              "start": 2.835,
+              "end": 12.551,
+              "text": "接下来听三段古典短句结尾，判断它停在了让人意犹未尽的问号半终止，还是尘埃落定的句号完满终止！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep19/yunxi/beat-4.mp3",
+          "durationSec": 11.808,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.79,
+              "text": "来看林汐老师双手演绎莫扎特《小星星》原版主属织体：注意听第四小节半终止时的轻轻呼吸，与第八小节完满终止的圆满收束！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep19/yunxi/beat-5.mp3",
+          "durationSec": 15.048,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.112,
+              "text": "恭喜通过第十九课！"
+            },
+            {
+              "start": 2.062,
+              "end": 6.714,
+              "text": "你已经学会用音乐语法读懂四加四问答结构。"
+            },
+            {
+              "start": 6.714,
+              "end": 14.987,
+              "text": "下一课，我们开启总谱 X 光机，透视莫扎特如何把《小星星》变身成华丽的变奏曲！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

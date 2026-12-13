@@ -1,0 +1,244 @@
+{
+  "episode": "g1-u4-l24",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-0.mp3",
+          "durationSec": 22.056,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.855,
+              "text": "欢迎踏上一年级年度结业盛典的大音乐厅红毯！"
+            },
+            {
+              "start": 4.805,
+              "end": 18.75,
+              "text": "回望二十四节硬核课程，你从一根振动的物理琴弦出发，学会了固定调直读、八分听写、中西调式、三和弦、无伴奏视唱与莫扎特总谱解剖。"
+            },
+            {
+              "start": 18.75,
+              "end": 21.992,
+              "text": "现在迎接年度三站收官验收！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-1.mp3",
+          "durationSec": 10.44,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.717,
+              "text": "年度验收第一站：中西调式、大小三度与纯五度综合听觉终审！"
+            },
+            {
+              "start": 6.667,
+              "end": 10.391,
+              "text": "展现你经过一整年打磨的显微镜耳朵！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-2.mp3",
+          "durationSec": 9.576,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.04,
+              "text": "年度验收第二站：三音工作记忆与二四拍节奏综合听记！"
+            },
+            {
+              "start": 5.99,
+              "end": 9.519,
+              "text": "稳住呼吸，精准记录每一颗音符！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-3.mp3",
+          "durationSec": 10.368,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.714,
+              "text": "年度验收第三站：大音乐厅四小节无伴奏终审视唱！"
+            },
+            {
+              "start": 5.664,
+              "end": 10.312,
+              "text": "用最清澈零滑音的歌声点亮一年级最高荣誉！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-4.mp3",
+          "durationSec": 12.456,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.198,
+              "text": "全场掌声响起！"
+            },
+            {
+              "start": 2.148,
+              "end": 12.395,
+              "text": "先欣赏林汐老师在大音乐厅三角钢琴上奏响的一年级年度结业礼赞，随后隆重揭晓你的年度天赋白皮书！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep24/xiaoxiao/beat-5.mp3",
+          "durationSec": 20.328,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.685,
+              "text": "恭喜你圆满完成音枢一年级全部二十四课时！"
+            },
+            {
+              "start": 4.635,
+              "end": 9.713,
+              "text": "一年级音乐认知与天赋潜能白皮书》已正式签发。"
+            },
+            {
+              "start": 9.714,
+              "end": 20.261,
+              "text": "你已具备全面升入二年级的硬核专业底座——现在点击下方按钮，即刻推开二年级大谱表与巴赫复调世界的大门！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep24/yunxi/beat-0.mp3",
+          "durationSec": 21.288,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.419,
+              "text": "欢迎踏上一年级年度结业盛典的大音乐厅红毯！"
+            },
+            {
+              "start": 4.369,
+              "end": 17.926,
+              "text": "回望二十四节硬核课程，你从一根振动的物理琴弦出发，学会了固定调直读、八分听写、中西调式、三和弦、无伴奏视唱与莫扎特总谱解剖。"
+            },
+            {
+              "start": 17.925,
+              "end": 21.224,
+              "text": "现在迎接年度三站收官验收！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep24/yunxi/beat-1.mp3",
+          "durationSec": 10.392,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 6.506,
+              "text": "年度验收第一站：中西调式、大小三度与纯五度综合听觉终审！"
+            },
+            {
+              "start": 6.456,
+              "end": 10.322,
+              "text": "展现你经过一整年打磨的显微镜耳朵！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep24/yunxi/beat-2.mp3",
+          "durationSec": 9.288,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.604,
+              "text": "年度验收第二站：三音工作记忆与二四拍节奏综合听记！"
+            },
+            {
+              "start": 5.554,
+              "end": 9.214,
+              "text": "稳住呼吸，精准记录每一颗音符！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep24/yunxi/beat-3.mp3",
+          "durationSec": 10.056,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.321,
+              "text": "年度验收第三站：大音乐厅四小节无伴奏终审视唱！"
+            },
+            {
+              "start": 5.271,
+              "end": 9.987,
+              "text": "用最清澈零滑音的歌声点亮一年级最高荣誉！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep24/yunxi/beat-4.mp3",
+          "durationSec": 11.928,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.138,
+              "text": "全场掌声响起！"
+            },
+            {
+              "start": 2.088,
+              "end": 11.856,
+              "text": "先欣赏林汐老师在大音乐厅三角钢琴上奏响的一年级年度结业礼赞，随后隆重揭晓你的年度天赋白皮书！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep24/yunxi/beat-5.mp3",
+          "durationSec": 19.536,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.38,
+              "text": "恭喜你圆满完成音枢一年级全部二十四课时！"
+            },
+            {
+              "start": 4.33,
+              "end": 9.317,
+              "text": "一年级音乐认知与天赋潜能白皮书》已正式签发。"
+            },
+            {
+              "start": 9.317,
+              "end": 19.472,
+              "text": "你已具备全面升入二年级的硬核专业底座——现在点击下方按钮，即刻推开二年级大谱表与巴赫复调世界的大门！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

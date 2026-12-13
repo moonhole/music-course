@@ -270,7 +270,7 @@ export function evaluateEighthSubdivisionTaps(
 // 3. INTERVAL EAR-TRAINING EVALUATOR (M2 / M3 / P5 — Ep10, Ep11, Ep12)
 // ============================================================================
 
-export type Unit2IntervalKind = 'M2' | 'M3' | 'P5';
+export type Unit2IntervalKind = 'm2' | 'M2' | 'm3' | 'M3' | 'P4' | 'P5' | 'm6' | 'M6' | 'P8';
 
 export interface IntervalTrialSpec {
   id: number;
@@ -285,24 +285,15 @@ export const INTERVAL_META: Record<
   Unit2IntervalKind,
   { name: string; semitones: number; ratio: string; colorDesc: string }
 > = {
-  M2: {
-    name: '大二度 (M2)',
-    semitones: 2,
-    ratio: '9:8',
-    colorDesc: '相邻全音、微微紧贴摩擦',
-  },
-  M3: {
-    name: '大三度 (M3)',
-    semitones: 4,
-    ratio: '5:4',
-    colorDesc: '阳光温暖、明亮甜美协和',
-  },
-  P5: {
-    name: '纯五度 (P5)',
-    semitones: 7,
-    ratio: '3:2',
-    colorDesc: '宽广空灵、如号角般极度稳固',
-  },
+  m2: { name: '小二度 (m2)', semitones: 1, ratio: '16:15', colorDesc: '紧贴半音、极强尖锐摩擦感' },
+  M2: { name: '大二度 (M2)', semitones: 2, ratio: '9:8', colorDesc: '相邻全音、微微紧贴摩擦' },
+  m3: { name: '小三度 (m3)', semitones: 3, ratio: '6:5', colorDesc: '柔和微暗、温柔忧郁色彩' },
+  M3: { name: '大三度 (M3)', semitones: 4, ratio: '5:4', colorDesc: '阳光温暖、明亮甜美协和' },
+  P4: { name: '纯四度 (P4)', semitones: 5, ratio: '4:3', colorDesc: '清亮号角上行、庄严昂扬' },
+  P5: { name: '纯五度 (P5)', semitones: 7, ratio: '3:2', colorDesc: '宽广空灵、如古钟般极度稳固' },
+  m6: { name: '小六度 (m6)', semitones: 8, ratio: '8:5', colorDesc: '深情叹息、缠绵抒情张力' },
+  M6: { name: '大六度 (M6)', semitones: 9, ratio: '5:3', colorDesc: '开阔欢欣、明亮抒情桥梁' },
+  P8: { name: '纯八度 (P8)', semitones: 12, ratio: '2:1', colorDesc: '倍频完全融合、双音合一' },
 };
 
 export interface IntervalQuizReport {

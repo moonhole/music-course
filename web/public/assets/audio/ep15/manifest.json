@@ -1,0 +1,234 @@
+{
+  "episode": "g1-u3-l15",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.528,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.889,
+              "text": "上学期我们唱熟了挨着走的级进旋律，但真实作品里音符经常隔着台阶跳起来！"
+            },
+            {
+              "start": 7.839,
+              "end": 18.451,
+              "text": "先听下面两遍从多直接跳到米再跳到梭的演唱：哪一遍精准命中高音，而哪一遍跳起来时悄悄偏低滑行了呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-1.mp3",
+          "durationSec": 17.352,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.422,
+              "text": "为什么初学者一跳进就容易唱低？"
+            },
+            {
+              "start": 3.372,
+              "end": 6.158,
+              "text": "因为耳朵里没有隐形阶梯！"
+            },
+            {
+              "start": 6.159,
+              "end": 17.292,
+              "text": "专业视唱秘诀叫做隐形经过音搭桥：唱多跳米之前，在心里飞快默念一遍来再直接唱出米，音准立刻稳如磐石！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.344,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.349,
+              "text": "现在进入主和弦分解三度、五度小跳无伴奏视唱台！"
+            },
+            {
+              "start": 5.299,
+              "end": 16.289,
+              "text": "考场只给一声中央多基准音，请你用内心搭桥法干净唱完四小节含三度与五度跳进的旋律，接受宣纸红铅笔检验！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-3.mp3",
+          "durationSec": 13.32,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.787,
+              "text": "复盘刚才跳进视唱的红铅笔谱面！"
+            },
+            {
+              "start": 3.737,
+              "end": 13.242,
+              "text": "重点点击发生三度或五度跳进的两个音符反复复听，感受从稳固根音起跳时气息向上托举的力量。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-4.mp3",
+          "durationSec": 13.92,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.867,
+              "text": "跟着林汐老师的三角钢琴示范走一遍这条跳进旋律：右手一、三、五指清脆勾勒主和弦分解骨架，体会手指跨度与喉咙内听觉的同步对应。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep15/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.016,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.368,
+              "text": "恭喜闯过第十五课！"
+            },
+            {
+              "start": 2.318,
+              "end": 8.203,
+              "text": "你已经突破了纯级进限制，能无伴奏唱准三度与五度小跳。"
+            },
+            {
+              "start": 8.203,
+              "end": 13.945,
+              "text": "下一课，我们将训练大脑里的录音机——三音旋律组工作记忆！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep15/yunxi/beat-0.mp3",
+          "durationSec": 17.712,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.241,
+              "text": "上学期我们唱熟了挨着走的级进旋律，但真实作品里音符经常隔着台阶跳起来！"
+            },
+            {
+              "start": 7.191,
+              "end": 17.642,
+              "text": "先听下面两遍从多直接跳到米再跳到梭的演唱：哪一遍精准命中高音，而哪一遍跳起来时悄悄偏低滑行了呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep15/yunxi/beat-1.mp3",
+          "durationSec": 16.728,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.233,
+              "text": "为什么初学者一跳进就容易唱低？"
+            },
+            {
+              "start": 3.183,
+              "end": 5.812,
+              "text": "因为耳朵里没有隐形阶梯！"
+            },
+            {
+              "start": 5.812,
+              "end": 16.65,
+              "text": "专业视唱秘诀叫做隐形经过音搭桥：唱多跳米之前，在心里飞快默念一遍来再直接唱出米，音准立刻稳如磐石！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep15/yunxi/beat-2.mp3",
+          "durationSec": 16.032,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.449,
+              "text": "现在进入主和弦分解三度、五度小跳无伴奏视唱台！"
+            },
+            {
+              "start": 5.399,
+              "end": 15.979,
+              "text": "考场只给一声中央多基准音，请你用内心搭桥法干净唱完四小节含三度与五度跳进的旋律，接受宣纸红铅笔检验！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep15/yunxi/beat-3.mp3",
+          "durationSec": 12.6,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.272,
+              "text": "复盘刚才跳进视唱的红铅笔谱面！"
+            },
+            {
+              "start": 3.222,
+              "end": 12.539,
+              "text": "重点点击发生三度或五度跳进的两个音符反复复听，感受从稳固根音起跳时气息向上托举的力量。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep15/yunxi/beat-4.mp3",
+          "durationSec": 13.608,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.607,
+              "text": "跟着林汐老师的三角钢琴示范走一遍这条跳进旋律：右手一、三、五指清脆勾勒主和弦分解骨架，体会手指跨度与喉咙内听觉的同步对应。"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep15/yunxi/beat-5.mp3",
+          "durationSec": 13.728,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.112,
+              "text": "恭喜闯过第十五课！"
+            },
+            {
+              "start": 2.062,
+              "end": 8.028,
+              "text": "你已经突破了纯级进限制，能无伴奏唱准三度与五度小跳。"
+            },
+            {
+              "start": 8.028,
+              "end": 13.659,
+              "text": "下一课，我们将训练大脑里的录音机——三音旋律组工作记忆！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

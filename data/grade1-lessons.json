@@ -39,12 +39,12 @@
       "title": "中国 C 宫五声与大小三度微距离",
       "goal": "建立中西双调式听觉，发现白键天然半音并分辨大小三度，攻克三度/五度小跳视唱与 3 音组工作记忆。",
       "lessons": [
-        { "number": 13, "id": "G1-L13", "title": "少两个音的魔力：走进中国 C 宫五声调式", "focus": "C 宫五声宫商角徵羽 vs 七声自然大调色彩对比", "interaction": "钢琴熄灭 Fa/Si 即兴古风短句 + 调式盲听", "status": "planned" },
-        { "number": 14, "id": "G1-L14", "title": "藏在白键里的半步：Mi-Fa 天然半音与大/小三度", "focus": "肉眼识别天然半音、推导大三（4 半音）与小三（3 半音）", "interaction": "键盘显微镜找半音 + 大小三度 A/B 3 秒纠错对比", "status": "planned" },
-        { "number": 15, "id": "G1-L15", "title": "跳起来也唱准：主和弦分解三度/五度小跳视唱", "focus": "用内心听觉搭桥唱准三度与五度跳进不偏低", "interaction": "隐形经过音搭桥训练 + 跳进无伴奏新谱视唱", "status": "planned" },
-        { "number": 16, "id": "G1-L16", "title": "大脑里的录音机：3 音旋律组工作记忆特训", "focus": "短时听觉工作记忆复放与五线谱轮廓听记", "interaction": "5 组 3 音组盲听模唱 + 宣纸五线谱落点听写", "status": "planned" },
-        { "number": 17, "id": "G1-L17", "title": "左右手合作：为五声旋律配上 C-G 主属低音", "focus": "左手托举主属长音骨架、右手弹唱初建纵向听觉", "interaction": "干唱 vs 主属双音对比 + 双手合奏弹唱", "status": "planned" },
-        { "number": 18, "id": "G1-L18", "title": "【阶段验收 III】东方雅室听觉挑战赛", "focus": "五声调式、大小三度、3 音组与跳进视唱综合核验", "interaction": "四关闯关 + 刷新纸质《个人听觉混淆手账》", "status": "planned", "isCheckpoint": true }
+        { "number": 13, "id": "G1-L13", "title": "少两个音的魔力：走进中国 C 宫五声调式", "focus": "C 宫五声宫商角徵羽 vs 七声自然大调色彩对比", "interaction": "钢琴熄灭 Fa/Si 即兴古风短句 + 调式盲听", "status": "playable" },
+        { "number": 14, "id": "G1-L14", "title": "藏在白键里的半步：Mi-Fa 天然半音与大/小三度", "focus": "肉眼识别天然半音、推导大三（4 半音）与小三（3 半音）", "interaction": "键盘显微镜找半音 + 大小三度 A/B 3 秒纠错对比", "status": "playable" },
+        { "number": 15, "id": "G1-L15", "title": "跳起来也唱准：主和弦分解三度/五度小跳视唱", "focus": "用内心听觉搭桥唱准三度与五度跳进不偏低", "interaction": "隐形经过音搭桥训练 + 跳进无伴奏新谱视唱", "status": "playable" },
+        { "number": 16, "id": "G1-L16", "title": "大脑里的录音机：3 音旋律组工作记忆特训", "focus": "短时听觉工作记忆复放与五线谱轮廓听记", "interaction": "5 组 3 音组盲听模唱 + 宣纸五线谱落点听写", "status": "playable" },
+        { "number": 17, "id": "G1-L17", "title": "左右手合作：为五声旋律配上 C-G 主属低音", "focus": "左手托举主属长音骨架、右手弹唱初建纵向听觉", "interaction": "干唱 vs 主属双音对比 + 双手合奏弹唱", "status": "playable" },
+        { "number": 18, "id": "G1-L18", "title": "【阶段验收 III】东方雅室听觉挑战赛", "focus": "五声调式、大小三度、3 音组与跳进视唱综合核验", "interaction": "四关闯关 + 刷新纸质《个人听觉混淆手账》", "status": "playable", "isCheckpoint": true }
       ]
     },
     {
@@ -53,12 +53,12 @@
       "title": "总谱解剖莫扎特《小星星》与年度晋级盛典",
       "goal": "拿真实总谱解剖 4+4 问答终止与骨干音变奏，掌握力度与连跳音控制，完成首条 4 小节原创无伴奏首演。",
       "lessons": [
-        { "number": 19, "id": "G1-L19", "title": "乐句会聊天：解剖《小星星》4+4 问答结构", "focus": "上句半终止（问号）与下句完满终止（句号）的建筑感", "interaction": "宣纸总谱圈问答乐句 + 破坏尾音悬空听辨实验", "status": "planned" },
-        { "number": 20, "id": "G1-L20", "title": "莫扎特的变身术：透视《小星星变奏曲》骨干音", "focus": "八分音符密集经过音变奏与强拍不变骨干音骨架", "interaction": "总谱 X 光透视圈骨干音 + 抗干扰稳唱主干旋律", "status": "planned" },
-        { "number": 21, "id": "G1-L21", "title": "控制声音的体积与弹性：力度 p/mf/f 与连跳音", "focus": "连音线 Legato、跳音点 Staccato 与动态分贝控制", "interaction": "麦克风按 f→p 力度记号演唱观察实时音量包络", "status": "planned" },
-        { "number": 22, "id": "G1-L22", "title": "我的第一首 4 小节作品：自主谱曲与无伴奏首演", "focus": "综合运用拍号、五声/大调与问答落音完成 4 小节创作", "interaction": "宣纸拖拽作曲校验 + 无伴奏首演自动配主属钢琴伴奏", "status": "planned" },
-        { "number": 23, "id": "G1-L23", "title": "附小考场全真预演：五项联测与心理脱敏", "focus": "还原央/上音附小低段面试流程与一次性考评心态", "interaction": "无提示五项全真模拟 + 教授红铅笔逐项诊断", "status": "planned" },
-        { "number": 24, "id": "G1-L24", "title": "【年度结业盛典】大音乐厅晋级验收与天赋白皮书", "focus": "一年级五支柱总验收与 G2 进路分级建议", "interaction": "结业大闯关 + 自动签发《一年级音乐认知与天赋潜能白皮书》", "status": "planned", "isCheckpoint": true }
+        { "number": 19, "id": "G1-L19", "title": "乐句会聊天：解剖《小星星》4+4 问答结构", "focus": "上句半终止（问号）与下句完满终止（句号）的建筑感", "interaction": "宣纸总谱圈问答乐句 + 破坏尾音悬空听辨实验", "status": "playable" },
+        { "number": 20, "id": "G1-L20", "title": "莫扎特的变身术：透视《小星星变奏曲》骨干音", "focus": "八分音符密集经过音变奏与强拍不变骨干音骨架", "interaction": "总谱 X 光透视圈骨干音 + 抗干扰稳唱主干旋律", "status": "playable" },
+        { "number": 21, "id": "G1-L21", "title": "控制声音的体积与弹性：力度 p/mf/f 与连跳音", "focus": "连音线 Legato、跳音点 Staccato 与动态分贝控制", "interaction": "麦克风按 f→p 力度记号演唱观察实时音量包络", "status": "playable" },
+        { "number": 22, "id": "G1-L22", "title": "我的第一首 4 小节作品：自主谱曲与无伴奏首演", "focus": "综合运用拍号、五声/大调与问答落音完成 4 小节创作", "interaction": "宣纸拖拽作曲校验 + 无伴奏首演自动配主属钢琴伴奏", "status": "playable" },
+        { "number": 23, "id": "G1-L23", "title": "附小考场全真预演：五项联测与心理脱敏", "focus": "还原央/上音附小低段面试流程与一次性考评心态", "interaction": "无提示五项全真模拟 + 教授红铅笔逐项诊断", "status": "playable" },
+        { "number": 24, "id": "G1-L24", "title": "【年度结业盛典】大音乐厅晋级验收与天赋白皮书", "focus": "一年级五支柱总验收与 G2 进路分级建议", "interaction": "结业大闯关 + 自动签发《一年级音乐认知与天赋潜能白皮书》", "status": "playable", "isCheckpoint": true }
       ]
     }
   ]

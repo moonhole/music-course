@@ -1,0 +1,234 @@
+{
+  "episode": "g1-u4-l23",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-0.mp3",
+          "durationSec": 16.848,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.24,
+              "text": "在央音、上音附小和专业院团面试中，平时练得再好，一紧张也容易打折扣。"
+            },
+            {
+              "start": 8.19,
+              "end": 16.784,
+              "text": "今天我们开启零提示五项全真模拟预演，带你提前适应一次性考评节奏，完成心理脱敏！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-1.mp3",
+          "durationSec": 9.768,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.336,
+              "text": "模拟考第一项：c1 到 g1 极速固定调闪卡直读！"
+            },
+            {
+              "start": 5.286,
+              "end": 9.713,
+              "text": "深呼吸放松肩膀，五道题一口气稳准作答！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-2.mp3",
+          "durationSec": 9.624,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.727,
+              "text": "模拟考第二项：大小三度、大二度与纯五度混合盲听！"
+            },
+            {
+              "start": 5.677,
+              "end": 9.557,
+              "text": "不要急于抢答，听清泛音色彩再落子！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-3.mp3",
+          "durationSec": 8.928,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.672,
+              "text": "模拟考第三项：二四拍双八分节奏听记！"
+            },
+            {
+              "start": 4.622,
+              "end": 8.867,
+              "text": "紧抓预备拍速度，两遍听清果断还原！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-4.mp3",
+          "durationSec": 11.256,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.61,
+              "text": "模拟考第四项：四小节无伴奏新谱视唱一次性录音！"
+            },
+            {
+              "start": 5.56,
+              "end": 11.185,
+              "text": "先给中央多基准音，心里默唱两秒再干脆起音零滑音！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep23/xiaoxiao/beat-5.mp3",
+          "durationSec": 14.473,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.394,
+              "text": "全真预演圆满收官！"
+            },
+            {
+              "start": 2.344,
+              "end": 6.953,
+              "text": "你已经用稳定从容的心态走完附小考场全流程。"
+            },
+            {
+              "start": 6.953,
+              "end": 14.401,
+              "text": "下一课就是一年级终极盛典——大音乐厅年度晋级验收与天赋白皮书签发！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep23/yunxi/beat-0.mp3",
+          "durationSec": 15.744,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.614,
+              "text": "在央音、上音附小和专业院团面试中，平时练得再好，一紧张也容易打折扣。"
+            },
+            {
+              "start": 7.564,
+              "end": 15.67,
+              "text": "今天我们开启零提示五项全真模拟预演，带你提前适应一次性考评节奏，完成心理脱敏！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep23/yunxi/beat-1.mp3",
+          "durationSec": 9.864,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.063,
+              "text": "模拟考第一项：c1 到 g1 极速固定调闪卡直读！"
+            },
+            {
+              "start": 5.013,
+              "end": 9.807,
+              "text": "深呼吸放松肩膀，五道题一口气稳准作答！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep23/yunxi/beat-2.mp3",
+          "durationSec": 9.792,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.797,
+              "text": "模拟考第二项：大小三度、大二度与纯五度混合盲听！"
+            },
+            {
+              "start": 5.747,
+              "end": 9.729,
+              "text": "不要急于抢答，听清泛音色彩再落子！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep23/yunxi/beat-3.mp3",
+          "durationSec": 8.832,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.29,
+              "text": "模拟考第三项：二四拍双八分节奏听记！"
+            },
+            {
+              "start": 4.24,
+              "end": 8.763,
+              "text": "紧抓预备拍速度，两遍听清果断还原！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep23/yunxi/beat-4.mp3",
+          "durationSec": 11.016,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.269,
+              "text": "模拟考第四项：四小节无伴奏新谱视唱一次性录音！"
+            },
+            {
+              "start": 5.219,
+              "end": 10.954,
+              "text": "先给中央多基准音，心里默唱两秒再干脆起音零滑音！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep23/yunxi/beat-5.mp3",
+          "durationSec": 13.848,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.55,
+              "text": "全真预演圆满收官！"
+            },
+            {
+              "start": 2.5,
+              "end": 6.933,
+              "text": "你已经用稳定从容的心态走完附小考场全流程。"
+            },
+            {
+              "start": 6.933,
+              "end": 13.776,
+              "text": "下一课就是一年级终极盛典——大音乐厅年度晋级验收与天赋白皮书签发！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

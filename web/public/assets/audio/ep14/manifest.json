@@ -1,0 +1,234 @@
+{
+  "episode": "g1-u3-l14",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-0.mp3",
+          "durationSec": 17.425,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.484,
+              "text": "把钢琴键床放大十倍仔细看：白键和白键之间大多隔着一颗黑键，但有两对邻居之间居然紧贴在一起、没有黑键阻隔！"
+            },
+            {
+              "start": 11.484,
+              "end": 17.356,
+              "text": "先听下面两组邻音，哪一组距离更近、显得格外紧张微缩呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-1.mp3",
+          "durationSec": 18.096,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.211,
+              "text": "正是米发和西多！"
+            },
+            {
+              "start": 2.161,
+              "end": 5.221,
+              "text": "它们是藏在白键里的天然半音。"
+            },
+            {
+              "start": 5.221,
+              "end": 18.02,
+              "text": "只要数一数包含几个半音，就能精准算清音程密码：大三度包含四个半音，听起来阳光明亮；小三度只有三个半音，听起来温柔忧郁！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.829,
+              "text": "现在启动大小三度微距离盲听与三秒纠错台！"
+            },
+            {
+              "start": 4.779,
+              "end": 16.745,
+              "text": "系统将随机播放大三度与小三度，答错时立刻为你 AB 对比播放只差一个半音的两种色彩，把耳朵的色彩辨别力磨到极致！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-3.mp3",
+          "durationSec": 15.096,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.318,
+              "text": "在钢琴显微镜上亲手验证！"
+            },
+            {
+              "start": 3.268,
+              "end": 15.026,
+              "text": "请你分别按响构成天然半音的米发两键，再按出大三度与小三度的三音色彩对比，用指尖记住这仅仅一格半音的情绪魔法。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-4.mp3",
+          "durationSec": 13.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.724,
+              "text": "看林汐老师同屏示范大三度与小三度在键盘上的手指距离对比：同样是三度骨架，降下半个音，画面立刻从晴朗晨光切换成幽静暮色！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep14/xiaoxiao/beat-5.mp3",
+          "durationSec": 12.936,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.417,
+              "text": "太棒了！"
+            },
+            {
+              "start": 1.367,
+              "end": 5.586,
+              "text": "你已经掌握天然半音与大小三度精准推导。"
+            },
+            {
+              "start": 5.586,
+              "end": 12.865,
+              "text": "下一课，我们挑战把主和弦拆开唱准——攻克三度与五度跳进无伴奏视唱！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep14/yunxi/beat-0.mp3",
+          "durationSec": 16.176,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.565,
+              "text": "把钢琴键床放大十倍仔细看：白键和白键之间大多隔着一颗黑键，但有两对邻居之间居然紧贴在一起、没有黑键阻隔！"
+            },
+            {
+              "start": 10.515,
+              "end": 16.121,
+              "text": "先听下面两组邻音，哪一组距离更近、显得格外紧张微缩呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep14/yunxi/beat-1.mp3",
+          "durationSec": 16.992,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.047,
+              "text": "正是米发和西多！"
+            },
+            {
+              "start": 1.997,
+              "end": 4.729,
+              "text": "它们是藏在白键里的天然半音。"
+            },
+            {
+              "start": 4.729,
+              "end": 16.92,
+              "text": "只要数一数包含几个半音，就能精准算清音程密码：大三度包含四个半音，听起来阳光明亮；小三度只有三个半音，听起来温柔忧郁！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep14/yunxi/beat-2.mp3",
+          "durationSec": 15.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.612,
+              "text": "现在启动大小三度微距离盲听与三秒纠错台！"
+            },
+            {
+              "start": 4.562,
+              "end": 15.413,
+              "text": "系统将随机播放大三度与小三度，答错时立刻为你 AB 对比播放只差一个半音的两种色彩，把耳朵的色彩辨别力磨到极致！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep14/yunxi/beat-3.mp3",
+          "durationSec": 14.4,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.117,
+              "text": "在钢琴显微镜上亲手验证！"
+            },
+            {
+              "start": 3.067,
+              "end": 14.33,
+              "text": "请你分别按响构成天然半音的米发两键，再按出大三度与小三度的三音色彩对比，用指尖记住这仅仅一格半音的情绪魔法。"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep14/yunxi/beat-4.mp3",
+          "durationSec": 13.56,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 13.542,
+              "text": "看林汐老师同屏示范大三度与小三度在键盘上的手指距离对比：同样是三度骨架，降下半个音，画面立刻从晴朗晨光切换成幽静暮色！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep14/yunxi/beat-5.mp3",
+          "durationSec": 12.432,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 1.455,
+              "text": "太棒了！"
+            },
+            {
+              "start": 1.405,
+              "end": 5.464,
+              "text": "你已经掌握天然半音与大小三度精准推导。"
+            },
+            {
+              "start": 5.464,
+              "end": 12.371,
+              "text": "下一课，我们挑战把主和弦拆开唱准——攻克三度与五度跳进无伴奏视唱！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

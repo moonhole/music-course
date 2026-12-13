@@ -1,0 +1,214 @@
+{
+  "episode": "g1-u4-l21",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-0.mp3",
+          "durationSec": 21.456,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.37,
+              "text": "同样的音高和节奏，为什么专业演奏家弹出来感人至深，机器播出来却呆板冰冷？"
+            },
+            {
+              "start": 8.32,
+              "end": 12.877,
+              "text": "秘密在于力度强弱变化与连音跳音的弹性！"
+            },
+            {
+              "start": 12.878,
+              "end": 21.394,
+              "text": "先盲听下面两段：哪一段把声音唱出了颗粒弹跳的跳音点，而另一段像丝绸般连绵不断？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-1.mp3",
+          "durationSec": 16.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 16.732,
+              "text": "认识意大利语专业表情密码：字母 p 代表轻柔安静，mf 代表自然中强，f 代表饱满强音；音符头上画圆弧叫做连音线 Legato，音符上下点小黑点叫做跳音 Staccato！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.392,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.396,
+              "text": "现在开启实时分贝包络动态仪！"
+            },
+            {
+              "start": 3.346,
+              "end": 16.328,
+              "text": "对着麦克风或用模拟滑块，按谱面指示平稳唱出由轻柔 p 到中强 mf 再到饱满 f 的声音体积台阶，把音量包络稳稳控进目标色带！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-3.mp3",
+          "durationSec": 12.288,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.227,
+              "text": "检验你的连音与跳音听辨敏感度：盲听四组真实钢琴与独奏小提琴示范，一耳朵分辨丝绸连奏、颗粒跳音以及由弱渐强！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-4.mp3",
+          "durationSec": 12.576,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.513,
+              "text": "看林汐老师演示同一乐句的两种表情变身：第一遍连音如歌柔美，第二遍跳音轻巧俏皮，体会触键速度和离键高度的奇妙差异！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep21/xiaoxiao/beat-5.mp3",
+          "durationSec": 16.08,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.537,
+              "text": "恭喜通过第二十一课！"
+            },
+            {
+              "start": 2.487,
+              "end": 8.763,
+              "text": "你的音乐表达已经从弹对音跃升为有呼吸、有色彩的立体演奏。"
+            },
+            {
+              "start": 8.763,
+              "end": 16.016,
+              "text": "下一课，你将迎来人生第一次当作曲家——创作并首演你的四小节原创作品！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep21/yunxi/beat-0.mp3",
+          "durationSec": 20.448,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 7.821,
+              "text": "同样的音高和节奏，为什么专业演奏家弹出来感人至深，机器播出来却呆板冰冷？"
+            },
+            {
+              "start": 7.771,
+              "end": 12.346,
+              "text": "秘密在于力度强弱变化与连音跳音的弹性！"
+            },
+            {
+              "start": 12.345,
+              "end": 20.386,
+              "text": "先盲听下面两段：哪一段把声音唱出了颗粒弹跳的跳音点，而另一段像丝绸般连绵不断？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep21/yunxi/beat-1.mp3",
+          "durationSec": 15.48,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 15.462,
+              "text": "认识意大利语专业表情密码：字母 p 代表轻柔安静，mf 代表自然中强，f 代表饱满强音；音符头上画圆弧叫做连音线 Legato，音符上下点小黑点叫做跳音 Staccato！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep21/yunxi/beat-2.mp3",
+          "durationSec": 14.808,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.795,
+              "text": "现在开启实时分贝包络动态仪！"
+            },
+            {
+              "start": 2.745,
+              "end": 14.742,
+              "text": "对着麦克风或用模拟滑块，按谱面指示平稳唱出由轻柔 p 到中强 mf 再到饱满 f 的声音体积台阶，把音量包络稳稳控进目标色带！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep21/yunxi/beat-3.mp3",
+          "durationSec": 11.4,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.377,
+              "text": "检验你的连音与跳音听辨敏感度：盲听四组真实钢琴与独奏小提琴示范，一耳朵分辨丝绸连奏、颗粒跳音以及由弱渐强！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep21/yunxi/beat-4.mp3",
+          "durationSec": 11.688,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 11.674,
+              "text": "看林汐老师演示同一乐句的两种表情变身：第一遍连音如歌柔美，第二遍跳音轻巧俏皮，体会触键速度和离键高度的奇妙差异！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep21/yunxi/beat-5.mp3",
+          "durationSec": 15.072,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.279,
+              "text": "恭喜通过第二十一课！"
+            },
+            {
+              "start": 2.229,
+              "end": 8.208,
+              "text": "你的音乐表达已经从弹对音跃升为有呼吸、有色彩的立体演奏。"
+            },
+            {
+              "start": 8.209,
+              "end": 15.0,
+              "text": "下一课，你将迎来人生第一次当作曲家——创作并首演你的四小节原创作品！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

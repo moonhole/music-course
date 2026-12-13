@@ -1,0 +1,214 @@
+{
+  "episode": "g1-u3-l17",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-0.mp3",
+          "durationSec": 18.024,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.438,
+              "text": "一个人清唱旋律很纯粹，但加上左手厚实的低音根基，整首乐曲立刻像建筑一样立了起来！"
+            },
+            {
+              "start": 8.438,
+              "end": 17.969,
+              "text": "先对比听下面两遍五声旋律：哪一遍加上了主音多与属音梭的低音支柱，听起来更有纵深空间感呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-1.mp3",
+          "durationSec": 16.08,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 10.521,
+              "text": "在和声世界里，多是温暖踏实的家，叫做主音；梭像一阵向外推动的风，叫做属音，总想带着旋律回到多！"
+            },
+            {
+              "start": 10.521,
+              "end": 16.003,
+              "text": "分别点击主音与属音低音柱，感受它们托住旋律的引力！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-2.mp3",
+          "durationSec": 16.344,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.461,
+              "text": "现在进入双手合奏弹唱体验台！"
+            },
+            {
+              "start": 3.411,
+              "end": 16.263,
+              "text": "请你按照指示，左手用五指稳托低音多、一指托住属音梭，右手配合弹出清澈的 C 宫五声旋律，初建横向旋律加纵向低音的立体听觉！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-3.mp3",
+          "durationSec": 14.976,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.922,
+              "text": "接下来检验你的纵向双音辨别力：系统将同时奏响左手低音与右手旋律，请你听辨这一小节底下托着的是稳固回家感的主音多，还是带有推力的属音梭！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-4.mp3",
+          "durationSec": 12.697,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.643,
+              "text": "来看林汐老师完整示范这首双手五声小品：左手低音如古钟沉稳绵长，右手五声旋律清亮歌唱，左右手音量一轻一重层次分明！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep17/xiaoxiao/beat-5.mp3",
+          "durationSec": 13.752,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.459,
+              "text": "恭喜通过第十七课！"
+            },
+            {
+              "start": 2.409,
+              "end": 6.185,
+              "text": "你已经正式迈入双手纵向和声听觉。"
+            },
+            {
+              "start": 6.185,
+              "end": 13.698,
+              "text": "下一课是第三单元东方雅室听觉挑战赛，准备刷新你的专属听觉混淆手账！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep17/yunxi/beat-0.mp3",
+          "durationSec": 16.632,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 8.053,
+              "text": "一个人清唱旋律很纯粹，但加上左手厚实的低音根基，整首乐曲立刻像建筑一样立了起来！"
+            },
+            {
+              "start": 8.003,
+              "end": 16.56,
+              "text": "先对比听下面两遍五声旋律：哪一遍加上了主音多与属音梭的低音支柱，听起来更有纵深空间感呢？"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep17/yunxi/beat-1.mp3",
+          "durationSec": 14.712,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 9.251,
+              "text": "在和声世界里，多是温暖踏实的家，叫做主音；梭像一阵向外推动的风，叫做属音，总想带着旋律回到多！"
+            },
+            {
+              "start": 9.201,
+              "end": 14.652,
+              "text": "分别点击主音与属音低音柱，感受它们托住旋律的引力！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep17/yunxi/beat-2.mp3",
+          "durationSec": 15.264,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 3.478,
+              "text": "现在进入双手合奏弹唱体验台！"
+            },
+            {
+              "start": 3.428,
+              "end": 15.206,
+              "text": "请你按照指示，左手用五指稳托低音多、一指托住属音梭，右手配合弹出清澈的 C 宫五声旋律，初建横向旋律加纵向低音的立体听觉！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep17/yunxi/beat-3.mp3",
+          "durationSec": 14.232,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 14.212,
+              "text": "接下来检验你的纵向双音辨别力：系统将同时奏响左手低音与右手旋律，请你听辨这一小节底下托着的是稳固回家感的主音多，还是带有推力的属音梭！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep17/yunxi/beat-4.mp3",
+          "durationSec": 12.192,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 12.189,
+              "text": "来看林汐老师完整示范这首双手五声小品：左手低音如古钟沉稳绵长，右手五声旋律清亮歌唱，左右手音量一轻一重层次分明！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep17/yunxi/beat-5.mp3",
+          "durationSec": 13.2,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.138,
+              "text": "恭喜通过第十七课！"
+            },
+            {
+              "start": 2.088,
+              "end": 5.993,
+              "text": "你已经正式迈入双手纵向和声听觉。"
+            },
+            {
+              "start": 5.992,
+              "end": 13.144,
+              "text": "下一课是第三单元东方雅室听觉挑战赛，准备刷新你的专属听觉混淆手账！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

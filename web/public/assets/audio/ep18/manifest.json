@@ -1,0 +1,234 @@
+{
+  "episode": "g1-u3-l18",
+  "engine": "Azure Neural TTS (edge-tts) + FFmpeg Broadcast Loudnorm (-16 LUFS, 64k Mono)",
+  "voices": {
+    "xiaoxiao": {
+      "id": "xiaoxiao",
+      "label": "林汐老师（温润女声）",
+      "edgeVoice": "zh-CN-XiaoxiaoNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-0.mp3",
+          "durationSec": 19.176,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 5.532,
+              "text": "欢迎来到第三单元阶段验收——东方雅室听觉挑战赛！"
+            },
+            {
+              "start": 5.482,
+              "end": 19.102,
+              "text": "今天我们连续闯过三关：中西调式与大小三度盲听、三音工作记忆听记，以及跳进无伴奏视唱，验收完毕立即刷新你的个人听觉混淆手账！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-1.mp3",
+          "durationSec": 12.552,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.542,
+              "text": "第一关：大小三度与五声大调综合听辨！"
+            },
+            {
+              "start": 4.492,
+              "end": 12.487,
+              "text": "静心闭眼，连续分辨大小三度色彩与中西调式差异，不放过任何一个半音细节！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-2.mp3",
+          "durationSec": 10.8,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.412,
+              "text": "第二关：三音旋律工作记忆考场听写！"
+            },
+            {
+              "start": 4.362,
+              "end": 10.729,
+              "text": "盲听三组全新三音动机，在心里回放轮廓并精准落点还原！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-3.mp3",
+          "durationSec": 11.808,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.412,
+              "text": "第三关：主和弦小跳无伴奏视唱验收！"
+            },
+            {
+              "start": 4.362,
+              "end": 11.745,
+              "text": "只听基准音中央多，用内心经过音搭桥干脆唱准每一次三度与五度跳进！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-4.mp3",
+          "durationSec": 11.352,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.55,
+              "text": "三关验收全部交卷！"
+            },
+            {
+              "start": 2.5,
+              "end": 11.289,
+              "text": "先聆听林汐老师在东方雅室为你奏响五声主属合奏曲，随后展开你的第三单元听觉手账！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep18/xiaoxiao/beat-5.mp3",
+          "durationSec": 15.12,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.849,
+              "text": "恭喜圆满攻克第三单元！"
+            },
+            {
+              "start": 2.799,
+              "end": 6.471,
+              "text": "你的个人听觉混淆手账已更新归档。"
+            },
+            {
+              "start": 6.471,
+              "end": 15.052,
+              "text": "下周我们将步入一年级压轴第四单元——亲手拿真实总谱解剖莫扎特《小星星变奏曲》！"
+            }
+          ]
+        }
+      ]
+    },
+    "yunxi": {
+      "id": "yunxi",
+      "label": "沈砚老师（清朗男声）",
+      "edgeVoice": "zh-CN-YunxiNeural",
+      "tracks": [
+        {
+          "beatId": 0,
+          "url": "/assets/audio/ep18/yunxi/beat-0.mp3",
+          "durationSec": 18.24,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.921,
+              "text": "欢迎来到第三单元阶段验收——东方雅室听觉挑战赛！"
+            },
+            {
+              "start": 4.871,
+              "end": 18.17,
+              "text": "今天我们连续闯过三关：中西调式与大小三度盲听、三音工作记忆听记，以及跳进无伴奏视唱，验收完毕立即刷新你的个人听觉混淆手账！"
+            }
+          ]
+        },
+        {
+          "beatId": 1,
+          "url": "/assets/audio/ep18/yunxi/beat-1.mp3",
+          "durationSec": 12.384,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.56,
+              "text": "第一关：大小三度与五声大调综合听辨！"
+            },
+            {
+              "start": 4.51,
+              "end": 12.319,
+              "text": "静心闭眼，连续分辨大小三度色彩与中西调式差异，不放过任何一个半音细节！"
+            }
+          ]
+        },
+        {
+          "beatId": 2,
+          "url": "/assets/audio/ep18/yunxi/beat-2.mp3",
+          "durationSec": 10.344,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.212,
+              "text": "第二关：三音旋律工作记忆考场听写！"
+            },
+            {
+              "start": 4.162,
+              "end": 10.283,
+              "text": "盲听三组全新三音动机，在心里回放轮廓并精准落点还原！"
+            }
+          ]
+        },
+        {
+          "beatId": 3,
+          "url": "/assets/audio/ep18/yunxi/beat-3.mp3",
+          "durationSec": 11.568,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 4.444,
+              "text": "第三关：主和弦小跳无伴奏视唱验收！"
+            },
+            {
+              "start": 4.394,
+              "end": 11.507,
+              "text": "只听基准音中央多，用内心经过音搭桥干脆唱准每一次三度与五度跳进！"
+            }
+          ]
+        },
+        {
+          "beatId": 4,
+          "url": "/assets/audio/ep18/yunxi/beat-4.mp3",
+          "durationSec": 10.824,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.46,
+              "text": "三关验收全部交卷！"
+            },
+            {
+              "start": 2.41,
+              "end": 10.761,
+              "text": "先聆听林汐老师在东方雅室为你奏响五声主属合奏曲，随后展开你的第三单元听觉手账！"
+            }
+          ]
+        },
+        {
+          "beatId": 5,
+          "url": "/assets/audio/ep18/yunxi/beat-5.mp3",
+          "durationSec": 14.832,
+          "cues": [
+            {
+              "start": 0.1,
+              "end": 2.743,
+              "text": "恭喜圆满攻克第三单元！"
+            },
+            {
+              "start": 2.693,
+              "end": 6.198,
+              "text": "你的个人听觉混淆手账已更新归档。"
+            },
+            {
+              "start": 6.198,
+              "end": 14.755,
+              "text": "下周我们将步入一年级压轴第四单元——亲手拿真实总谱解剖莫扎特《小星星变奏曲》！"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

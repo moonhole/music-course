@@ -46,19 +46,19 @@ export const VOICE_PERSONA_META: Array<{
   },
 ];
 
-export type EpisodeAudioKey =
-  | 'ep01'
-  | 'ep02'
-  | 'ep03'
-  | 'ep04'
-  | 'ep05'
-  | 'ep06'
-  | 'ep07'
-  | 'ep08'
-  | 'ep09'
-  | 'ep10'
-  | 'ep11'
-  | 'ep12';
+export type Grade1EpisodeKey =
+  | 'ep01' | 'ep02' | 'ep03' | 'ep04' | 'ep05' | 'ep06'
+  | 'ep07' | 'ep08' | 'ep09' | 'ep10' | 'ep11' | 'ep12'
+  | 'ep13' | 'ep14' | 'ep15' | 'ep16' | 'ep17' | 'ep18'
+  | 'ep19' | 'ep20' | 'ep21' | 'ep22' | 'ep23' | 'ep24';
+
+export type Grade2EpisodeKey =
+  | 'g2-ep01' | 'g2-ep02' | 'g2-ep03' | 'g2-ep04' | 'g2-ep05' | 'g2-ep06'
+  | 'g2-ep07' | 'g2-ep08' | 'g2-ep09' | 'g2-ep10' | 'g2-ep11' | 'g2-ep12'
+  | 'g2-ep13' | 'g2-ep14' | 'g2-ep15' | 'g2-ep16' | 'g2-ep17' | 'g2-ep18'
+  | 'g2-ep19' | 'g2-ep20' | 'g2-ep21' | 'g2-ep22' | 'g2-ep23' | 'g2-ep24';
+
+export type EpisodeAudioKey = Grade1EpisodeKey | Grade2EpisodeKey;
 
 export function buildBeatAudioUrl(
   voiceId: VoicePersonaId,
@@ -118,7 +118,13 @@ export function formatMusicalSubtitle(spokenText: string): string {
     .replace(/二比一/g, '2:1')
     .replace(/三分之二/g, '2/3')
     .replace(/二四拍/g, '2/4 拍')
+    .replace(/三四拍/g, '3/4 拍')
     .replace(/四四拍/g, '4/4 拍')
+    .replace(/四比三/g, '4:3')
+    .replace(/四加四/g, '4+4')
+    .replace(/宫商角徵羽/g, '宫·商·角·徵·羽')
+    .replace(/米发/g, 'Mi–Fa')
+    .replace(/西多/g, 'Si–Do')
     .replace(/标准中央多/g, '标准中央 Do (c1)')
     .replace(/中央多，也就是小字一组\s*C/g, '中央 c1（Do）')
     .replace(/中央多、来、米、发、梭/g, 'c1 (Do)–d1 (Re)–e1 (Mi)–f1 (Fa)–g1 (Sol)')

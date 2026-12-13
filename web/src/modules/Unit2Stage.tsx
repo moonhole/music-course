@@ -1584,16 +1584,23 @@ export const Unit2Stage: React.FC<Unit2StageProps> = ({
               onClick={onShowAllLessons}
               className="cursor-pointer rounded-sm border border-[#7a6854] px-3.5 py-2 text-xs font-semibold text-[#2c221a] hover:bg-[#e7dac3]"
             >
-              查看下学期 13–24 课规划
+              浏览全部 24 课路线
             </button>
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => switchLesson('ep13', true)}
+                className="cursor-pointer rounded-sm bg-[#8f2026] px-3.5 py-2 text-xs font-bold text-[#fff8ee] hover:bg-[#a62930]"
+              >
+                开启下学期第 13 课：中国五声 →
+              </button>
               {onJumpToLab && (
                 <button
                   type="button"
                   onClick={() => onJumpToLab('teacher')}
                   className="cursor-pointer rounded-sm bg-[#1c694b] px-3.5 py-2 text-xs font-bold text-[#f6efe2] hover:bg-[#237f5b]"
                 >
-                  去数字老师播放器自由练谱 →
+                  去数字老师播放器 AI 跟奏 →
                 </button>
               )}
               <button
