@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-ebony: #120e0b;
+    --bg-walnut: #1a1410;
+    --bg-walnut-card: #1d1612;
+    --border-brass: rgba(212, 168, 83, 0.22);
+    --ink-ivory: #f4ede1;
+    --ink-muted: #c2b5a3;
+    --ink-espresso: #1b140f;
+    --accent-brass: #d4a853;
+    --accent-burgundy: #7a2430;
+    --font-serif-display: "Noto Serif SC", "Songti SC", "STSong", "Cormorant Garamond", Georgia, serif;
+    --font-latin-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background-color: var(--bg-ebony);
+    color: var(--ink-ivory);
+  }
+
+  body {
+    font-family: var(--font-sans-body);
+    background-color: var(--bg-ebony);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: var(--font-serif-display);
+  }
+
+  .font-latin {
+    font-family: var(--font-latin-serif);
+  }
+
+  .font-mono-num {
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* ============================================================================
+   2.5D Multi-Plane Conservatory Parallax Cinema Stage (nano-banana-parallax)
+   ============================================================================ */
+
+.parallax-spacer {
+  position: relative;
+  width: 100%;
+  height: 920vh;
+}
+
+.parallax-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: #120e0b;
+}
+
+/* Shared 16:9 cover-sized overscan container so z-scene / z-mid / z-near stay
+   geometrically locked across 16:10, 16:9, ultrawide, and portrait viewports. */
+.stage-frame-16x9 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108vw, calc(108dvh * 16 / 9));
+  height: max(108dvh, calc(108vw * 9 / 16));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.scene-group {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+/* Monumental Z-Sandwiched Cover Title inside the shared 16:9 stack,
+   vertically locked to true viewport 100dvh so it always sits inside the dark walnut vault */
+.cover-title-plane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 100dvh;
+  margin-top: -50dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(2.4rem, 5.2dvh, 3.8rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.cover-monumental-title {
+  font-family: var(--font-serif-display);
+  font-weight: 900;
+  font-size: clamp(4.8rem, min(11.2vw, 18.5dvh), 10.8rem);
+  line-height: 0.96;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: #f5eee2;
+  text-shadow: none;
+}
+
+.cover-latin-mark {
+  font-family: var(--font-latin-serif);
+  font-weight: 500;
+  font-size: clamp(0.9rem, min(1.35vw, 2.2dvh), 1.35rem);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: #e4c686;
+  margin-top: clamp(0.45rem, 1.1dvh, 0.9rem);
+}
+
+.cover-subline {
+  font-family: var(--font-sans-body);
+  font-size: clamp(0.92rem, min(1.25vw, 2.05dvh), 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #ebe0cf;
+  margin-top: clamp(0.55rem, 1.3dvh, 1.1rem);
+}
+
+/* Story copy beats anchored inside calm natural pockets */
+.story-beat {
+  position: fixed;
+  z-index: 55;
+  max-width: min(36rem, 44vw);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.story-beat.is-interactive {
+  pointer-events: auto;
+}
+
+.story-beat-left {
+  top: clamp(5.4rem, 13.5dvh, 9.2rem);
+  left: clamp(2rem, 6.2vw, 6.2rem);
+  text-align: left;
+}
+
+.story-beat-right {
+  top: clamp(5.4rem, 13.5dvh, 9.2rem);
+  right: clamp(2rem, 6.2vw, 6.2rem);
+  text-align: left;
+}
+
+.story-beat-center {
+  top: clamp(4.8rem, 11.5dvh, 8.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(44rem, 86vw);
+  max-width: min(44rem, 86vw);
+  text-align: center;
+}
+
+.story-headline {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, min(3.3vw, 5.4dvh), 3.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+}
+
+.story-body {
+  margin-top: clamp(0.75rem, 1.8dvh, 1.35rem);
+  font-size: clamp(0.95rem, min(1.18vw, 2.05dvh), 1.14rem);
+  line-height: 1.78;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+/* Soft radial contrast cushion (keeps position: fixed from .story-beat!) */
+.beat-soft-cushion::before {
+  content: "";
+  position: absolute;
+  inset: -2.4rem -2.8rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(16, 12, 9, 0.56), rgba(16, 12, 9, 0) 98%);
+  pointer-events: none;
+}
+
+.beat-light-cushion::before {
+  content: "";
+  position: absolute;
+  inset: -2.2rem -2.6rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(235, 224, 206, 0.52), rgba(235, 224, 206, 0) 98%);
+  pointer-events: none;
+}
+
+/* Minimal corner-only header, strictly hidden at p = 0 */
+.corner-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 2.6dvh, 2rem) clamp(1.5rem, 3.6vw, 3.2rem) 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.corner-chrome.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.corner-chrome button {
+  pointer-events: auto;
+}
+
+/* Native <dialog> Conservatory Monograph Modal */
+dialog.conservatory-dialog {
+  margin: auto;
+  width: min(46rem, 92vw);
+  max-height: 86dvh;
+  overflow-y: auto;
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  border-radius: 1rem;
+  background: #17120e;
+  color: #f4ede1;
+  padding: 0;
+  box-shadow: 0 32px 90px rgba(8, 5, 3, 0.78);
+}
+
+dialog.conservatory-dialog::backdrop {
+  background: rgba(12, 9, 7, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+/* Mobile portrait responsive copy safety */
+@media (max-width: 768px) {
+  .story-beat {
+    max-width: 88vw;
+  }
+  .story-beat-left,
+  .story-beat-right {
+    left: 6vw;
+    right: 6vw;
+    top: 12dvh;
+  }
+  .cover-title-plane {
+    padding-top: 19dvh;
+  }
+}
+
+/* Archival Henle-Urtext Cotton-Rag Manuscript Paper Surface */
+.urtext-sheet {
+  background-color: #f6efe2;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 253, 248, 0.72), transparent),
+    linear-gradient(180deg, #faf5ea 0%, #f3e9d6 100%);
+  color: #1d1713;
+}
+
+/* Conservatory Lab unified warm-walnut surface overrides */
+.lab-studio-surface {
+  background-color: #120e0b;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(212, 168, 83, 0.09), transparent),
+    radial-gradient(ellipse 65% 40% at 88% 0%, rgba(122, 36, 48, 0.12), transparent);
+}
+
+.lab-studio-surface h2,
+.lab-studio-surface h3 {
+  font-family: var(--font-serif-display);
+}
+
+.lab-studio-surface .bg-\[\#10141f\] {
+  background-color: rgba(27, 21, 17, 0.92);
+}
+
+.lab-studio-surface .bg-\[\#0d111a\],
+.lab-studio-surface .bg-\[\#0a0d14\],
+.lab-studio-surface .bg-slate-950\/70,
+.lab-studio-surface .bg-slate-950\/60,
+.lab-studio-surface .bg-slate-950\/75,
+.lab-studio-surface .bg-slate-950\/80 {
+  background-color: rgba(16, 12, 9, 0.84);
+}
+
+.lab-studio-surface .border-slate-800,
+.lab-studio-surface .border-slate-800\/90,
+.lab-studio-surface .border-slate-700 {
+  border-color: rgba(212, 168, 83, 0.18);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(24, 18, 14, 0.65);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.55);
+}

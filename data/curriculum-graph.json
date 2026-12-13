@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "name": "音枢 · OpusCore AI",
+    "subtitle": "中国大陆小初九年一贯制 AI-Native 专业音乐素养与双轨升学课程体系",
+    "version": "1.0.0",
+    "targetRegion": "中国大陆（对标教育部2024-2026音乐类省统考及央音/上音附小附中标准）",
+    "solfegeSystem": "双脑映射法（五线谱固定唱名法为主干 + 首调级数/民族五声功能映射）",
+    "corePillars": [
+      {
+        "id": "earTraining",
+        "name": "听觉认知与练耳",
+        "en": "Auditory Cognition & Dictation",
+        "antiFluffNote": "拒绝“凭感觉听个大概”，量化至音分阈值、音程转位混淆矩阵与多声部听觉流分离"
+      },
+      {
+        "id": "sightSinging",
+        "name": "无伴奏视唱与内听觉",
+        "en": "Sight-Singing & Audiation",
+        "antiFluffNote": "严禁依赖琴声带唱，训练无伴奏零滑音起音、精准划拍与内心听觉预听"
+      },
+      {
+        "id": "theoryAndHarmony",
+        "name": "结构乐理与和声曲式",
+        "en": "Structural Theory, Harmony & Form",
+        "antiFluffNote": "告别死背口诀，以声学泛音物理、模12音程运算与句法结构逻辑讲透和声曲式"
+      },
+      {
+        "id": "keyboardHarmony",
+        "name": "键盘和声与结构实现",
+        "en": "Keyboard Harmony & Realization",
+        "antiFluffNote": "无论主项是什么乐器，把键盘作为音乐的“算盘与黑板”实时验证和声功能与移调"
+      },
+      {
+        "id": "scoreAnatomy",
+        "name": "总谱级作品解构",
+        "en": "Analytical Repertoire Study",
+        "antiFluffNote": "彻底替代“听完写感想”的伪艺术鉴赏，直接拿谱面解剖调性布局、动机变形与织体张力"
+      }
+    ]
+  },
+  "policyContext": {
+    "reformYear": "2024-2026",
+    "cultureWeightMinPct": 50,
+    "undergradCultureLineRatio": 0.75,
+    "unifiedExamSpec": {
+      "dictationRange": "f - a2",
+      "sightSingingRange": "b - e2",
+      "maxAccidentals": 1,
+      "modes": ["自然大小调", "和声大小调", "旋律大小调", "中国民族五声调式（宫商角徵羽）"],
+      "chords": ["大/小/减/增三和弦原转位", "大小七/小小七和弦原位"],
+      "format": "乐理与听写机考/笔试 + 考评分离无伴奏新谱视唱（给标准音a1）"
+    }
+  },
+  "grades": [
+    {
+      "id": "G1",
+      "gradeNumber": 1,
+      "title": "一年级 · 声学感知与节拍锚定",
+      "stage": "小学低段（启蒙筛查期）",
+      "ageRange": "6-7岁",
+      "phaseBadge": "天赋基线筛查",
+      "weeklyHours": {
+        "aiMicroDrill": 1.5,
+        "deepSeminar": 1.0,
+        "majorLinkage": 1.0,
+        "total": 3.5
+      },
+      "examParams": {
+        "maxAccidentals": 0,
+        "modes": ["C自然大调", "C宫五声调式"],
+        "sightSingingRange": "c1 - g1",
+        "rhythmComplexity": "2/4、4/4拍；四分、二分、全音符与八分均分型、四分休止",
+        "intervalsAndChords": "同度、纯五度、纯八度、大二度、大三度（听辨与模唱）"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 12,
+        "ccomBenchmark": "附小启蒙前导：建立零滑音单音模唱与稳拍反射",
+        "shcmBenchmark": "五线谱空间坐标系启蒙"
+      },
+      "pillars": {
+        "earTraining": "测定初始 JND 音高辨别阈值；单音零滑音模唱；高低/大小三度色彩与纯五度声学共鸣听辨；2小节节奏精准拍击复述。",
+        "sightSinging": "直接建立高音谱表 c1–g1 固定音位条件反射（禁用简谱替代）；边划二拍子/四拍子边无伴奏视唱4小节级进短句。",
+        "theoryAndHarmony": "以物理弦振动/拍频直观理解音高与八度倍频关系；掌握音名 C–B、唱名、大谱表中央 C 锚点与基础音符时值树。",
+        "keyboardHarmony": "建立白键空间拓扑（黑键2+3分组定位）；双手单音交替弹唱五声音阶与 C 大调主属双音骨架。",
+        "scoreAnatomy": "告别“听音乐画画”，用节拍脉冲网格与音高轮廓线拆解《小星星变奏曲》主题的对称乐句（4+4小节问答结构）。"
+      }
+    },
+    {
+      "id": "G2",
+      "gradeNumber": 2,
+      "title": "二年级 · 音程骨架与五声律动",
+      "stage": "小学低段（启蒙筛查期）",
+      "ageRange": "7-8岁",
+      "phaseBadge": "听觉记忆扩张",
+      "weeklyHours": {
+        "aiMicroDrill": 1.5,
+        "deepSeminar": 1.0,
+        "majorLinkage": 1.5,
+        "total": 4.0
+      },
+      "examParams": {
+        "maxAccidentals": 0,
+        "modes": ["C自然大调", "a自然小调", "五声宫/徵调式"],
+        "sightSingingRange": "c1 - c2",
+        "rhythmComplexity": "2/4、3/4、4/4拍；附点二分/四分、小切分、十六分均分基础",
+        "intervalsAndChords": "八度内协和与基础不协和自然音程（大/小二三六度、纯四五八度）；大/小三和弦原位"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 24,
+        "ccomBenchmark": "覆盖附小低段单音组（3音）模唱与3/4拍划拍要求",
+        "shcmBenchmark": "初建自然大/小调与五声宫调式对比听觉"
+      },
+      "pillars": {
+        "earTraining": "3音旋律音组听辨与记忆模唱；大小三和弦原位（明亮/暗淡色彩+三音位置）听辨；4小节含附点与小切分节奏听记。",
+        "sightSinging": "高音谱表 c1–c2 固定调无伴奏视唱（含级进与主和弦分解小跳）；AI 监测起音滑音与 3/4 拍强弱律动稳态。",
+        "theoryAndHarmony": "完整掌握大谱表高低音谱号、半音/全音（自然半全音）构成、基础自然音程度数与音数计算、常用速度力度术语。",
+        "keyboardHarmony": "C 大调与 a 小调 I–IV–V–I 柱式原位和弦连接；左手根音低音 + 右手旋律弹唱 4 小节五声短句。",
+        "scoreAnatomy": "解剖巴赫《小步舞曲》BWV Anh.114：标出高低声部反向进行、附点节奏推进力及三拍子重音律动。"
+      }
+    },
+    {
+      "id": "G3",
+      "gradeNumber": 3,
+      "title": "三年级 · 调号体系与首调功能双脑初成",
+      "stage": "小学中段（专业筑基期）",
+      "ageRange": "8-9岁",
+      "phaseBadge": "附小预备启动",
+      "weeklyHours": {
+        "aiMicroDrill": 2.0,
+        "deepSeminar": 1.5,
+        "majorLinkage": 1.5,
+        "total": 5.0
+      },
+      "examParams": {
+        "maxAccidentals": 1,
+        "modes": ["C/G/F自然与和声大小调", "1升降号内民族五声调式"],
+        "sightSingingRange": "b - d2",
+        "rhythmComplexity": "2/4、3/4、4/4、3/8、6/8拍；大切分、前八后十六、前十六后八、三连音入门",
+        "intervalsAndChords": "全部自然音程（含增四/减五三全音）；大/小/减三和弦原位及大/小三和弦第一转位（6和弦）"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 42,
+        "ccomBenchmark": "达到央音附小招生简章 80% 素养指标（1升降号+6/8拍+短句记忆）",
+        "shcmBenchmark": "对齐附小五线谱快速读谱与音值组合基础"
+      },
+      "pillars": {
+        "earTraining": "4音旋律音组与和声音程双音分辨；三全音紧张度与解决听辨；大/小三和弦原位与第一转位听辨；4小节 1 升降号短旋律听写。",
+        "sightSinging": "正式开启 1 升降号（G/F大调、e/d小调）固定调新谱视唱，同步口述首调功能级数；6/8 复合拍划拍无伴奏视唱。",
+        "theoryAndHarmony": "五度循环推演调号生成规律（拒绝死背“一升G二升D”）；和声小调导音（#VII）张力解析；正规音值组合法与单复拍子转换。",
+        "keyboardHarmony": "在 C/G/F 三个调上完成 I–IV64–I–V6–I 平稳声部连接（共同音保持），实现同旋律三调即时移调弹唱。",
+        "scoreAnatomy": "解剖海顿/克莱门蒂小奏鸣曲呈示部：识别主部主题、连接部转属调标志（#IV 临时升号出现）与正格半终止。"
+      }
+    },
+    {
+      "id": "G4",
+      "gradeNumber": 4,
+      "title": "四年级 · 附小选拔冲刺与多维转位精通",
+      "stage": "小学中段（专业筑基期）",
+      "ageRange": "9-10岁",
+      "phaseBadge": "⚡ 附小选拔冲刺窗",
+      "weeklyHours": {
+        "aiMicroDrill": 2.0,
+        "deepSeminar": 1.5,
+        "majorLinkage": 2.0,
+        "total": 5.5
+      },
+      "examParams": {
+        "maxAccidentals": 2,
+        "modes": ["2升降号内自然/和声/旋律大小调", "中国五声五种调式（宫商角徵羽）辨识"],
+        "sightSingingRange": "a - e2",
+        "rhythmComplexity": "复杂附点、跨拍连线切分、三连音与十六分混合、6/8拍附点与切分",
+        "intervalsAndChords": "全部自然音程+常用变化音程；四大三和弦（大/小/减/增）原转位全覆盖；属七和弦原位（V7）及其解决"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 60,
+        "ccomBenchmark": "全面达标央音附小招生复试标准（含2升降号、切分三连音、三和弦全转位）",
+        "shcmBenchmark": "达标上音附小及上音附中 D 级素养基线"
+      },
+      "pillars": {
+        "earTraining": "5音旋律音组（含调式变音）；四大三和弦原转位混淆专项攻坚；属七和弦原位听辨与声部倾向解决；4–6小节单声部旋律听写（含标准音 a1 参照）。",
+        "sightSinging": "2 升降号内（D/Bb大调、b/g小调及同宫五声调式）8小节无伴奏新谱视唱，音准 RMS 偏差控制在 ±18 cents 以内，零滑音起音达标率 ≥ 85%。",
+        "theoryAndHarmony": "同宫系统五声调式（五声调式判定三步法：找偏音缺口→定宫音→判落音）；增/减三和弦与属七和弦结构；单音程转位模12运算。",
+        "keyboardHarmony": "熟练弹奏 2 升降号内标准终止式 I–ii6–K64–V7–I；右手视唱 + 左手弹奏规范主属柱式或阿尔贝蒂分解低音。",
+        "scoreAnatomy": "解剖巴赫《二部创意曲》No.1：追踪主动机（Motif）的倒影、模进与声部模仿，理解复调横纵双维听觉。"
+      }
+    },
+    {
+      "id": "G5",
+      "gradeNumber": 5,
+      "title": "五年级 · 七和弦体系、民族偏音与古典曲式解剖",
+      "stage": "小学高段（能力跃升期）",
+      "ageRange": "10-11岁",
+      "phaseBadge": "硬核曲式入门",
+      "weeklyHours": {
+        "aiMicroDrill": 2.0,
+        "deepSeminar": 1.5,
+        "majorLinkage": 2.0,
+        "total": 5.5
+      },
+      "examParams": {
+        "maxAccidentals": 2,
+        "modes": ["2升降号内三种大小调", "中国七声调式（清乐/雅乐/燕乐）偏音辨识"],
+        "sightSingingRange": "a - e2",
+        "rhythmComplexity": "复附点、休止型切分、二对三简单复合节拍感、常见变拍子（2/4↔3/4）",
+        "intervalsAndChords": "变化音程（增二/减七/增五/减四）及解决；四大三和弦原转位；大小七、小小七、减小七、减减七和弦原位"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 78,
+        "ccomBenchmark": "接近央音附中 C 级标准，提前锁定小学阶段高维竞争力",
+        "shcmBenchmark": "对标上音附中 C 级核心指标"
+      },
+      "pillars": {
+        "earTraining": "四种常用七和弦原位及属七第一/三转位（V65/V2）听辨；6–8小节单声部旋律听写（含临时变化经过音/辅助音与民族五声旋法）；初阶二声部骨架听辨。",
+        "sightSinging": "限时 30 秒看谱即唱（模拟省统考考评分离机制）；8–12小节 2 升降号大小调及含偏音的七声民族调式无伴奏视唱；音程构唱大跳精确度训练。",
+        "theoryAndHarmony": "中国七声调式三大音阶（清乐清角变宫、雅乐变徵变宫、燕乐清角闰）体系化辨识；等音程与等和弦；正三和弦四声部排列法与平行五八度禁忌。",
+        "keyboardHarmony": "为给定 8 小节单旋律（大小调/五声调式）实时在键盘上编配功能低音与织体伴奏；属七和弦各转位即时键盘解决。",
+        "scoreAnatomy": "医学解剖莫扎特《C大调奏鸣曲》K.545 第一乐章：标出呈示部/展开部/再现部调性地图、阿尔贝蒂低音张力、属调转调枢轴与 K64–V7–I 黄金终止式。"
+      }
+    },
+    {
+      "id": "G6",
+      "gradeNumber": 6,
+      "title": "六年级 · 小升初总攻与“A/B双轨”科学分流",
+      "stage": "小学高段（分流决策期）",
+      "ageRange": "11-12岁",
+      "phaseBadge": "📊 双轨量化分流节点",
+      "weeklyHours": {
+        "aiMicroDrill": 2.0,
+        "deepSeminar": 2.0,
+        "majorLinkage": 2.0,
+        "total": 6.0
+      },
+      "examParams": {
+        "maxAccidentals": 3,
+        "modes": ["3升降号内大小调", "近关系转调基础", "同宫/同主音民族七声调式"],
+        "sightSingingRange": "a - f2",
+        "rhythmComplexity": "省统考全部节奏型满覆盖 + 弱起复杂切分 + 3/8 与 6/8 快速切分组合",
+        "intervalsAndChords": "八度内自然与常用变化音程全集；三和弦全转位；大小七/小小七原转位；4–6和弦短功能连接听辨"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 90,
+        "ccomBenchmark": "全面达标央音附中 C 级（声乐/民乐/管乐），具备冲刺 B 级基础",
+        "shcmBenchmark": "全面达标上音附中 C 级 / 乐理二级 90% 考点"
+      },
+      "pillars": {
+        "earTraining": "8小节高音谱表单声部完整听写（严格对标省统考播音规则：给 a1、播4遍、音域 f–a2）；4和弦功能连接（T–S–D–T）低音+功能听辨；二声部简短复调听写入门。",
+        "sightSinging": "3 升降号内 12–16 小节无伴奏新谱一次性录音考核；要求清晰表达乐句呼吸、强弱对比与调性稳定，RMS 音准偏差 ≤ ±15 cents。",
+        "theoryAndHarmony": "完整贯通基本乐理全部知识树（含移调、译谱、省略记号、装饰音、调式关系分析）；输出个人《G6 六维音乐认知与学业双轨评估白皮书》。",
+        "keyboardHarmony": "完成带副三和弦（ii6 / vi）的四声部键盘连接；边弹低音线条边唱高音声部（二声部弹唱协调）。",
+        "scoreAnatomy": "对比解剖贝多芬《悲怆》第一乐章引子（减七和弦戏剧张力）与《二泉映月》变奏结构（中国传统板腔与加花变奏逻辑）。"
+      }
+    },
+    {
+      "id": "G7",
+      "gradeNumber": 7,
+      "title": "七年级 · 双轨分流启航：深度和声与高密度微练",
+      "stage": "初中阶段（双轨分流期）",
+      "ageRange": "12-13岁",
+      "phaseBadge": "A/B双轨分流元年",
+      "weeklyHours": {
+        "aiMicroDrill": 1.5,
+        "deepSeminar": 1.5,
+        "majorLinkage": 1.5,
+        "total": 4.5
+      },
+      "dualTrack": {
+        "trackA": {
+          "label": "Track A · 专业附中/拔尖轨",
+          "weeklyTotalHours": 8.0,
+          "provincialUnifiedExamPct": 105,
+          "ccomBenchmark": "对标央音附中 B 级（钢琴/弦乐/音乐学）进阶",
+          "shcmBenchmark": "对标上音附中 B2 级 + 乐理一级入门",
+          "maxAccidentals": 4,
+          "sightSingingRange": "g - g2",
+          "focusSummary": "进入3–4升降号、属七及导七全转位、8和弦四声部连接听辨与规范二声部旋律听写，高强度锻造附中/独立院线校考童子功。",
+          "pillars": {
+            "earTraining": "4升降号单/二声部旋律听写；含副属和弦的6–8和弦四声部连接（听辨外声部+功能级数）；七和弦（大小七/小小七/减小七/减七）原转位全辨识。",
+            "sightSinging": "3–4升降号含近关系转调的 16 小节无伴奏视唱；引入低音谱表/中音谱表基础视唱与二声部边弹边唱。",
+            "theoryAndHarmony": "系统学习斯波索宾体系前中段：正副三和弦四声部写作、终止四六和弦、属七全转位解决、离调与副属和弦逻辑。",
+            "keyboardHarmony": "4 升降号内标准四部和声键盘即时连接（含 V/V 副属和弦）；读谱移调半音/全音即兴演奏。",
+            "scoreAnatomy": "解剖巴赫四声部众赞歌（Chorale）声部进行与离调布局，亲手验证声部独立性与对位规范。"
+          }
+        },
+        "trackB": {
+          "label": "Track B · 体制内学霸双修轨",
+          "weeklyTotalHours": 4.5,
+          "provincialUnifiedExamPct": 98,
+          "ccomBenchmark": "稳居央音附中 C 级优秀线，零挤压初中文化课主科",
+          "shcmBenchmark": "完整覆盖上音附中 C 级与全国各省统考核心考纲",
+          "maxAccidentals": 2,
+          "sightSingingRange": "a - e2",
+          "focusSummary": "采用每日 15 分钟 AI 碎片化自适应微练 + 周末 1.5h 深度研讨，以极低时间成本提前锁定省统考 98% 考点，保护文化课年级排名。",
+          "pillars": {
+            "earTraining": "AI 根据个人混淆矩阵精准消灭听觉盲区（音程转位/三七和弦混淆）；完整胜任省统考标准 8 小节旋律与节奏听写（准确率 ≥ 90%）。",
+            "sightSinging": "每周 3 次 10 分钟考评分离模拟视唱（1–2升降号大小调与民族五声，b–e2 音域），稳固肌肉记忆，拒绝突击焦虑。",
+            "theoryAndHarmony": "省统考乐理机考全考点模块化通关（模12运算、调式判定、和弦解决），导入基础和声功能思维赋能文化课逻辑迁移。",
+            "keyboardHarmony": "2 升降号内流行/古典双风格功能配伴奏（I–vi–IV–V / ii–V–I），提升音乐理解力与校园高阶展示力。",
+            "scoreAnatomy": "每月精析 1 部古典/中国经典室内乐总谱片段（如德沃夏克《自新大陆》五声化主题与配器色彩），保持高审美品位。"
+          }
+        }
+      },
+      "examParams": {
+        "maxAccidentals": 3,
+        "modes": ["大小调体系", "近关系离调", "中国七声三大体系"],
+        "sightSingingRange": "a - f2",
+        "rhythmComplexity": "省统考高难节奏型 + 复合节拍切分（Track A 引入跨小节切分与混合拍子）",
+        "intervalsAndChords": "全自然/变化音程；三和弦与常用七和弦原转位；基础和弦功能连接"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 98,
+        "ccomBenchmark": "Track A 对标央音附中 B 级；Track B 稳居 C 级优秀线",
+        "shcmBenchmark": "Track A 对标 B2 级；Track B 全覆盖 C 级"
+      },
+      "pillars": {
+        "earTraining": "双轨分流：Track A 攻克二声部旋律与四声部和弦连接；Track B 用 AI 混淆矩阵实现省统考听写高精准固化。",
+        "sightSinging": "双轨分流：Track A 拓展 3–4 升降号转调与多谱号视唱；Track B 固化考评分离标准无伴奏高分视唱。",
+        "theoryAndHarmony": "由基本乐理正式迈入和声学与调性结构分析，打通“听—写—析”全闭环。",
+        "keyboardHarmony": "从单调功能连接升级为含副三/副属和弦的织体实现与即兴配伴奏。",
+        "scoreAnatomy": "从单声部主题走向多声部复调（巴赫众赞歌）与交响配器配比分析。"
+      }
+    },
+    {
+      "id": "G8",
+      "gradeNumber": 8,
+      "title": "八年级 · 民族偏音、离调转调与省统考超纲冗余",
+      "stage": "初中阶段（双轨深化期）",
+      "ageRange": "13-14岁",
+      "phaseBadge": "统考冗余达成",
+      "weeklyHours": {
+        "aiMicroDrill": 1.5,
+        "deepSeminar": 1.5,
+        "majorLinkage": 1.5,
+        "total": 4.5
+      },
+      "dualTrack": {
+        "trackA": {
+          "label": "Track A · 专业附中/拔尖轨",
+          "weeklyTotalHours": 9.0,
+          "provincialUnifiedExamPct": 135,
+          "ccomBenchmark": "全面达标央音附中 B 级，冲刺 A 级（作曲/指挥/电音）门槛",
+          "shcmBenchmark": "对标上音附中 B1 级与乐理一级核心要求",
+          "maxAccidentals": 5,
+          "sightSingingRange": "g - a2",
+          "focusSummary": "攻克近/远关系转调、半音经过音与变化和弦听写、带变化音二声部复调听写及多谱号/移调视唱。",
+          "pillars": {
+            "earTraining": "含副属七/重属和弦（DD7）与 K64 离调的 8–10 和弦四声部连接听写；含变化辅助/经过音的二声部旋律听写；混合拍子（5/4、7/8）节奏听记。",
+            "sightSinging": "5 升降号内含转调与变化音阶的视唱；中音/次中音谱号阅读与视唱；带伴奏艺术歌曲声部独立视唱。",
+            "theoryAndHarmony": "重属和弦、阻隔终止、近关系转调（共同和弦枢轴转调）、中国民族调式多声部和声纵横配置法则。",
+            "keyboardHarmony": "即兴完成大调→属调/关系小调规范转调模进；三声部复调卡农片段键盘实现。",
+            "scoreAnatomy": "深度对比《春江花月夜》五声偏音张力、德彪西《月光》全音/五声织体与肖邦夜曲半音化延留和声。"
+          }
+        },
+        "trackB": {
+          "label": "Track B · 体制内学霸双修轨",
+          "weeklyTotalHours": 4.5,
+          "provincialUnifiedExamPct": 108,
+          "ccomBenchmark": "超越省统考标准 10%，接近央音附中 B 级基础要求",
+          "shcmBenchmark": "稳达上音附中 B2 级入门与省统考满分区基准",
+          "maxAccidentals": 3,
+          "sightSingingRange": "a - f2",
+          "focusSummary": "以 108% 考纲覆盖率建立“降维打击”优势：省统考只考 1 升降号，B 轨在八年级已稳定驾驭 2–3 升降号与民族七声调式。",
+          "pillars": {
+            "earTraining": "稳定听写 2 升降号单声部旋律（超出省统考 1 升降号上限）与全部三/七和弦原转位，机考模拟平均分 ≥ 92/100。",
+            "sightSinging": "2–3 升降号大小调及民族七声调式无伴奏新谱视唱，RMS 偏差 ≤ ±14 cents，彻底克服临场紧张与走调。",
+            "theoryAndHarmony": "完成省统考全真机考题型压轴突破（调式综合分析、移调译谱、等和弦判断），补充实用歌曲/器乐曲式分析。",
+            "keyboardHarmony": "掌握近关系离调基础与流行/室内乐简易总谱缩弹，兼顾校园艺术特长与个人创作表达。",
+            "scoreAnatomy": "精析中国传统名曲《春江花月夜》与西方印象派德彪西五声织体，理解跨文化音律与和声美学。"
+          }
+        }
+      },
+      "examParams": {
+        "maxAccidentals": 4,
+        "modes": ["近关系转调", "民族七声与交替调式", "半音变化音体系入门"],
+        "sightSingingRange": "g - g2",
+        "rhythmComplexity": "全常规/复拍子精通（Track A 拓展 5/4、7/8 混合拍与二对三/三对四多节奏）",
+        "intervalsAndChords": "全自然/变化音程；三和弦与四大七和弦原转位；副属和弦与离调连接"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 108,
+        "ccomBenchmark": "Track A 全面达标 B 级冲刺 A 级；Track B 达标 B 级基础并超省统考",
+        "shcmBenchmark": "Track A 对标 B1 级；Track B 达标 B2 级入门"
+      },
+      "pillars": {
+        "earTraining": "跨入调性游移（离调/转调）听觉与民族七声偏音张力识别，同步完成省统考听写超纲冗余。",
+        "sightSinging": "音准、节奏与音乐表情一体化，AI 声学报告追踪乐句渐强渐弱与句法呼吸。",
+        "theoryAndHarmony": "打通中西双调式语法（西洋功能转调 + 中国民族多声部旋法逻辑）。",
+        "keyboardHarmony": "具备移调伴奏与基础缩谱视奏能力，实现听觉向键盘肌肉的无缝转化。",
+        "scoreAnatomy": "跨文化大师总谱对读（中式五声偏音 vs 印象派色彩和声）。"
+      }
+    },
+    {
+      "id": "G9",
+      "gradeNumber": 9,
+      "title": "九年级 · 中考护航与高中名校双通道就绪",
+      "stage": "初中阶段（出口冲刺与保鲜期）",
+      "ageRange": "14-15岁",
+      "phaseBadge": "🎯 高中双通道就绪",
+      "weeklyHours": {
+        "aiMicroDrill": 1.2,
+        "deepSeminar": 1.0,
+        "majorLinkage": 1.3,
+        "total": 3.5
+      },
+      "dualTrack": {
+        "trackA": {
+          "label": "Track A · 专业附中/拔尖轨",
+          "weeklyTotalHours": 10.0,
+          "provincialUnifiedExamPct": 165,
+          "ccomBenchmark": "全面冲刺央音附中高中部 A/B 级与顶尖独立音乐学院直通标准",
+          "shcmBenchmark": "全面对标上音附中 A/B1 级与乐理一级高分段",
+          "maxAccidentals": 6,
+          "sightSingingRange": "f - a2",
+          "focusSummary": "全调号视唱练耳、复杂二声部复调听写、含重属变和弦与远关系转调的四声部听辨及小型原创/分析作品集定稿。",
+          "pillars": {
+            "earTraining": "全调号含半音体系与离调转调的二声部听写；10–12和弦复杂四声部连接（含增六和弦/那不勒斯六和弦入门）；多声部配器音色听辨。",
+            "sightSinging": "全调号新谱视唱 + 多谱号视唱 + 移调视唱 + 复杂节奏弹唱一体化考核。",
+            "theoryAndHarmony": "完整覆盖附中高级乐理、传统和声学核心与奏鸣曲式/赋格曲式完整分析报告撰写。",
+            "keyboardHarmony": "无准备视奏简易管弦乐/室内乐缩谱；即时完成给定主题的古典/民族双风格变奏。",
+            "scoreAnatomy": "独立完成 1 份 2000 字级大型作品（交响乐第一乐章或大型室内乐）总谱分析报告，作为高中/名校校考学术背书。"
+          }
+        },
+        "trackB": {
+          "label": "Track B · 体制内学霸双修轨",
+          "weeklyTotalHours": 3.5,
+          "provincialUnifiedExamPct": 120,
+          "ccomBenchmark": "省统考基准线 120% 冗余，中考冲刺期每周仅需 3.5h 保鲜",
+          "shcmBenchmark": "稳超省统考满分区，高中阶段可零压力切换普通高考或名校艺考",
+          "maxAccidentals": 3,
+          "sightSingingRange": "a - f2",
+          "focusSummary": "中考冲刺学年智能降载至每周 3.5h（AI 遗忘曲线保鲜算法），确保重点高中录取不掉队，同时持有“高一即可裸考省统考高分”的底牌。",
+          "pillars": {
+            "earTraining": "AI 基于艾宾浩斯记忆衰减模型，每周仅推送 2 次 15 分钟高命中率薄弱项维持测试，锁死省统考 95+ 分段听觉状态。",
+            "sightSinging": "每月 2 次全真省统考考评分离仿真模拟测评，追踪长期稳定性并归档《初中音乐素养量化认证档案》。",
+            "theoryAndHarmony": "全真省统考乐理机考模拟稳定 ≥ 95%，形成终生可迁移的音乐结构阅读力。",
+            "keyboardHarmony": "保留 1 首高阶伴奏/自弹自唱或小型编创作品作为综合素质评价亮点。",
+            "scoreAnatomy": "结合文化课历史/物理跨学科专题，产出 1 份深度声学与作品结构跨学科研学报告。"
+          }
+        }
+      },
+      "examParams": {
+        "maxAccidentals": 6,
+        "modes": ["全调号大小调与转调体系", "民族五声/七声综合运用", "近代调式色彩入门"],
+        "sightSingingRange": "f - a2",
+        "rhythmComplexity": "省统考+附中全节奏型覆盖",
+        "intervalsAndChords": "全体系音程、三/七和弦原转位与高阶功能连接"
+      },
+      "benchmarks": {
+        "provincialUnifiedExamPct": 120,
+        "ccomBenchmark": "Track A 冲刺央音附中 A/B 级；Track B 持省统考 120% 冗余护航中考",
+        "shcmBenchmark": "Track A 对标上音附中 A/B1 级；Track B 稳居省统考满分区"
+      },
+      "pillars": {
+        "earTraining": "Track A 达成专业附中顶格听觉标准；Track B 启动 AI 遗忘曲线保鲜机制，全力护航重点高中文化课中考。",
+        "sightSinging": "形成高稳定性、抗压化的无伴奏视唱肌肉记忆与量化成长报告。",
+        "theoryAndHarmony": "完整构建专业乐理与和声曲式认知大厦，输出高中升学路径决策报告。",
+        "keyboardHarmony": "具备独立视奏、即兴和声与缩谱还原能力。",
+        "scoreAnatomy": "完成从“学习者”到“独立分析者”的跃迁，彻底告别肤浅感性鉴赏。"
+      }
+    }
+  ]
+}

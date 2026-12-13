@@ -1,0 +1,321 @@
+{
+  "version": 2,
+  "instruments": {
+    "piano": {
+      "id": "piano",
+      "label": "Salamander Concert Grand Piano (Yamaha C5)",
+      "credit": "Alexander Holm — Salamander Grand Piano V3 (CC-BY 3.0)",
+      "anchors": [
+        {
+          "note": "A1",
+          "midi": 33,
+          "url": "/assets/samples/piano/A1.mp3"
+        },
+        {
+          "note": "C2",
+          "midi": 36,
+          "url": "/assets/samples/piano/C2.mp3"
+        },
+        {
+          "note": "Ds2",
+          "midi": 39,
+          "url": "/assets/samples/piano/Ds2.mp3"
+        },
+        {
+          "note": "Fs2",
+          "midi": 42,
+          "url": "/assets/samples/piano/Fs2.mp3"
+        },
+        {
+          "note": "A2",
+          "midi": 45,
+          "url": "/assets/samples/piano/A2.mp3"
+        },
+        {
+          "note": "C3",
+          "midi": 48,
+          "url": "/assets/samples/piano/C3.mp3"
+        },
+        {
+          "note": "Ds3",
+          "midi": 51,
+          "url": "/assets/samples/piano/Ds3.mp3"
+        },
+        {
+          "note": "Fs3",
+          "midi": 54,
+          "url": "/assets/samples/piano/Fs3.mp3"
+        },
+        {
+          "note": "A3",
+          "midi": 57,
+          "url": "/assets/samples/piano/A3.mp3"
+        },
+        {
+          "note": "C4",
+          "midi": 60,
+          "url": "/assets/samples/piano/C4.mp3"
+        },
+        {
+          "note": "Ds4",
+          "midi": 63,
+          "url": "/assets/samples/piano/Ds4.mp3"
+        },
+        {
+          "note": "Fs4",
+          "midi": 66,
+          "url": "/assets/samples/piano/Fs4.mp3"
+        },
+        {
+          "note": "A4",
+          "midi": 69,
+          "url": "/assets/samples/piano/A4.mp3"
+        },
+        {
+          "note": "C5",
+          "midi": 72,
+          "url": "/assets/samples/piano/C5.mp3"
+        },
+        {
+          "note": "Ds5",
+          "midi": 75,
+          "url": "/assets/samples/piano/Ds5.mp3"
+        },
+        {
+          "note": "Fs5",
+          "midi": 78,
+          "url": "/assets/samples/piano/Fs5.mp3"
+        },
+        {
+          "note": "A5",
+          "midi": 81,
+          "url": "/assets/samples/piano/A5.mp3"
+        },
+        {
+          "note": "C6",
+          "midi": 84,
+          "url": "/assets/samples/piano/C6.mp3"
+        },
+        {
+          "note": "Ds6",
+          "midi": 87,
+          "url": "/assets/samples/piano/Ds6.mp3"
+        },
+        {
+          "note": "Fs6",
+          "midi": 90,
+          "url": "/assets/samples/piano/Fs6.mp3"
+        },
+        {
+          "note": "A6",
+          "midi": 93,
+          "url": "/assets/samples/piano/A6.mp3"
+        },
+        {
+          "note": "C7",
+          "midi": 96,
+          "url": "/assets/samples/piano/C7.mp3"
+        }
+      ]
+    },
+    "guitar-nylon": {
+      "id": "guitar-nylon",
+      "label": "Concert Classical Nylon Guitar",
+      "credit": "Tonejs-Instruments Acoustic Nylon Guitar Multi-Samples (MIT)",
+      "anchors": [
+        {
+          "note": "E2",
+          "midi": 40,
+          "url": "/assets/samples/guitar-nylon/E2.mp3"
+        },
+        {
+          "note": "Fs2",
+          "midi": 42,
+          "url": "/assets/samples/guitar-nylon/Fs2.mp3"
+        },
+        {
+          "note": "Gs2",
+          "midi": 44,
+          "url": "/assets/samples/guitar-nylon/Gs2.mp3"
+        },
+        {
+          "note": "A2",
+          "midi": 45,
+          "url": "/assets/samples/guitar-nylon/A2.mp3"
+        },
+        {
+          "note": "B2",
+          "midi": 47,
+          "url": "/assets/samples/guitar-nylon/B2.mp3"
+        },
+        {
+          "note": "Cs3",
+          "midi": 49,
+          "url": "/assets/samples/guitar-nylon/Cs3.mp3"
+        },
+        {
+          "note": "D3",
+          "midi": 50,
+          "url": "/assets/samples/guitar-nylon/D3.mp3"
+        },
+        {
+          "note": "E3",
+          "midi": 52,
+          "url": "/assets/samples/guitar-nylon/E3.mp3"
+        },
+        {
+          "note": "Fs3",
+          "midi": 54,
+          "url": "/assets/samples/guitar-nylon/Fs3.mp3"
+        },
+        {
+          "note": "G3",
+          "midi": 55,
+          "url": "/assets/samples/guitar-nylon/G3.mp3"
+        },
+        {
+          "note": "A3",
+          "midi": 57,
+          "url": "/assets/samples/guitar-nylon/A3.mp3"
+        },
+        {
+          "note": "B3",
+          "midi": 59,
+          "url": "/assets/samples/guitar-nylon/B3.mp3"
+        },
+        {
+          "note": "Cs4",
+          "midi": 61,
+          "url": "/assets/samples/guitar-nylon/Cs4.mp3"
+        },
+        {
+          "note": "Ds4",
+          "midi": 63,
+          "url": "/assets/samples/guitar-nylon/Ds4.mp3"
+        },
+        {
+          "note": "E4",
+          "midi": 64,
+          "url": "/assets/samples/guitar-nylon/E4.mp3"
+        },
+        {
+          "note": "Fs4",
+          "midi": 66,
+          "url": "/assets/samples/guitar-nylon/Fs4.mp3"
+        },
+        {
+          "note": "Gs4",
+          "midi": 68,
+          "url": "/assets/samples/guitar-nylon/Gs4.mp3"
+        },
+        {
+          "note": "A4",
+          "midi": 69,
+          "url": "/assets/samples/guitar-nylon/A4.mp3"
+        },
+        {
+          "note": "B4",
+          "midi": 71,
+          "url": "/assets/samples/guitar-nylon/B4.mp3"
+        },
+        {
+          "note": "Cs5",
+          "midi": 73,
+          "url": "/assets/samples/guitar-nylon/Cs5.mp3"
+        },
+        {
+          "note": "D5",
+          "midi": 74,
+          "url": "/assets/samples/guitar-nylon/D5.mp3"
+        },
+        {
+          "note": "E5",
+          "midi": 76,
+          "url": "/assets/samples/guitar-nylon/E5.mp3"
+        }
+      ]
+    },
+    "violin": {
+      "id": "violin",
+      "label": "Concert Solo Violin (G3–C7)",
+      "credit": "Tonejs-Instruments Acoustic Solo Violin Multi-Samples (MIT)",
+      "anchors": [
+        {
+          "note": "G3",
+          "midi": 55,
+          "url": "/assets/samples/violin/G3.mp3"
+        },
+        {
+          "note": "A3",
+          "midi": 57,
+          "url": "/assets/samples/violin/A3.mp3"
+        },
+        {
+          "note": "C4",
+          "midi": 60,
+          "url": "/assets/samples/violin/C4.mp3"
+        },
+        {
+          "note": "E4",
+          "midi": 64,
+          "url": "/assets/samples/violin/E4.mp3"
+        },
+        {
+          "note": "G4",
+          "midi": 67,
+          "url": "/assets/samples/violin/G4.mp3"
+        },
+        {
+          "note": "A4",
+          "midi": 69,
+          "url": "/assets/samples/violin/A4.mp3"
+        },
+        {
+          "note": "C5",
+          "midi": 72,
+          "url": "/assets/samples/violin/C5.mp3"
+        },
+        {
+          "note": "E5",
+          "midi": 76,
+          "url": "/assets/samples/violin/E5.mp3"
+        },
+        {
+          "note": "G5",
+          "midi": 79,
+          "url": "/assets/samples/violin/G5.mp3"
+        },
+        {
+          "note": "A5",
+          "midi": 81,
+          "url": "/assets/samples/violin/A5.mp3"
+        },
+        {
+          "note": "C6",
+          "midi": 84,
+          "url": "/assets/samples/violin/C6.mp3"
+        },
+        {
+          "note": "E6",
+          "midi": 88,
+          "url": "/assets/samples/violin/E6.mp3"
+        },
+        {
+          "note": "G6",
+          "midi": 91,
+          "url": "/assets/samples/violin/G6.mp3"
+        },
+        {
+          "note": "A6",
+          "midi": 93,
+          "url": "/assets/samples/violin/A6.mp3"
+        },
+        {
+          "note": "C7",
+          "midi": 96,
+          "url": "/assets/samples/violin/C7.mp3"
+        }
+      ]
+    }
+  }
+}
