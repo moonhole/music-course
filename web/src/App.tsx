@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Award,
   BookOpenCheck,
   Clapperboard,
   Compass,
@@ -9,11 +10,22 @@ import {
   Mic2,
   Music4,
   Radar,
+  ShieldCheck,
   Sparkles,
   UserRoundCheck,
 } from 'lucide-react';
 import { LearningProfileDrawer } from './components/LearningProfileDrawer';
 import { ParallaxShowcase, type LabTargetTab } from './components/ParallaxShowcase';
+import { ParentDossierPanel } from './components/ParentDossierPanel';
+import { ParentGateModal } from './components/ParentGateModal';
+import { StudentDailyBanner } from './components/StudentDailyBanner';
+import {
+  isParentTab,
+  resolveInitialAudienceState,
+  type AudienceMode,
+  type ParentTabId,
+  type StudentTabId,
+} from './engine/audienceMode';
 import { pianoSynth, type AudioEngineStatus } from './engine/audioSynth';
 import type { FollowAlongSessionReport } from './engine/followAlongEngine';
 import type { SightSingingReport } from './engine/pitchDetector';
@@ -35,60 +47,75 @@ import { SightSingingLab } from './modules/SightSingingLab';
 import { TalentAndRoiLab } from './modules/TalentAndRoiLab';
 import type { StudentTelemetry } from './types/curriculum';
 
-const TABS: Array<{ id: LabTargetTab; label: string; shortDesc: string; icon: React.ReactNode }> = [
+const STUDENT_TABS: Array<{ id: StudentTabId; label: string; shortDesc: string; icon: React.ReactNode }> = [
   {
     id: 'course',
-    label: '一二年级互动课',
-    shortDesc: 'G1–G2 共 48 课全开放',
+    label: '今日闯关课',
+    shortDesc: '一二年级 48 节互动课',
     icon: <Clapperboard className="h-4 w-4" />,
   },
   {
     id: 'teacher',
-    label: '数字老师播放器',
-    shortDesc: '钢/吉/小提琴 · AI跟奏',
+    label: '数字老师陪练',
+    shortDesc: '钢/吉/小提琴 · AI 逐音跟奏',
     icon: <UserRoundCheck className="h-4 w-4" />,
   },
   {
-    id: 'curriculum',
-    label: '九年螺旋图谱',
-    shortDesc: '双轨分流与考纲对标',
-    icon: <Compass className="h-4 w-4" />,
-  },
-  {
     id: 'sight',
-    label: 'AI 视唱评测室',
-    shortDesc: 'YIN 音准与滑音预警',
+    label: '视唱练声台',
+    shortDesc: '听基准音 · 练出不滑音好嗓子',
     icon: <Mic2 className="h-4 w-4" />,
   },
   {
     id: 'ear',
-    label: '自适应练耳室',
-    shortDesc: 'BKT 与混淆矩阵靶向',
+    label: '听音闯关室',
+    shortDesc: '音程 · 和弦 · 调式趣味听辨',
     icon: <Ear className="h-4 w-4" />,
+  },
+];
+
+const PARENT_TABS: Array<{ id: ParentTabId; label: string; shortDesc: string; icon: React.ReactNode }> = [
+  {
+    id: 'talent',
+    label: '天赋雷达与双轨 ROI',
+    shortDesc: '六维认知评估与新艺考综合分沙盘',
+    icon: <Radar className="h-4 w-4" />,
+  },
+  {
+    id: 'curriculum',
+    label: '九年螺旋升学路线',
+    shortDesc: 'G1–G9 附中轨 / 学霸双修轨考纲对标',
+    icon: <Compass className="h-4 w-4" />,
   },
   {
     id: 'harmony',
-    label: '和声与作品解剖',
-    shortDesc: '大谱表红笔与总谱对比',
+    label: '作品与和声解剖室',
+    shortDesc: '大师总谱对比与四声部规则校验',
     icon: <FlaskConical className="h-4 w-4" />,
   },
   {
-    id: 'talent',
-    label: '天赋雷达与 ROI',
-    shortDesc: '新艺考综合分沙盘',
-    icon: <Radar className="h-4 w-4" />,
+    id: 'dossier',
+    label: '学情档案与错题诊断',
+    shortDesc: '48 课通关进度 · AI 跟奏记录与备份',
+    icon: <BookOpenCheck className="h-4 w-4" />,
   },
 ];
 
 export const App: React.FC = () => {
   const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const initialView = params?.get('view') === 'lab' ? 'lab' : 'showcase';
-  const tabParam = params?.get('tab') as LabTargetTab | null;
-  const validTabs: LabTargetTab[] = ['course', 'teacher', 'curriculum', 'sight', 'ear', 'harmony', 'talent'];
-  const initialTab: LabTargetTab = tabParam && validTabs.includes(tabParam) ? tabParam : 'course';
+  const initialRoute = resolveInitialAudienceState(params?.get('mode'), params?.get('tab'));
 
   const [viewMode, setViewMode] = useState<'showcase' | 'lab'>(initialView);
-  const [activeTab, setActiveTab] = useState<LabTargetTab>(initialTab);
+  const [audienceMode, setAudienceMode] = useState<AudienceMode>(initialRoute.audience);
+  const [studentTab, setStudentTab] = useState<StudentTabId>(initialRoute.studentTab);
+  const [parentTab, setParentTab] = useState<ParentTabId>(initialRoute.parentTab);
+  const [parentGateOpen, setParentGateOpen] = useState<boolean>(false);
+  const [parentSessionUnlocked, setParentSessionUnlocked] = useState<boolean>(
+    initialRoute.audience === 'parent',
+  );
+  const [pendingParentTab, setPendingParentTab] = useState<ParentTabId>('talent');
+
   const [audioStatus, setAudioStatus] = useState<AudioEngineStatus>(() => pianoSynth.getStatus());
   const [studentProgress, setStudentProgress] = useState<StudentProgressSnapshot>(() =>
     loadStudentProgress(),
@@ -101,6 +128,7 @@ export const App: React.FC = () => {
     void pianoSynth.preloadSamples();
     return unsub;
   }, []);
+
   const [telemetry, setTelemetry] = useState<StudentTelemetry>({
     sightSingingRmsCents: null,
     sightSingingGlideRate: null,
@@ -112,8 +140,27 @@ export const App: React.FC = () => {
     harmonyExperimentsRun: 0,
   });
 
+  const requestParentMode = (targetParentTab: ParentTabId = 'talent', bypassGate = false) => {
+    setViewMode('lab');
+    if (bypassGate || parentSessionUnlocked) {
+      setParentSessionUnlocked(true);
+      setParentTab(targetParentTab);
+      setAudienceMode('parent');
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+    setPendingParentTab(targetParentTab);
+    setParentGateOpen(true);
+  };
+
   const handleEnterLab = (tab: LabTargetTab = 'course') => {
-    setActiveTab(tab);
+    if (isParentTab(tab)) {
+      // Entering directly from the Brand Showcase manifesto grants instant Parent Portal access
+      requestParentMode(tab, true);
+      return;
+    }
+    setStudentTab(tab);
+    setAudienceMode('student');
     setViewMode('lab');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
@@ -121,6 +168,15 @@ export const App: React.FC = () => {
   const handleBackToShowcase = () => {
     setViewMode('showcase');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleJumpFromCourse = (target: 'sight' | 'ear' | 'curriculum' | 'teacher') => {
+    if (target === 'curriculum') {
+      requestParentMode('curriculum', false);
+      return;
+    }
+    setAudienceMode('student');
+    setStudentTab(target);
   };
 
   const handleSightReport = (report: SightSingingReport) => {
@@ -187,48 +243,95 @@ export const App: React.FC = () => {
     }));
   };
 
+  const jumpStudentToLesson = (lessonKey: string) => {
+    setExternalLessonRequest(lessonKey);
+    setAudienceMode('student');
+    setStudentTab('course');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const jumpStudentToTeacher = () => {
+    setAudienceMode('student');
+    setStudentTab('teacher');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   if (viewMode === 'showcase') {
     return <ParallaxShowcase onEnterLab={handleEnterLab} />;
   }
 
+  const completedTotal = Object.keys(studentProgress.completedLessons).length;
+  const isParent = audienceMode === 'parent';
+
   return (
     <div className="lab-studio-surface min-h-screen flex flex-col text-[#f4ede1]">
-      {/* Unified Warm Conservatory Walnut & Brushed Brass Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-[#d4a853]/20 bg-[#14100d]/92 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <button
-                type="button"
-                onClick={handleBackToShowcase}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/35 bg-[#1c1612] px-3 py-2 text-xs font-medium tracking-wider text-[#e5dac9] transition hover:border-[#d4a853] hover:text-[#f5eee2]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 text-[#d4a853]" />
-                返回艺术长卷
-              </button>
+      {/* Role-Dedicated Header: Clean Student Studio vs Archival Parent Portal */}
+      <header
+        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
+          isParent
+            ? 'border-[#b84a54]/35 bg-[#191010]/94'
+            : 'border-[#d4a853]/22 bg-[#14100d]/92'
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Brand + Mode Identity */}
+            <div className="flex items-center gap-3">
+              {isParent ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAudienceMode('student');
+                    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#d4a853] px-3.5 py-2 text-xs font-bold tracking-wider text-[#17110c] shadow transition hover:bg-[#e6c072]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  返回孩子学习台
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleBackToShowcase}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/30 bg-[#1c1612] px-2.5 py-2 text-xs font-medium text-[#d6cab8] transition hover:border-[#d4a853] hover:text-[#f5eee2]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 text-[#d4a853]" />
+                  首页
+                </button>
+              )}
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a853]/40 bg-gradient-to-br from-[#d4a853]/20 to-[#4a2b14]/30 text-[#e4c686]">
-                <Music4 className="h-5 w-5" />
+              <div
+                className={`flex h-10 w-10 items-center justify-center rounded-lg border ${
+                  isParent
+                    ? 'border-[#b84a54]/55 bg-gradient-to-br from-[#8f2026]/40 to-[#2b1517] text-[#f2d699]'
+                    : 'border-[#d4a853]/40 bg-gradient-to-br from-[#d4a853]/20 to-[#4a2b14]/30 text-[#e4c686]'
+                }`}
+              >
+                {isParent ? <ShieldCheck className="h-5 w-5" /> : <Music4 className="h-5 w-5" />}
               </div>
 
               <div>
                 <div className="flex items-baseline gap-2.5">
-                  <h1 className="font-display text-lg font-bold tracking-[0.14em] text-[#f5eee2]">
-                    音枢声学实验室
+                  <h1 className="font-display text-lg font-bold tracking-[0.12em] text-[#f5eee2]">
+                    {isParent ? '音枢 · 家长与成长评估中心' : '音枢小乐手工作台'}
                   </h1>
-                  <span className="font-latin text-xs tracking-[0.22em] text-[#d4a853] uppercase">
-                    OpusCore Conservatory
+                  <span className="hidden font-latin text-xs tracking-[0.22em] text-[#d4a853] uppercase sm:inline">
+                    {isParent ? 'Parent & Conservatory Portal' : 'OpusCore Studio'}
                   </span>
                 </div>
                 <p className="text-xs text-[#b5a795]">
-                  中国大陆小初专业音乐素养底座、互动讲解剧场与新艺考双轨实训台
+                  {isParent
+                    ? '六维天赋雷达 · 九年升学螺旋路线 · 新艺考双轨 ROI 沙盘与学情备份'
+                    : '每天 15 分钟 · 听讲闯关、真声乐器跟奏与零滑音视唱练耳'}
                 </p>
               </div>
             </div>
 
-            <div className="hidden items-center gap-3 text-xs text-[#b5a795] md:flex">
+            {/* Right Controls */}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {/* Acoustic Sample Engine Indicator */}
               <span
-                className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] ${
+                className={`hidden items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] xl:inline-flex ${
                   audioStatus.ready
                     ? 'border-[#34a87a]/45 bg-[#14261e]/80 text-[#b4ebd1]'
                     : 'border-[#d4a853]/30 bg-[#1d1610] text-[#e4c686]'
@@ -240,105 +343,193 @@ export const App: React.FC = () => {
                   }`}
                 />
                 {audioStatus.ready
-                  ? 'Yamaha C5 钢琴 · 吉他 · 独奏小提琴真声就绪'
-                  : `真声采样预载中 (${audioStatus.pianoLoaded + audioStatus.guitarLoaded + audioStatus.violinLoaded}/${audioStatus.pianoTotal + audioStatus.guitarTotal + audioStatus.violinTotal})`}
+                  ? '钢琴 · 吉他 · 小提琴真声就绪'
+                  : `真声加载中 (${audioStatus.pianoLoaded + audioStatus.guitarLoaded + audioStatus.violinLoaded}/${audioStatus.pianoTotal + audioStatus.guitarTotal + audioStatus.violinTotal})`}
               </span>
+
               <button
                 type="button"
                 onClick={() => pianoSynth.setReverbEnabled(!audioStatus.reverbEnabled)}
-                title="切换木质独奏厅立体声卷积混响"
-                className={`inline-flex cursor-pointer items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition ${
+                title="切换音乐厅立体声混响"
+                className={`hidden cursor-pointer items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition md:inline-flex ${
                   audioStatus.reverbEnabled
-                    ? 'border-[#d4a853]/50 bg-[#241b13] text-[#f2d699]'
+                    ? 'border-[#d4a853]/45 bg-[#241b13] text-[#f2d699]'
                     : 'border-[#d4a853]/20 bg-[#14100d] text-[#8f8272]'
                 }`}
               >
                 <Sparkles className="h-3 w-3 text-[#d4a853]" />
-                音乐厅混响：{audioStatus.reverbEnabled ? '开' : '关'}
+                混响：{audioStatus.reverbEnabled ? '开' : '关'}
               </button>
-              <span className="h-3.5 w-px bg-[#d4a853]/25" />
-              <button
-                type="button"
-                onClick={() => setProfileOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/45 bg-[#221912] px-2.5 py-1 text-[11px] font-semibold text-[#f2d699] transition hover:border-[#d4a853]"
-              >
-                <BookOpenCheck className="h-3.5 w-3.5 text-[#d4a853]" />
-                档案与错题 ({Object.keys(studentProgress.completedLessons).length}/48)
-              </button>
+
+              {!isParent ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setProfileOpen(true)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/45 bg-[#221912] px-3 py-1.5 text-xs font-semibold text-[#f2d699] transition hover:border-[#d4a853]"
+                  >
+                    <Award className="h-3.5 w-3.5 text-[#d4a853]" />
+                    我的印章 ({completedTotal}/48)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => requestParentMode('talent', false)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#b84a54]/55 bg-[#291517] px-3 py-1.5 text-xs font-semibold text-[#f8d7da] transition hover:border-[#d4a853] hover:text-[#fff]"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#e898a2]" />
+                    家长中心
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleBackToShowcase}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/35 bg-[#221717] px-3 py-1.5 text-xs font-medium text-[#e5dac9] hover:border-[#d4a853]"
+                >
+                  浏览品牌理念长卷
+                </button>
+              )}
             </div>
           </div>
 
-          {/* 7 Conservatory Studio Tabs */}
-          <nav className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7" aria-label="核心教学工作台">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition ${
-                    isActive
-                      ? 'border-[#d4a853]/75 bg-[#d4a853]/15 text-[#f5eee2] shadow-md shadow-black/40'
-                      : 'border-[#d4a853]/15 bg-[#1a1410]/80 text-[#c9bcab] hover:border-[#d4a853]/40 hover:bg-[#221a15]'
-                  }`}
-                >
-                  <span className={isActive ? 'text-[#e4c686]' : 'text-[#9d8f7e]'}>{tab.icon}</span>
-                  <div className="min-w-0">
-                    <div className="font-display truncate text-xs font-bold tracking-wide">{tab.label}</div>
-                    <div className="truncate text-[10px] text-[#9e907f]">{tab.shortDesc}</div>
-                  </div>
-                </button>
-              );
-            })}
-          </nav>
+          {/* Focused 4-Tab Bar (Student Studio OR Parent Portal — never mixed!) */}
+          {!isParent ? (
+            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="孩子学习工作台">
+              {STUDENT_TABS.map((tab) => {
+                const isActive = studentTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setStudentTab(tab.id)}
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left transition ${
+                      isActive
+                        ? 'border-[#d4a853]/80 bg-[#d4a853]/18 text-[#fff9ee] shadow-md shadow-black/40'
+                        : 'border-[#d4a853]/18 bg-[#1a1410]/85 text-[#c9bcab] hover:border-[#d4a853]/45 hover:bg-[#221a15]'
+                    }`}
+                  >
+                    <span className={isActive ? 'text-[#e4c686]' : 'text-[#9d8f7e]'}>{tab.icon}</span>
+                    <div className="min-w-0">
+                      <div className="font-display truncate text-sm font-bold tracking-wide">{tab.label}</div>
+                      <div className="truncate text-[11px] text-[#a99b88]">{tab.shortDesc}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </nav>
+          ) : (
+            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="家长评估与规划工作台">
+              {PARENT_TABS.map((tab) => {
+                const isActive = parentTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setParentTab(tab.id)}
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left transition ${
+                      isActive
+                        ? 'border-[#d4a853]/80 bg-[#8f2026]/35 text-[#fff9ee] shadow-md shadow-black/40'
+                        : 'border-[#b84a54]/25 bg-[#201414]/85 text-[#d6c2c4] hover:border-[#d4a853]/50 hover:bg-[#291a1a]'
+                    }`}
+                  >
+                    <span className={isActive ? 'text-[#f2d699]' : 'text-[#c9969b]'}>{tab.icon}</span>
+                    <div className="min-w-0">
+                      <div className="font-display truncate text-sm font-bold tracking-wide">{tab.label}</div>
+                      <div className="truncate text-[11px] text-[#bfa9ab]">{tab.shortDesc}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </nav>
+          )}
         </div>
       </header>
 
-      {/* Main Active Lab Container */}
+      {/* Main Active Container */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-        {activeTab === 'course' && (
-          <InteractiveVideoCourse
-            onCourseTelemetry={handleCourseTelemetry}
-            onJumpToLab={(t) => setActiveTab(t)}
-            externalLessonKey={externalLessonRequest}
-            completedLessonKeys={Object.keys(studentProgress.completedLessons)}
-            onLessonCompleted={(rec) => {
-              setStudentProgress((prev) => {
-                const updated = {
-                  ...prev,
-                  completedLessons: {
-                    ...prev.completedLessons,
-                    [rec.lessonKey]: { ...rec, completedAt: new Date().toISOString() },
-                  },
-                  totalPracticeMinutes: prev.totalPracticeMinutes + 15,
-                  updatedAt: new Date().toISOString(),
-                };
-                saveStudentProgress(updated);
-                return updated;
-              });
-            }}
-          />
+        {!isParent ? (
+          <>
+            {studentTab === 'course' && (
+              <>
+                <StudentDailyBanner
+                  progress={studentProgress}
+                  onStartLesson={(lessonKey) => {
+                    setExternalLessonRequest(lessonKey);
+                    document
+                      .getElementById('student-course-theatre')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  onStartTeacherPractice={() => setStudentTab('teacher')}
+                  onOpenSeals={() => setProfileOpen(true)}
+                />
+                <div id="student-course-theatre">
+                  <InteractiveVideoCourse
+                    onCourseTelemetry={handleCourseTelemetry}
+                    onJumpToLab={handleJumpFromCourse}
+                    externalLessonKey={externalLessonRequest}
+                    completedLessonKeys={Object.keys(studentProgress.completedLessons)}
+                    onLessonCompleted={(rec) => {
+                      setStudentProgress((prev) => {
+                        const updated = {
+                          ...prev,
+                          completedLessons: {
+                            ...prev.completedLessons,
+                            [rec.lessonKey]: { ...rec, completedAt: new Date().toISOString() },
+                          },
+                          totalPracticeMinutes: prev.totalPracticeMinutes + 15,
+                          updatedAt: new Date().toISOString(),
+                        };
+                        saveStudentProgress(updated);
+                        return updated;
+                      });
+                    }}
+                  />
+                </div>
+              </>
+            )}
+            {studentTab === 'teacher' && <DigitalTeacherPlayer onPracticeReport={handlePracticeReport} />}
+            {studentTab === 'sight' && <SightSingingLab onReportGenerated={handleSightReport} />}
+            {studentTab === 'ear' && <AdaptiveEarLab onTelemetryUpdate={handleEarTelemetry} />}
+          </>
+        ) : (
+          <>
+            {parentTab === 'talent' && <TalentAndRoiLab telemetry={telemetry} />}
+            {parentTab === 'curriculum' && <CurriculumExplorer />}
+            {parentTab === 'harmony' && <HarmonyAnatomyLab onExperimentRun={handleHarmonyExperiment} />}
+            {parentTab === 'dossier' && (
+              <ParentDossierPanel
+                progress={studentProgress}
+                onRenameStudent={(nextName) => {
+                  setStudentProgress((prev) => {
+                    const updated = { ...prev, studentName: nextName, updatedAt: new Date().toISOString() };
+                    saveStudentProgress(updated);
+                    return updated;
+                  });
+                }}
+                onResolveMistake={(id) => setStudentProgress((prev) => resolveMistakeEntry(prev, id))}
+                onAssignLessonToStudent={jumpStudentToLesson}
+                onAssignTeacherToStudent={jumpStudentToTeacher}
+                onResetProgress={() => {
+                  const fresh = createEmptyProgressSnapshot();
+                  saveStudentProgress(fresh);
+                  setStudentProgress(fresh);
+                }}
+              />
+            )}
+          </>
         )}
-        {activeTab === 'teacher' && (
-          <DigitalTeacherPlayer onPracticeReport={handlePracticeReport} />
-        )}
-        {activeTab === 'curriculum' && <CurriculumExplorer />}
-        {activeTab === 'sight' && <SightSingingLab onReportGenerated={handleSightReport} />}
-        {activeTab === 'ear' && <AdaptiveEarLab onTelemetryUpdate={handleEarTelemetry} />}
-        {activeTab === 'harmony' && <HarmonyAnatomyLab onExperimentRun={handleHarmonyExperiment} />}
-        {activeTab === 'talent' && <TalentAndRoiLab telemetry={telemetry} />}
       </main>
 
+      {/* Student Seal & Mistake Drawer (safe: destructive reset hidden in Student Mode) */}
       <LearningProfileDrawer
         open={profileOpen}
         progress={studentProgress}
+        allowReset={false}
         onClose={() => setProfileOpen(false)}
         onResolveMistake={(id) => setStudentProgress((prev) => resolveMistakeEntry(prev, id))}
-        onJumpToLesson={(lessonKey) => {
-          setExternalLessonRequest(lessonKey);
-          setActiveTab('course');
-        }}
-        onJumpToTeacher={() => setActiveTab('teacher')}
+        onJumpToLesson={jumpStudentToLesson}
+        onJumpToTeacher={jumpStudentToTeacher}
+        onOpenParentPortal={() => requestParentMode('dossier', false)}
         onResetProgress={() => {
           const fresh = createEmptyProgressSnapshot();
           saveStudentProgress(fresh);
@@ -346,11 +537,32 @@ export const App: React.FC = () => {
         }}
       />
 
+      {/* Lightweight 1-Second Soft Parent Gate */}
+      <ParentGateModal
+        open={parentGateOpen}
+        onClose={() => setParentGateOpen(false)}
+        onUnlocked={() => {
+          setParentGateOpen(false);
+          setParentSessionUnlocked(true);
+          setParentTab(pendingParentTab);
+          setAudienceMode('parent');
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
+      />
+
       {/* Conservatory Footer */}
       <footer className="border-t border-[#d4a853]/15 bg-[#0e0b09] py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-[#8f8272] sm:px-6">
-          <span>音枢 OpusCore Conservatory - 以严密认知与声学科学重塑中国小初专业音乐教育</span>
-          <span>数据同源：data/curriculum-graph.json & grade1-lessons.json · 完整白皮书见 docs/</span>
+          <span>
+            {isParent
+              ? '音枢家长评估中心 · 对标教育部省统考与央/上音附小附中标准'
+              : '音枢小乐手工作台 · 用科学听觉与真声乐器，陪你练出专业好耳朵'}
+          </span>
+          <span>
+            {isParent
+              ? '数据同源：curriculum-graph.json / grade1-lessons.json / grade2-lessons.json'
+              : '一二年级全部 48 课与 576 段录音室配音已就绪'}
+          </span>
         </div>
       </footer>
     </div>

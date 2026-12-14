@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import rawGraph from '@data/curriculum-graph.json';
+import type { AnyStudioTabId } from '../engine/audienceMode';
 import type { CurriculumGraph } from '../types/curriculum';
 
 const graph = rawGraph as unknown as CurriculumGraph;
 
-export type LabTargetTab = 'course' | 'teacher' | 'curriculum' | 'sight' | 'ear' | 'harmony' | 'talent';
+export type LabTargetTab = AnyStudioTabId;
 
 interface ParallaxShowcaseProps {
   onEnterLab: (tab?: LabTargetTab) => void;
@@ -534,19 +535,19 @@ export const ParallaxShowcase: React.FC<ParallaxShowcaseProps> = ({ onEnterLab }
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => dialogRef.current?.showModal()}
+            onClick={() => onEnterLab('talent')}
             data-qa-text="nav-cta-outline"
             className="cursor-pointer rounded-sm border border-[#e4c686]/65 bg-[#16110d]/72 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#f5eee2] backdrop-blur-sm transition hover:border-[#f5eee2] hover:bg-[#1e1712]"
           >
-            培养大纲
+            家长中心
           </button>
           <button
             type="button"
-            onClick={() => onEnterLab('sight')}
+            onClick={() => onEnterLab('course')}
             data-qa-text="nav-cta-primary"
             className="cursor-pointer rounded-sm bg-[#d4a853] px-4 py-2 text-xs font-bold tracking-[0.12em] text-[#17110c] transition hover:bg-[#e4be70]"
           >
-            声学实验室
+            孩子开始上课
           </button>
         </div>
       </header>
@@ -812,19 +813,26 @@ export const ParallaxShowcase: React.FC<ParallaxShowcaseProps> = ({ onEnterLab }
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
           <button
             type="button"
-            onClick={() => onEnterLab('curriculum')}
+            onClick={() => onEnterLab('course')}
             data-qa-text="s5-cta-primary"
             className="cursor-pointer rounded-sm bg-[#d4a853] px-6 py-3 text-sm font-bold tracking-[0.12em] text-[#17110c] transition hover:bg-[#e5be70]"
           >
-            进入交互式声学实验室
+            进入孩子学习台（一二年级 48 课）
+          </button>
+          <button
+            type="button"
+            onClick={() => onEnterLab('talent')}
+            data-qa-text="s5-cta-secondary"
+            className="cursor-pointer rounded-sm border border-[#e4c686]/75 bg-[#17120e]/85 px-6 py-3 text-sm font-medium tracking-[0.12em] text-[#f5eee2] transition hover:border-[#f5eee2] hover:bg-[#231b15]"
+          >
+            进入家长评估与九年规划
           </button>
           <button
             type="button"
             onClick={() => dialogRef.current?.showModal()}
-            data-qa-text="s5-cta-secondary"
-            className="cursor-pointer rounded-sm border border-[#e4c686]/75 bg-[#17120e]/85 px-6 py-3 text-sm font-medium tracking-[0.12em] text-[#f5eee2] transition hover:border-[#f5eee2] hover:bg-[#231b15]"
+            className="cursor-pointer rounded-sm border border-[#e4c686]/35 bg-[#17120e]/65 px-4 py-3 text-xs font-medium tracking-[0.12em] text-[#d6cab8] transition hover:border-[#e4c686] hover:text-[#f5eee2]"
           >
-            查阅九年双轨培养大纲
+            速览培养大纲
           </button>
         </div>
       </section>

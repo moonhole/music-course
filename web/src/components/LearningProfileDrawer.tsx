@@ -17,10 +17,12 @@ import {
 interface LearningProfileDrawerProps {
   open: boolean;
   progress: StudentProgressSnapshot;
+  allowReset?: boolean;
   onClose: () => void;
   onResolveMistake: (mistakeId: string) => void;
   onJumpToLesson: (lessonKey: string) => void;
   onJumpToTeacher: () => void;
+  onOpenParentPortal?: () => void;
   onResetProgress: () => void;
 }
 
@@ -31,10 +33,12 @@ interface LearningProfileDrawerProps {
 export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
   open,
   progress,
+  allowReset = false,
   onClose,
   onResolveMistake,
   onJumpToLesson,
   onJumpToTeacher,
+  onOpenParentPortal,
   onResetProgress,
 }) => {
   if (!open) return null;
@@ -64,9 +68,11 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
           <div className="flex items-center gap-2.5">
             <BookOpenCheck className="h-5 w-5 text-[#d4a853]" />
             <div>
-              <h2 className="font-display text-base font-bold text-[#f6efe2]">学情档案与 AI 错题本</h2>
+              <h2 className="font-display text-base font-bold text-[#f6efe2]">
+                {progress.studentName} 的通关印章与错题本
+              </h2>
               <div className="text-[11px] text-[#9e907f]">
-                本地持久化存储 · 累计专业实训 {progress.totalPracticeMinutes} 分钟
+                已累计认真练习 {progress.totalPracticeMinutes} 分钟 · 进步自动保存在本地
               </div>
             </div>
           </div>
@@ -85,7 +91,7 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
           {/* AI Targeted Next-Step Recommendation */}
           <div className="rounded-xl border border-[#d4a853]/45 bg-gradient-to-br from-[#261b12] to-[#17110c] p-4 space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#e4c686]">
-              <Sparkles className="h-3.5 w-3.5" /> AI 今日靶向学习建议
+              <Sparkles className="h-3.5 w-3.5" /> AI 老师推荐下一步
             </div>
             <div className="font-display text-sm font-bold text-[#f6efe2]">{rec.headline}</div>
             <p className="text-xs leading-relaxed text-[#cbbda9]">{rec.reason}</p>
@@ -226,15 +232,28 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
             onClick={handleExportJson}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/40 bg-[#221912] px-3 py-1.5 font-semibold text-[#e4c686] hover:border-[#d4a853]"
           >
-            <Download className="h-3.5 w-3.5" /> 导出 JSON 成长备份
+            <Download className="h-3.5 w-3.5" /> 导出成长记录
           </button>
-          <button
-            type="button"
-            onClick={onResetProgress}
-            className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-[#9e907f] hover:text-[#e06d5b]"
-          >
-            <Trash2 className="h-3.5 w-3.5" /> 清空本地档案
-          </button>
+          {allowReset ? (
+            <button
+              type="button"
+              onClick={onResetProgress}
+              className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-[#9e907f] hover:text-[#e06d5b]"
+            >
+              <Trash2 className="h-3.5 w-3.5" /> 清空本地档案
+            </button>
+          ) : onOpenParentPortal ? (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenParentPortal();
+              }}
+              className="cursor-pointer text-[11px] text-[#cbbda9] underline decoration-[#d4a853]/45 underline-offset-4 hover:text-[#e4c686]"
+            >
+              家长查看完整成长报告 →
+            </button>
+          ) : null}
         </div>
       </div>
     </div>
