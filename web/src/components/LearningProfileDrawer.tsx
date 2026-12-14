@@ -4,11 +4,13 @@ import {
   Award,
   BookOpenCheck,
   CheckCircle2,
+  Compass,
   Download,
   Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
+import { getDisplayMajorName, getMajorTrackById } from '../engine/instrumentDiscoveryEngine';
 import {
   computeNextRecommendation,
   type StudentProgressSnapshot,
@@ -22,6 +24,7 @@ interface LearningProfileDrawerProps {
   onResolveMistake: (mistakeId: string) => void;
   onJumpToLesson: (lessonKey: string) => void;
   onJumpToTeacher: () => void;
+  onJumpToDiscovery?: () => void;
   onOpenParentPortal?: () => void;
   onResetProgress: () => void;
 }
@@ -38,6 +41,7 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
   onResolveMistake,
   onJumpToLesson,
   onJumpToTeacher,
+  onJumpToDiscovery,
   onOpenParentPortal,
   onResetProgress,
 }) => {
@@ -47,6 +51,10 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
   const g2Done = Object.values(progress.completedLessons).filter((l) => l.grade === 'G2').length;
   const activeMistakes = progress.mistakeBank.filter((m) => !m.resolved);
   const rec = computeNextRecommendation(progress);
+  const majorLabel = progress.selectedMajor ? getDisplayMajorName(progress.selectedMajor) : null;
+  const majorTrack = progress.selectedMajor
+    ? getMajorTrackById(progress.selectedMajor.trackId)
+    : null;
 
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -88,6 +96,32 @@ export const LearningProfileDrawer: React.FC<LearningProfileDrawerProps> = ({
 
         {/* Body */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
+          {/* Chosen Major Instrument / Vocal Badge */}
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#d4a853]/30 bg-[#1a140f] px-4 py-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#a99b88]">
+                <Compass className="h-3.5 w-3.5 text-[#d4a853]" /> 我的专属主项方向
+              </div>
+              <div className="font-display mt-0.5 text-sm font-bold text-[#f6efe2]">
+                {majorLabel
+                  ? `${majorLabel}（${majorTrack?.familyLabel ?? ''} · 契合度 ${progress.selectedMajor?.matchScore}%）`
+                  : '尚未选定专属乐器 / 声乐'}
+              </div>
+            </div>
+            {onJumpToDiscovery && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onJumpToDiscovery();
+                }}
+                className="shrink-0 cursor-pointer rounded-sm border border-[#d4a853]/45 bg-[#241b13] px-2.5 py-1.5 text-[11px] font-bold text-[#f2d699] hover:bg-[#d4a853] hover:text-[#17110c]"
+              >
+                {majorLabel ? '查看 / 更换' : '互动选乐器 →'}
+              </button>
+            )}
+          </div>
+
           {/* AI Targeted Next-Step Recommendation */}
           <div className="rounded-xl border border-[#d4a853]/45 bg-gradient-to-br from-[#261b12] to-[#17110c] p-4 space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#e4c686]">

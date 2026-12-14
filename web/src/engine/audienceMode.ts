@@ -6,11 +6,17 @@
 
 export type AudienceMode = 'student' | 'parent';
 
-export type StudentTabId = 'course' | 'teacher' | 'sight' | 'ear';
+export type StudentTabId = 'discover' | 'course' | 'teacher' | 'sight' | 'ear';
 export type ParentTabId = 'talent' | 'curriculum' | 'harmony' | 'dossier';
 export type AnyStudioTabId = StudentTabId | ParentTabId;
 
-export const STUDENT_TAB_IDS: readonly StudentTabId[] = ['course', 'teacher', 'sight', 'ear'] as const;
+export const STUDENT_TAB_IDS: readonly StudentTabId[] = [
+  'discover',
+  'course',
+  'teacher',
+  'sight',
+  'ear',
+] as const;
 export const PARENT_TAB_IDS: readonly ParentTabId[] = ['talent', 'curriculum', 'harmony', 'dossier'] as const;
 
 export function isStudentTab(tab: string | null | undefined): tab is StudentTabId {

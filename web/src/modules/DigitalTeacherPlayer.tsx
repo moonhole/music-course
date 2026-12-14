@@ -110,10 +110,12 @@ function triggerBlobDownload(data: BlobPart, fileName: string, mime: string): vo
 }
 
 interface DigitalTeacherPlayerProps {
+  preferredInstrument?: InstrumentMode;
   onPracticeReport?: (report: FollowAlongSessionReport) => void;
 }
 
 export const DigitalTeacherPlayer: React.FC<DigitalTeacherPlayerProps> = ({
+  preferredInstrument,
   onPracticeReport,
 }) => {
   const initialParams =
@@ -121,15 +123,20 @@ export const DigitalTeacherPlayer: React.FC<DigitalTeacherPlayerProps> = ({
   const pieceParam = initialParams?.get('piece');
   const workbenchParam = initialParams?.get('workbench');
   const modeParam = initialParams?.get('mode');
+  const preferredDefaultPiece = preferredInstrument
+    ? TEACHER_REPERTOIRE.find((p) => p.instrument === preferredInstrument)
+    : undefined;
   const initialPieceId =
     pieceParam && TEACHER_REPERTOIRE.some((p) => p.id === pieceParam)
       ? pieceParam
-      : TEACHER_REPERTOIRE[0].id;
+      : preferredDefaultPiece?.id ?? TEACHER_REPERTOIRE[0].id;
 
   const [playerMode, setPlayerMode] = useState<'demo' | 'follow'>(
     modeParam === 'follow' ? 'follow' : 'demo',
   );
-  const [repertoireFilter, setRepertoireFilter] = useState<'all' | InstrumentMode>('all');
+  const [repertoireFilter, setRepertoireFilter] = useState<'all' | InstrumentMode>(
+    !pieceParam && preferredInstrument ? preferredInstrument : 'all',
+  );
   const [selectedId, setSelectedId] = useState<string>(initialPieceId);
   const [customProgram, setCustomProgram] = useState<TeacherScoreProgram | null>(null);
   const [workbenchMode, setWorkbenchMode] = useState<'none' | 'import' | 'script'>(

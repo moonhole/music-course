@@ -4,12 +4,18 @@ import {
   Award,
   BookOpenCheck,
   CheckCircle2,
+  Compass,
   Download,
   Pencil,
   RotateCcw,
   Sparkles,
   UserRound,
 } from 'lucide-react';
+import {
+  AGE_BAND_OPTIONS,
+  getDisplayMajorName,
+  getMajorTrackById,
+} from '../engine/instrumentDiscoveryEngine';
 import {
   computeNextRecommendation,
   type StudentProgressSnapshot,
@@ -21,6 +27,7 @@ interface ParentDossierPanelProps {
   onResolveMistake: (mistakeId: string) => void;
   onAssignLessonToStudent: (lessonKey: string) => void;
   onAssignTeacherToStudent: () => void;
+  onAssignDiscoveryToStudent?: () => void;
   onResetProgress: () => void;
 }
 
@@ -35,6 +42,7 @@ export const ParentDossierPanel: React.FC<ParentDossierPanelProps> = ({
   onResolveMistake,
   onAssignLessonToStudent,
   onAssignTeacherToStudent,
+  onAssignDiscoveryToStudent,
   onResetProgress,
 }) => {
   const [editingName, setEditingName] = useState(false);
@@ -45,6 +53,12 @@ export const ParentDossierPanel: React.FC<ParentDossierPanelProps> = ({
   const g2Done = Object.values(progress.completedLessons).filter((l) => l.grade === 'G2').length;
   const activeMistakes = progress.mistakeBank.filter((m) => !m.resolved);
   const rec = computeNextRecommendation(progress);
+  const selectedMajor = progress.selectedMajor;
+  const majorTrack = selectedMajor ? getMajorTrackById(selectedMajor.trackId) : null;
+  const majorDisplayName = selectedMajor ? getDisplayMajorName(selectedMajor) : null;
+  const majorAgeLabel = selectedMajor
+    ? AGE_BAND_OPTIONS.find((a) => a.id === selectedMajor.ageBand)?.label
+    : null;
 
   const avgFollowScore = progress.practiceLogs.length
     ? Math.round(
@@ -197,6 +211,49 @@ export const ParentDossierPanel: React.FC<ParentDossierPanelProps> = ({
             </div>
             <div className="mt-1 text-[11px] text-[#5a4938]">系统自动采集偏音与弱项小节</div>
           </div>
+        </div>
+
+        {/* Major Instrument / Vocal Interactive Discovery Summary */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#c9b38f] bg-[#fffaf0] p-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#1c694b]">
+              <Compass className="h-3.5 w-3.5" /> 孩子主项意向与互动选器档案
+            </div>
+            {selectedMajor && majorTrack ? (
+              <>
+                <div className="font-display text-sm font-bold text-[#1d1713]">
+                  已选定：{majorDisplayName}（{majorTrack.familyLabel} · 声学契合度 {selectedMajor.matchScore}%
+                  {majorAgeLabel ? ` · ${majorAgeLabel}` : ''}）
+                </div>
+                <p className="text-xs text-[#4a3a2a]">
+                  {majorTrack.conservatoryTip}
+                  {selectedMajor.blindBoxFavorites.length > 0
+                    ? ` 盲听环节最心动的音色：${selectedMajor.blindBoxFavorites
+                        .map((id) => getMajorTrackById(id).name)
+                        .join('、')}。`
+                    : ''}
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="font-display text-sm font-bold text-[#1d1713]">
+                  孩子尚未完成「寻音选器馆」互动主项选择
+                </div>
+                <p className="text-xs text-[#4a3a2a]">
+                  可引导孩子通过 2 分钟的声音盲盒盲听 + 亲手试弹/试唱，科学发掘孩子真正热爱的器乐或声乐方向。
+                </p>
+              </>
+            )}
+          </div>
+          {onAssignDiscoveryToStudent && (
+            <button
+              type="button"
+              onClick={onAssignDiscoveryToStudent}
+              className="shrink-0 cursor-pointer rounded-sm border border-[#1c694b] bg-[#1c694b] px-3.5 py-2 text-xs font-bold text-[#fff8ee] hover:bg-[#237f5b]"
+            >
+              {selectedMajor ? '带孩子复访选器馆 →' : '立即带孩子体验选器 →'}
+            </button>
+          )}
         </div>
 
         {/* AI Parent Actionable Prescription */}

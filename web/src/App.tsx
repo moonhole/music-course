@@ -31,23 +31,39 @@ import type { FollowAlongSessionReport } from './engine/followAlongEngine';
 import type { SightSingingReport } from './engine/pitchDetector';
 import {
   createEmptyProgressSnapshot,
+  dismissOnboarding,
+  isFirstTimeInstrumentOnboardingNeeded,
   loadStudentProgress,
   recordFollowAlongPractice,
   resolveMistakeEntry,
+  saveSelectedMajor,
   saveStudentProgress,
   upsertMistakeEntry,
   type StudentProgressSnapshot,
 } from './engine/studentProgressStore';
+import {
+  getDisplayMajorName,
+  getMajorTrackById,
+  type SelectedMajorProfile,
+} from './engine/instrumentDiscoveryEngine';
+import type { InstrumentMode } from './engine/teacherPlayerEngine';
 import { AdaptiveEarLab } from './modules/AdaptiveEarLab';
 import { CurriculumExplorer } from './modules/CurriculumExplorer';
 import { DigitalTeacherPlayer } from './modules/DigitalTeacherPlayer';
 import { HarmonyAnatomyLab } from './modules/HarmonyAnatomyLab';
+import { InstrumentDiscoveryLab } from './modules/InstrumentDiscoveryLab';
 import { InteractiveVideoCourse } from './modules/InteractiveVideoCourse';
 import { SightSingingLab } from './modules/SightSingingLab';
 import { TalentAndRoiLab } from './modules/TalentAndRoiLab';
 import type { StudentTelemetry } from './types/curriculum';
 
 const STUDENT_TABS: Array<{ id: StudentTabId; label: string; shortDesc: string; icon: React.ReactNode }> = [
+  {
+    id: 'discover',
+    label: '选我的乐器',
+    shortDesc: '盲听试玩 · 互动选乐器/声乐',
+    icon: <Compass className="h-4 w-4" />,
+  },
   {
     id: 'course',
     label: '今日闯关课',
@@ -104,11 +120,19 @@ const PARENT_TABS: Array<{ id: ParentTabId; label: string; shortDesc: string; ic
 export const App: React.FC = () => {
   const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const initialView = params?.get('view') === 'lab' ? 'lab' : 'showcase';
-  const initialRoute = resolveInitialAudienceState(params?.get('mode'), params?.get('tab'));
+  const explicitTabParam = params?.get('tab');
+  const initialRoute = resolveInitialAudienceState(params?.get('mode'), explicitTabParam);
+  const initialProgressSnapshot = loadStudentProgress();
+  const initialStudentTab: StudentTabId =
+    !explicitTabParam &&
+    initialRoute.audience === 'student' &&
+    isFirstTimeInstrumentOnboardingNeeded(initialProgressSnapshot)
+      ? 'discover'
+      : initialRoute.studentTab;
 
   const [viewMode, setViewMode] = useState<'showcase' | 'lab'>(initialView);
   const [audienceMode, setAudienceMode] = useState<AudienceMode>(initialRoute.audience);
-  const [studentTab, setStudentTab] = useState<StudentTabId>(initialRoute.studentTab);
+  const [studentTab, setStudentTab] = useState<StudentTabId>(initialStudentTab);
   const [parentTab, setParentTab] = useState<ParentTabId>(initialRoute.parentTab);
   const [parentGateOpen, setParentGateOpen] = useState<boolean>(false);
   const [parentSessionUnlocked, setParentSessionUnlocked] = useState<boolean>(
@@ -117,11 +141,14 @@ export const App: React.FC = () => {
   const [pendingParentTab, setPendingParentTab] = useState<ParentTabId>('talent');
 
   const [audioStatus, setAudioStatus] = useState<AudioEngineStatus>(() => pianoSynth.getStatus());
-  const [studentProgress, setStudentProgress] = useState<StudentProgressSnapshot>(() =>
-    loadStudentProgress(),
+  const [studentProgress, setStudentProgress] = useState<StudentProgressSnapshot>(
+    initialProgressSnapshot,
   );
   const [profileOpen, setProfileOpen] = useState<boolean>(false);
   const [externalLessonRequest, setExternalLessonRequest] = useState<string | null>(null);
+  const [teacherInstrumentOverride, setTeacherInstrumentOverride] = useState<
+    InstrumentMode | undefined
+  >(undefined);
 
   useEffect(() => {
     const unsub = pianoSynth.subscribeStatus(setAudioStatus);
@@ -159,7 +186,11 @@ export const App: React.FC = () => {
       requestParentMode(tab, true);
       return;
     }
-    setStudentTab(tab);
+    const targetStudentTab: StudentTabId =
+      tab === 'course' && isFirstTimeInstrumentOnboardingNeeded(studentProgress)
+        ? 'discover'
+        : tab;
+    setStudentTab(targetStudentTab);
     setAudienceMode('student');
     setViewMode('lab');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -255,6 +286,35 @@ export const App: React.FC = () => {
     setStudentTab('teacher');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const jumpStudentToDiscovery = () => {
+    setAudienceMode('student');
+    setStudentTab('discover');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleConfirmMajor = (profile: SelectedMajorProfile, nextStudentName?: string) => {
+    setStudentProgress((prev) => saveSelectedMajor(prev, profile, nextStudentName));
+    const track = getMajorTrackById(profile.trackId);
+    setTeacherInstrumentOverride(track.teacherInstrumentMode);
+  };
+
+  const handleSkipOnboarding = () => {
+    setStudentProgress((prev) => dismissOnboarding(prev));
+    setStudentTab('course');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const preferredTeacherInstrument: InstrumentMode | undefined =
+    teacherInstrumentOverride ??
+    (studentProgress.selectedMajor
+      ? getMajorTrackById(studentProgress.selectedMajor.trackId).teacherInstrumentMode
+      : undefined);
+
+  const selectedMajorLabel = studentProgress.selectedMajor
+    ? getDisplayMajorName(studentProgress.selectedMajor)
+    : null;
+  const needsFirstTimeOnboarding = isFirstTimeInstrumentOnboardingNeeded(studentProgress);
 
   if (viewMode === 'showcase') {
     return <ParallaxShowcase onEnterLab={handleEnterLab} />;
@@ -365,6 +425,18 @@ export const App: React.FC = () => {
                 <>
                   <button
                     type="button"
+                    onClick={() => setStudentTab('discover')}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold transition ${
+                      selectedMajorLabel
+                        ? 'border-[#34a87a]/45 bg-[#12261e] text-[#b4ebd1] hover:border-[#5ce0a8]'
+                        : 'border-[#d4a853]/65 bg-[#2a1f13] text-[#f6d992] hover:bg-[#d4a853] hover:text-[#17110c]'
+                    }`}
+                  >
+                    <Compass className="h-3.5 w-3.5" />
+                    {selectedMajorLabel ? `主项：${selectedMajorLabel}` : '选我的乐器'}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setProfileOpen(true)}
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853]/45 bg-[#221912] px-3 py-1.5 text-xs font-semibold text-[#f2d699] transition hover:border-[#d4a853]"
                   >
@@ -392,11 +464,16 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Focused 4-Tab Bar (Student Studio OR Parent Portal — never mixed!) */}
+          {/* Focused Navigation Bar (Student Studio OR Parent Portal — never mixed!) */}
           {!isParent ? (
-            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="孩子学习工作台">
+            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5" aria-label="孩子学习工作台">
               {STUDENT_TABS.map((tab) => {
                 const isActive = studentTab === tab.id;
+                const isDiscoverHighlight = tab.id === 'discover' && !selectedMajorLabel;
+                const dynamicDesc =
+                  tab.id === 'discover' && selectedMajorLabel
+                    ? `已选：${selectedMajorLabel} · 可随时调整`
+                    : tab.shortDesc;
                 return (
                   <button
                     key={tab.id}
@@ -405,13 +482,26 @@ export const App: React.FC = () => {
                     className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left transition ${
                       isActive
                         ? 'border-[#d4a853]/80 bg-[#d4a853]/18 text-[#fff9ee] shadow-md shadow-black/40'
-                        : 'border-[#d4a853]/18 bg-[#1a1410]/85 text-[#c9bcab] hover:border-[#d4a853]/45 hover:bg-[#221a15]'
+                        : isDiscoverHighlight
+                          ? 'border-[#d4a853]/55 bg-[#241b12]/92 text-[#f6e3be] hover:border-[#d4a853]'
+                          : 'border-[#d4a853]/18 bg-[#1a1410]/85 text-[#c9bcab] hover:border-[#d4a853]/45 hover:bg-[#221a15]'
                     }`}
                   >
-                    <span className={isActive ? 'text-[#e4c686]' : 'text-[#9d8f7e]'}>{tab.icon}</span>
+                    <span className={isActive || isDiscoverHighlight ? 'text-[#e4c686]' : 'text-[#9d8f7e]'}>
+                      {tab.icon}
+                    </span>
                     <div className="min-w-0">
-                      <div className="font-display truncate text-sm font-bold tracking-wide">{tab.label}</div>
-                      <div className="truncate text-[11px] text-[#a99b88]">{tab.shortDesc}</div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-display truncate text-sm font-bold tracking-wide">
+                          {tab.label}
+                        </span>
+                        {isDiscoverHighlight && (
+                          <span className="shrink-0 rounded-xs bg-[#8f2026] px-1.5 py-0.5 text-[9.5px] font-bold text-[#fff]">
+                            新手
+                          </span>
+                        )}
+                      </div>
+                      <div className="truncate text-[11px] text-[#a99b88]">{dynamicDesc}</div>
                     </div>
                   </button>
                 );
@@ -449,6 +539,22 @@ export const App: React.FC = () => {
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {!isParent ? (
           <>
+            {studentTab === 'discover' && (
+              <InstrumentDiscoveryLab
+                studentName={studentProgress.studentName}
+                existingMajor={studentProgress.selectedMajor}
+                isFirstTimeOnboarding={needsFirstTimeOnboarding}
+                onConfirmMajor={handleConfirmMajor}
+                onSkipOnboarding={handleSkipOnboarding}
+                onLaunchAfterSelect={(target, teacherInst) => {
+                  if (teacherInst) {
+                    setTeacherInstrumentOverride(teacherInst);
+                  }
+                  setStudentTab(target);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            )}
             {studentTab === 'course' && (
               <>
                 <StudentDailyBanner
@@ -460,6 +566,8 @@ export const App: React.FC = () => {
                       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                   onStartTeacherPractice={() => setStudentTab('teacher')}
+                  onStartSightSinging={() => setStudentTab('sight')}
+                  onOpenInstrumentDiscovery={() => setStudentTab('discover')}
                   onOpenSeals={() => setProfileOpen(true)}
                 />
                 <div id="student-course-theatre">
@@ -487,7 +595,12 @@ export const App: React.FC = () => {
                 </div>
               </>
             )}
-            {studentTab === 'teacher' && <DigitalTeacherPlayer onPracticeReport={handlePracticeReport} />}
+            {studentTab === 'teacher' && (
+              <DigitalTeacherPlayer
+                preferredInstrument={preferredTeacherInstrument}
+                onPracticeReport={handlePracticeReport}
+              />
+            )}
             {studentTab === 'sight' && <SightSingingLab onReportGenerated={handleSightReport} />}
             {studentTab === 'ear' && <AdaptiveEarLab onTelemetryUpdate={handleEarTelemetry} />}
           </>
@@ -509,10 +622,12 @@ export const App: React.FC = () => {
                 onResolveMistake={(id) => setStudentProgress((prev) => resolveMistakeEntry(prev, id))}
                 onAssignLessonToStudent={jumpStudentToLesson}
                 onAssignTeacherToStudent={jumpStudentToTeacher}
+                onAssignDiscoveryToStudent={jumpStudentToDiscovery}
                 onResetProgress={() => {
                   const fresh = createEmptyProgressSnapshot();
                   saveStudentProgress(fresh);
                   setStudentProgress(fresh);
+                  setTeacherInstrumentOverride(undefined);
                 }}
               />
             )}
@@ -529,11 +644,13 @@ export const App: React.FC = () => {
         onResolveMistake={(id) => setStudentProgress((prev) => resolveMistakeEntry(prev, id))}
         onJumpToLesson={jumpStudentToLesson}
         onJumpToTeacher={jumpStudentToTeacher}
+        onJumpToDiscovery={jumpStudentToDiscovery}
         onOpenParentPortal={() => requestParentMode('dossier', false)}
         onResetProgress={() => {
           const fresh = createEmptyProgressSnapshot();
           saveStudentProgress(fresh);
           setStudentProgress(fresh);
+          setTeacherInstrumentOverride(undefined);
         }}
       />
 

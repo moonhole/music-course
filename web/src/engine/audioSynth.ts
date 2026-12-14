@@ -623,6 +623,382 @@ class ConservatoryAcousticEngine {
     }
   }
 
+  /**
+   * Plays a warm conservatory treble/choir vocal formant note ("Ah/Oo")
+   * with two parallel vocal-tract bandpass formants and gentle delayed vibrato.
+   */
+  public playVocalNote(
+    midi: number,
+    durationSec = 0.95,
+    delaySec = 0,
+    velocity = 0.78,
+  ): void {
+    const ctx = this.ensureContext();
+    const start = ctx.currentTime + delaySec;
+    const freq = midiToFreq(midi);
+
+    // Glottal harmonic source (soft sawtooth + warm sine fundamental support)
+    const saw = ctx.createOscillator();
+    saw.type = 'sawtooth';
+    saw.frequency.setValueAtTime(freq, start);
+
+    const fund = ctx.createOscillator();
+    fund.type = 'sine';
+    fund.frequency.setValueAtTime(freq, start);
+
+    // Gentle expressive vibrato kicks in slightly after clean zero-glide onset
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(5.1, start);
+    lfoGain.gain.setValueAtTime(0.01, start);
+    lfoGain.gain.linearRampToValueAtTime(0.01, start + Math.min(0.18, durationSec * 0.35));
+    lfoGain.gain.linearRampToValueAtTime(freq * 0.0085, start + Math.min(0.45, durationSec * 0.7));
+    lfo.connect(lfoGain);
+    lfoGain.connect(saw.frequency);
+    lfoGain.connect(fund.frequency);
+
+    // Parallel sung-vowel formant filters (warm lyric "Ah / Oh" blend)
+    const f1 = ctx.createBiquadFilter();
+    f1.type = 'bandpass';
+    f1.frequency.setValueAtTime(640, start);
+    f1.Q.setValueAtTime(4.2, start);
+
+    const f2 = ctx.createBiquadFilter();
+    f2.type = 'bandpass';
+    f2.frequency.setValueAtTime(1180, start);
+    f2.Q.setValueAtTime(5.8, start);
+
+    const f3 = ctx.createBiquadFilter();
+    f3.type = 'bandpass';
+    f3.frequency.setValueAtTime(2650, start);
+    f3.Q.setValueAtTime(7.0, start);
+
+    const f1Gain = ctx.createGain();
+    f1Gain.gain.setValueAtTime(0.75, start);
+    const f2Gain = ctx.createGain();
+    f2Gain.gain.setValueAtTime(0.42, start);
+    const f3Gain = ctx.createGain();
+    f3Gain.gain.setValueAtTime(0.14, start);
+    const fundGain = ctx.createGain();
+    fundGain.gain.setValueAtTime(0.32, start);
+
+    const masterGain = ctx.createGain();
+    const peak = Math.max(0.06, Math.min(0.95, velocity * 0.34));
+    const attack = Math.min(0.085, durationSec * 0.25);
+    const holdUntil = start + Math.max(attack + 0.04, durationSec);
+    masterGain.gain.setValueAtTime(0.0001, start);
+    masterGain.gain.linearRampToValueAtTime(peak, start + attack);
+    masterGain.gain.setValueAtTime(peak * 0.92, holdUntil);
+    masterGain.gain.exponentialRampToValueAtTime(0.0008, holdUntil + 0.22);
+
+    saw.connect(f1);
+    saw.connect(f2);
+    saw.connect(f3);
+    f1.connect(f1Gain);
+    f2.connect(f2Gain);
+    f3.connect(f3Gain);
+    f1Gain.connect(masterGain);
+    f2Gain.connect(masterGain);
+    f3Gain.connect(masterGain);
+    fund.connect(fundGain);
+    fundGain.connect(masterGain);
+
+    const { dry, wet } = this.getOutputTargets(ctx);
+    masterGain.connect(dry);
+    if (wet) masterGain.connect(wet);
+
+    const stopAt = holdUntil + 0.25;
+    saw.start(start);
+    fund.start(start);
+    lfo.start(start);
+    saw.stop(stopAt);
+    fund.stop(stopAt);
+    lfo.stop(stopAt);
+
+    const created: AudioNode[] = [saw, fund, lfo, lfoGain, f1, f2, f3, f1Gain, f2Gain, f3Gain, fundGain, masterGain];
+    this.activeNodes.push(...created);
+    saw.onended = () => {
+      created.forEach((n) => {
+        try {
+          n.disconnect();
+        } catch {
+          // noop
+        }
+      });
+      this.activeNodes = this.activeNodes.filter((n) => !created.includes(n));
+    };
+  }
+
+  /**
+   * Plays an expressive Chinese Guzheng (古筝) plucked silk-steel zither note
+   * with crisp fingernail transient, resonant paulownia body harmonics, and optional press-bend.
+   */
+  public playGuzhengNote(
+    midi: number,
+    durationSec = 1.65,
+    delaySec = 0,
+    velocity = 0.78,
+    bendCents = 0,
+  ): void {
+    const ctx = this.ensureContext();
+    const start = ctx.currentTime + delaySec;
+    const freq = midiToFreq(midi);
+    const bendRatio = bendCents ? Math.pow(2, bendCents / 1200) : 1;
+
+    const bodyFilter = ctx.createBiquadFilter();
+    bodyFilter.type = 'lowpass';
+    bodyFilter.Q.setValueAtTime(2.2, start);
+    bodyFilter.frequency.setValueAtTime(Math.min(freq * 11, 7600), start);
+    bodyFilter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.2, 540), start + durationSec);
+
+    const woodPeak = ctx.createBiquadFilter();
+    woodPeak.type = 'peaking';
+    woodPeak.frequency.setValueAtTime(1450, start);
+    woodPeak.Q.setValueAtTime(1.8, start);
+    woodPeak.gain.setValueAtTime(4.5, start);
+
+    const masterGain = ctx.createGain();
+    const peak = Math.max(0.06, Math.min(0.95, velocity * 0.32));
+    masterGain.gain.setValueAtTime(0.0001, start);
+    masterGain.gain.linearRampToValueAtTime(peak, start + 0.005);
+    masterGain.gain.exponentialRampToValueAtTime(peak * 0.42, start + 0.16);
+    masterGain.gain.exponentialRampToValueAtTime(0.0008, start + durationSec + 0.35);
+
+    bodyFilter.connect(woodPeak);
+    woodPeak.connect(masterGain);
+    const { dry, wet } = this.getOutputTargets(ctx);
+    masterGain.connect(dry);
+    if (wet) masterGain.connect(wet);
+
+    const created: AudioNode[] = [bodyFilter, woodPeak, masterGain];
+    const partials: Array<{ mult: number; amp: number; type: OscillatorType }> = [
+      { mult: 1.0, amp: 1.0, type: 'triangle' },
+      { mult: 2.001, amp: 0.54, type: 'sine' },
+      { mult: 3.004, amp: 0.28, type: 'sine' },
+      { mult: 4.01, amp: 0.14, type: 'triangle' },
+      { mult: 6.02, amp: 0.06, type: 'sine' },
+    ];
+
+    const stopAt = start + durationSec + 0.38;
+    let firstOsc: OscillatorNode | null = null;
+    for (const p of partials) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = p.type;
+      const baseF = freq * p.mult;
+      osc.frequency.setValueAtTime(baseF, start);
+      if (bendCents !== 0) {
+        osc.frequency.setValueAtTime(baseF, start + 0.07);
+        osc.frequency.linearRampToValueAtTime(baseF * bendRatio, start + 0.22);
+        osc.frequency.linearRampToValueAtTime(baseF, start + 0.44);
+      }
+      g.gain.setValueAtTime(p.amp, start);
+      osc.connect(g);
+      g.connect(bodyFilter);
+      osc.start(start);
+      osc.stop(stopAt);
+      created.push(osc, g);
+      if (!firstOsc) firstOsc = osc;
+    }
+
+    this.activeNodes.push(...created);
+    if (firstOsc) {
+      firstOsc.onended = () => {
+        created.forEach((n) => {
+          try {
+            n.disconnect();
+          } catch {
+            // noop
+          }
+        });
+        this.activeNodes = this.activeNodes.filter((n) => !created.includes(n));
+      };
+    }
+  }
+
+  /**
+   * Plays a silvery orchestral Concert Flute note with soft breath-chiff onset,
+   * pure harmonic flute body, and subtle breath vibrato.
+   */
+  public playFluteNote(
+    midi: number,
+    durationSec = 0.85,
+    delaySec = 0,
+    velocity = 0.76,
+  ): void {
+    const ctx = this.ensureContext();
+    const start = ctx.currentTime + delaySec;
+    const freq = midiToFreq(midi);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, start);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq * 2, start);
+
+    const osc3 = ctx.createOscillator();
+    osc3.type = 'triangle';
+    osc3.frequency.setValueAtTime(freq * 3, start);
+
+    const g1 = ctx.createGain();
+    g1.gain.setValueAtTime(1.0, start);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.24, start);
+    const g3 = ctx.createGain();
+    g3.gain.setValueAtTime(0.055, start);
+
+    // Subtle breath vibrato
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(5.4, start);
+    lfoGain.gain.setValueAtTime(0.01, start);
+    lfoGain.gain.linearRampToValueAtTime(freq * 0.0065, start + Math.min(0.32, durationSec * 0.6));
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+    lfoGain.connect(osc2.frequency);
+
+    // Gentle airy embouchure chiff using short filtered noise burst
+    const noiseLen = Math.max(1, Math.floor(ctx.sampleRate * 0.09));
+    const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < noiseLen; i += 1) {
+      ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / noiseLen, 1.8);
+    }
+    const noiseSrc = ctx.createBufferSource();
+    noiseSrc.buffer = noiseBuf;
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.setValueAtTime(Math.min(freq * 2.5, 4200), start);
+    noiseFilter.Q.setValueAtTime(2.6, start);
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.075 * velocity, start);
+
+    const masterGain = ctx.createGain();
+    const peak = Math.max(0.05, Math.min(0.95, velocity * 0.25));
+    const attack = Math.min(0.06, durationSec * 0.22);
+    const holdUntil = start + Math.max(attack + 0.04, durationSec);
+    masterGain.gain.setValueAtTime(0.0001, start);
+    masterGain.gain.linearRampToValueAtTime(peak, start + attack);
+    masterGain.gain.setValueAtTime(peak * 0.9, holdUntil);
+    masterGain.gain.exponentialRampToValueAtTime(0.0008, holdUntil + 0.16);
+
+    osc1.connect(g1);
+    osc2.connect(g2);
+    osc3.connect(g3);
+    g1.connect(masterGain);
+    g2.connect(masterGain);
+    g3.connect(masterGain);
+    noiseSrc.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+
+    const { dry, wet } = this.getOutputTargets(ctx);
+    masterGain.connect(dry);
+    if (wet) masterGain.connect(wet);
+
+    const stopAt = holdUntil + 0.2;
+    osc1.start(start);
+    osc2.start(start);
+    osc3.start(start);
+    lfo.start(start);
+    noiseSrc.start(start);
+    osc1.stop(stopAt);
+    osc2.stop(stopAt);
+    osc3.stop(stopAt);
+    lfo.stop(stopAt);
+
+    const created: AudioNode[] = [
+      osc1, osc2, osc3, g1, g2, g3, lfo, lfoGain, noiseSrc, noiseFilter, noiseGain, masterGain,
+    ];
+    this.activeNodes.push(...created);
+    osc1.onended = () => {
+      created.forEach((n) => {
+        try {
+          n.disconnect();
+        } catch {
+          // noop
+        }
+      });
+      this.activeNodes = this.activeNodes.filter((n) => !created.includes(n));
+    };
+  }
+
+  /**
+   * Unified playback dispatcher for all 6 Major Discovery tracks
+   * (Real C5 Piano / Classical Guitar / Solo Violin + Vocal / Guzheng / Concert Flute).
+   */
+  public playMajorTrackNote(
+    trackId: 'piano' | 'violin' | 'guitar' | 'vocal' | 'guzheng' | 'flute',
+    midi: number,
+    durationSec = 0.9,
+    delaySec = 0,
+    velocity = 0.78,
+    options?: { violinArticulation?: ViolinArticulation; bendCents?: number },
+  ): void {
+    switch (trackId) {
+      case 'piano':
+        this.playNote(midi, durationSec, delaySec, velocity, 'piano');
+        break;
+      case 'violin':
+        this.playViolinNote(midi, durationSec, delaySec, velocity, options?.violinArticulation ?? 'legato');
+        break;
+      case 'guitar':
+        this.playGuitarNote(midi, Math.max(0.85, durationSec * 1.25), delaySec, velocity);
+        break;
+      case 'vocal':
+        this.playVocalNote(midi, durationSec, delaySec, velocity);
+        break;
+      case 'guzheng':
+        this.playGuzhengNote(midi, Math.max(1.1, durationSec * 1.45), delaySec, velocity, options?.bendCents ?? 0);
+        break;
+      case 'flute':
+        this.playFluteNote(midi, durationSec, delaySec, velocity);
+        break;
+    }
+  }
+
+  /**
+   * Plays an expressive signature phrase for any Major Discovery track and notifies step progress.
+   */
+  public playMajorTrackPhrase(
+    trackId: 'piano' | 'violin' | 'guitar' | 'vocal' | 'guzheng' | 'flute',
+    notes: Array<{ midi: number; beats: number; chordMidis?: number[]; bendCents?: number }>,
+    bpm = 96,
+    onStep?: (idx: number) => void,
+    onDone?: () => void,
+  ): number[] {
+    const beatSec = 60 / bpm;
+    const timers: number[] = [];
+    let offsetSec = 0;
+
+    notes.forEach((n, idx) => {
+      const dur = Math.max(0.22, n.beats * beatSec * 0.96);
+      this.playMajorTrackNote(trackId, n.midi, dur, offsetSec, 0.8, {
+        bendCents: n.bendCents,
+      });
+      if (n.chordMidis && n.chordMidis.length > 0 && trackId === 'piano') {
+        n.chordMidis.forEach((cm) => {
+          this.playNote(cm, Math.max(0.55, dur * 1.4), offsetSec, 0.46, 'piano');
+        });
+      }
+      if (onStep) {
+        const t = window.setTimeout(() => onStep(idx), offsetSec * 1000);
+        timers.push(t);
+      }
+      offsetSec += n.beats * beatSec;
+    });
+
+    if (onDone) {
+      const t = window.setTimeout(() => onDone(), offsetSec * 1000 + 180);
+      timers.push(t);
+    }
+    return timers;
+  }
+
   public playChord(
     midiNotes: number[],
     durationSec = 1.25,

@@ -13,18 +13,24 @@ describe('B2C Route A Student / Parent Audience Mode Engine', () => {
   it('strictly partitions student tabs and parent tabs with zero overlap', () => {
     const overlap = STUDENT_TAB_IDS.filter((t) => (PARENT_TAB_IDS as readonly string[]).includes(t));
     expect(overlap).toHaveLength(0);
-    expect(STUDENT_TAB_IDS).toEqual(['course', 'teacher', 'sight', 'ear']);
+    expect(STUDENT_TAB_IDS).toEqual(['discover', 'course', 'teacher', 'sight', 'ear']);
     expect(PARENT_TAB_IDS).toEqual(['talent', 'curriculum', 'harmony', 'dossier']);
+    expect(isStudentTab('discover')).toBe(true);
     expect(isStudentTab('course')).toBe(true);
     expect(isStudentTab('talent')).toBe(false);
     expect(isParentTab('talent')).toBe(true);
     expect(isParentTab('course')).toBe(false);
   });
 
-  it('defaults to student mode on today course and honors parent deep links cleanly', () => {
+  it('defaults to student mode on today course and honors parent & discovery deep links cleanly', () => {
     expect(resolveInitialAudienceState(null, null)).toEqual({
       audience: 'student',
       studentTab: 'course',
+      parentTab: 'talent',
+    });
+    expect(resolveInitialAudienceState(null, 'discover')).toEqual({
+      audience: 'student',
+      studentTab: 'discover',
       parentTab: 'talent',
     });
     expect(resolveInitialAudienceState(null, 'teacher')).toEqual({

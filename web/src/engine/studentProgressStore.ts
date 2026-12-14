@@ -5,6 +5,7 @@
  * with safe localStorage persistence + JSON backup export/import.
  */
 
+import type { SelectedMajorProfile } from './instrumentDiscoveryEngine';
 import type { InstrumentMode } from './teacherPlayerEngine';
 
 export interface LessonCompletionRecord {
@@ -43,6 +44,8 @@ export interface MistakeBankEntry {
 export interface StudentProgressSnapshot {
   version: number;
   studentName: string;
+  selectedMajor: SelectedMajorProfile | null;
+  onboardingDismissed: boolean;
   completedLessons: Record<string, LessonCompletionRecord>;
   practiceLogs: PracticeSessionLog[];
   mistakeBank: MistakeBankEntry[];
@@ -58,6 +61,8 @@ export function createEmptyProgressSnapshot(): StudentProgressSnapshot {
   return {
     version: 1,
     studentName: '音枢小学员',
+    selectedMajor: null,
+    onboardingDismissed: false,
     completedLessons: {},
     practiceLogs: [],
     mistakeBank: [],
@@ -79,6 +84,8 @@ export function loadStudentProgress(): StudentProgressSnapshot {
     return {
       ...createEmptyProgressSnapshot(),
       ...parsed,
+      selectedMajor: parsed.selectedMajor ?? null,
+      onboardingDismissed: Boolean(parsed.onboardingDismissed),
       completedLessons: parsed.completedLessons ?? {},
       practiceLogs: Array.isArray(parsed.practiceLogs) ? parsed.practiceLogs : [],
       mistakeBank: Array.isArray(parsed.mistakeBank) ? parsed.mistakeBank : [],
@@ -186,6 +193,45 @@ export function resolveMistakeEntry(
   };
   saveStudentProgress(next);
   return next;
+}
+
+export function saveSelectedMajor(
+  current: StudentProgressSnapshot,
+  major: SelectedMajorProfile,
+  nextStudentName?: string,
+): StudentProgressSnapshot {
+  const trimmedName = nextStudentName?.trim();
+  const next: StudentProgressSnapshot = {
+    ...current,
+    studentName: trimmedName ? trimmedName.slice(0, 16) : current.studentName,
+    selectedMajor: major,
+    onboardingDismissed: true,
+    updatedAt: new Date().toISOString(),
+  };
+  saveStudentProgress(next);
+  return next;
+}
+
+export function dismissOnboarding(current: StudentProgressSnapshot): StudentProgressSnapshot {
+  const next: StudentProgressSnapshot = {
+    ...current,
+    onboardingDismissed: true,
+    updatedAt: new Date().toISOString(),
+  };
+  saveStudentProgress(next);
+  return next;
+}
+
+/**
+ * Returns true when a brand-new student has neither picked a major instrument/vocal
+ * nor dismissed onboarding nor completed any lesson yet.
+ */
+export function isFirstTimeInstrumentOnboardingNeeded(snapshot: StudentProgressSnapshot): boolean {
+  return (
+    snapshot.selectedMajor === null &&
+    !snapshot.onboardingDismissed &&
+    Object.keys(snapshot.completedLessons).length === 0
+  );
 }
 
 export interface AdaptiveStudyRecommendation {
