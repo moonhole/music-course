@@ -6,13 +6,14 @@
 
 export type AudienceMode = 'student' | 'parent';
 
-export type StudentTabId = 'discover' | 'course' | 'teacher' | 'sight' | 'ear';
+export type StudentTabId = 'discover' | 'course' | 'mixer' | 'teacher' | 'sight' | 'ear';
 export type ParentTabId = 'talent' | 'curriculum' | 'harmony' | 'dossier';
 export type AnyStudioTabId = StudentTabId | ParentTabId;
 
 export const STUDENT_TAB_IDS: readonly StudentTabId[] = [
   'discover',
   'course',
+  'mixer',
   'teacher',
   'sight',
   'ear',

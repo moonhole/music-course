@@ -23,7 +23,7 @@ music-course/
 │   ├── curriculum-graph.json                  # 单一数据源（SSOT）：G1–G9 螺旋能力图谱与考纲映射
 │   ├── grade1-lessons.json                    # 一年级全部 24 课时总课表（U1–U4 100% 实机开放）
 │   └── grade2-lessons.json                    # 二年级全部 24 课时总课表（U1–U4 100% 实机开放）
-├── docs/                                      # 完整专业课程设计白皮书与示范课案（01–08）
+├── docs/                                      # 完整专业课程设计白皮书与示范课案（01–09）
 │   ├── 01-vision-and-positioning.md           # 战略定位、社会破局、科学选苗与双轨分流模型
 │   ├── 02-nine-year-spiral-curriculum.md      # 九年一贯制硬核螺旋课程大纲（G1–G9 + A/B双轨）
 │   ├── 03-benchmark-alignment-matrix.md       # 教育部省统考 / 央音附中 / 上音附中 / 义务教育课标对标矩阵
@@ -31,7 +31,8 @@ music-course/
 │   ├── 05-major-instrument-ai-framework.md    # 主项（器乐/声乐）AI 陪练外挂与人机协同边界
 │   ├── 06-exemplar-hardcore-lessons.md        # 三节硬核示范课案（G2/G5/G8，鲜明对比“伪艺术鉴赏”）
 │   ├── 07-grade1-interactive-video-syllabus.md # 一年级 24 课时互动视频讲解课细纲与交互规范
-│   └── 08-grade2-interactive-video-syllabus.md # 二年级 24 课时互动视频讲解课细纲（大谱表/全音程/三和弦/巴赫解剖）
+│   ├── 08-grade2-interactive-video-syllabus.md # 二年级 24 课时互动视频讲解课细纲（大谱表/全音程/三和弦/巴赫解剖）
+│   └── 09-ensemble-mixer-and-polyphonic-engine.md # 总谱合奏混音引擎与多声部听觉分离工坊规格书（规划）
 ├── scripts/                                   # 音频多采样拉取与 Azure Neural 语音母带脚本
 │   ├── fetch_acoustic_samples.mjs             # 拉取 59 路真实钢琴 / 古典吉他 / 独奏小提琴多采样
 │   └── generate_*_tts.py                      # 批量生成一二年级 48 课 576 条双音色 Azure Neural -16 LUFS 配音与逐句时间轴

@@ -1052,6 +1052,371 @@ class ConservatoryAcousticEngine {
     }
     return beats * beatSec;
   }
+
+  /**
+   * Exposes the shared AudioContext and Recital Hall master buses so the polyphonic
+   * stem mixer can insert per-layer GainNode -> AnalyserNode chains upstream of the
+   * studio dry/wet convolution reverb and dynamics compressor.
+   */
+  public getMasterOutputNodes(): {
+    ctx: AudioContext;
+    dry: AudioNode;
+    wet: AudioNode | null;
+  } {
+    const ctx = this.ensureContext();
+    return {
+      ctx,
+      dry: this.dryBus ?? ctx.destination,
+      wet: this.reverbSend,
+    };
+  }
+
+  public isReverbEnabled(): boolean {
+    return this.reverbEnabled;
+  }
+
+  /**
+   * Sample-accurate scheduled instrument playback routed directly into a caller-owned
+   * stem bus GainNode (never touching one-shot activeNodes). Returns scheduled audio
+   * source nodes so the stem mixer can cancel lookahead notes instantaneously on stop.
+   */
+  public scheduleVoiceToNode(
+    instrument: 'piano' | 'violin' | 'guitar' | 'guzheng' | 'flute' | 'vocal' | 'percussion',
+    midi: number,
+    startCtxTime: number,
+    durationSec: number,
+    velocity: number,
+    destination: AudioNode,
+    options?: { violinArticulation?: ViolinArticulation; bendCents?: number; accent?: boolean },
+  ): AudioScheduledSourceNode[] {
+    const ctx = this.ensureContext();
+    const start = Math.max(ctx.currentTime + 0.004, startCtxTime);
+    const dur = Math.max(0.08, durationSec);
+
+    if (instrument === 'percussion') {
+      const isLowDrum = Boolean(options?.accent) || midi <= 55;
+      const isShimmer = midi >= 78;
+      if (isShimmer) {
+        const len = Math.max(1, Math.floor(ctx.sampleRate * 0.065));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(3400, start);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.16 * velocity, start);
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(destination);
+        src.start(start);
+        src.onended = () => {
+          try {
+            src.disconnect();
+            hp.disconnect();
+            g.disconnect();
+          } catch {
+            // noop
+          }
+        };
+        return [src];
+      }
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = isLowDrum ? 'sine' : 'triangle';
+      const f0 = isLowDrum ? 148 : midi > 68 ? 1120 : 820;
+      const f1 = isLowDrum ? 58 : midi > 68 ? 720 : 510;
+      const tail = isLowDrum ? 0.19 : 0.075;
+      osc.frequency.setValueAtTime(f0, start);
+      osc.frequency.exponentialRampToValueAtTime(f1, start + (isLowDrum ? 0.11 : 0.04));
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime((isLowDrum ? 0.56 : 0.34) * velocity, start + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + tail);
+      osc.connect(gain);
+      gain.connect(destination);
+      osc.start(start);
+      osc.stop(start + tail + 0.02);
+      osc.onended = () => {
+        try {
+          osc.disconnect();
+          gain.disconnect();
+        } catch {
+          // noop
+        }
+      };
+      return [osc];
+    }
+
+    // 1) Real studio multi-samples for Piano, Classical Nylon Guitar, and Solo Violin
+    const sampleId: SampleInstrumentId | null =
+      instrument === 'piano'
+        ? 'piano'
+        : instrument === 'guitar'
+          ? 'guitar-nylon'
+          : instrument === 'violin'
+            ? 'violin'
+            : null;
+
+    if (sampleId && this.sampleBuffers[sampleId].length > 0) {
+      const match = findNearestSampleAnchor(midi, this.sampleBuffers[sampleId]);
+      if (match && Math.abs(match.semitoneShift) <= 9) {
+        const src = ctx.createBufferSource();
+        src.buffer = match.anchor.buffer;
+        src.playbackRate.setValueAtTime(match.playbackRate, start);
+
+        const art = options?.violinArticulation ?? 'legato';
+        const baseGain = sampleId === 'piano' ? 0.88 : sampleId === 'violin' ? 0.68 : 0.84;
+        const peak = Math.max(0.04, Math.min(1.05, velocity * baseGain));
+        const attack =
+          sampleId === 'violin'
+            ? art === 'spiccato' || art === 'staccato'
+              ? 0.012
+              : art === 'legato'
+                ? 0.032
+                : 0.02
+            : 0.004;
+        const release =
+          sampleId === 'piano'
+            ? 0.24
+            : sampleId === 'violin'
+              ? art === 'spiccato' || art === 'staccato'
+                ? 0.085
+                : 0.18
+              : 0.36;
+        const effDur =
+          sampleId === 'violin' && (art === 'staccato' || art === 'spiccato')
+            ? Math.max(0.08, dur * 0.6)
+            : Math.max(0.1, dur);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(peak, start + attack);
+        const holdUntil = start + effDur;
+        g.gain.setValueAtTime(peak * 0.92, holdUntil);
+        g.gain.exponentialRampToValueAtTime(0.0008, holdUntil + release);
+
+        src.connect(g);
+        g.connect(destination);
+
+        const stopAt = Math.min(
+          start + match.anchor.buffer.duration / match.playbackRate,
+          holdUntil + release + 0.04,
+        );
+        src.start(start);
+        src.stop(stopAt);
+        src.onended = () => {
+          try {
+            src.disconnect();
+            g.disconnect();
+          } catch {
+            // noop
+          }
+        };
+        return [src];
+      }
+    }
+
+    // 2) Expressive harmonic / formant synthesis for Guzheng, Flute, Vocal & sample fallback
+    const freq = midiToFreq(midi);
+    const createdNodes: AudioNode[] = [];
+    const scheduled: AudioScheduledSourceNode[] = [];
+    const cleanup = () => {
+      createdNodes.forEach((n) => {
+        try {
+          n.disconnect();
+        } catch {
+          // noop
+        }
+      });
+    };
+
+    if (instrument === 'guzheng') {
+      const bendCents = options?.bendCents ?? 0;
+      const bendRatio = bendCents ? Math.pow(2, bendCents / 1200) : 1;
+      const body = ctx.createBiquadFilter();
+      body.type = 'lowpass';
+      body.Q.setValueAtTime(2.0, start);
+      body.frequency.setValueAtTime(Math.min(freq * 10, 7200), start);
+      body.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.1, 520), start + dur + 0.25);
+
+      const peak = ctx.createBiquadFilter();
+      peak.type = 'peaking';
+      peak.frequency.setValueAtTime(1450, start);
+      peak.Q.setValueAtTime(1.8, start);
+      peak.gain.setValueAtTime(4.0, start);
+
+      const env = ctx.createGain();
+      const amp = Math.max(0.04, Math.min(0.9, velocity * 0.3));
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(amp, start + 0.005);
+      env.gain.exponentialRampToValueAtTime(amp * 0.42, start + Math.min(0.16, dur * 0.4));
+      env.gain.exponentialRampToValueAtTime(0.0008, start + dur + 0.32);
+
+      body.connect(peak);
+      peak.connect(env);
+      env.connect(destination);
+      createdNodes.push(body, peak, env);
+
+      const partials: Array<{ mult: number; amp: number; type: OscillatorType }> = [
+        { mult: 1.0, amp: 1.0, type: 'triangle' },
+        { mult: 2.001, amp: 0.5, type: 'sine' },
+        { mult: 3.004, amp: 0.24, type: 'sine' },
+        { mult: 4.01, amp: 0.12, type: 'triangle' },
+      ];
+      const stopAt = start + dur + 0.36;
+      partials.forEach((p, idx) => {
+        const osc = ctx.createOscillator();
+        const pg = ctx.createGain();
+        osc.type = p.type;
+        const baseF = freq * p.mult;
+        osc.frequency.setValueAtTime(baseF, start);
+        if (bendCents !== 0) {
+          osc.frequency.setValueAtTime(baseF, start + 0.06);
+          osc.frequency.linearRampToValueAtTime(baseF * bendRatio, start + 0.2);
+          osc.frequency.linearRampToValueAtTime(baseF, start + 0.38);
+        }
+        pg.gain.setValueAtTime(p.amp, start);
+        osc.connect(pg);
+        pg.connect(body);
+        osc.start(start);
+        osc.stop(stopAt);
+        if (idx === 0) osc.onended = cleanup;
+        createdNodes.push(osc, pg);
+        scheduled.push(osc);
+      });
+      return scheduled;
+    }
+
+    if (instrument === 'flute') {
+      const env = ctx.createGain();
+      const amp = Math.max(0.04, Math.min(0.9, velocity * 0.24));
+      const attack = Math.min(0.055, dur * 0.22);
+      const holdUntil = start + Math.max(attack + 0.03, dur);
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(amp, start + attack);
+      env.gain.setValueAtTime(amp * 0.88, holdUntil);
+      env.gain.exponentialRampToValueAtTime(0.0008, holdUntil + 0.14);
+      env.connect(destination);
+      createdNodes.push(env);
+
+      const stopAt = holdUntil + 0.18;
+      [
+        { mult: 1, gain: 1.0, type: 'sine' as OscillatorType },
+        { mult: 2, gain: 0.22, type: 'sine' as OscillatorType },
+        { mult: 3, gain: 0.05, type: 'triangle' as OscillatorType },
+      ].forEach((p, idx) => {
+        const osc = ctx.createOscillator();
+        const pg = ctx.createGain();
+        osc.type = p.type;
+        osc.frequency.setValueAtTime(freq * p.mult, start);
+        pg.gain.setValueAtTime(p.gain, start);
+        osc.connect(pg);
+        pg.connect(env);
+        osc.start(start);
+        osc.stop(stopAt);
+        if (idx === 0) osc.onended = cleanup;
+        createdNodes.push(osc, pg);
+        scheduled.push(osc);
+      });
+      return scheduled;
+    }
+
+    if (instrument === 'vocal') {
+      const saw = ctx.createOscillator();
+      saw.type = 'sawtooth';
+      saw.frequency.setValueAtTime(freq, start);
+      const fund = ctx.createOscillator();
+      fund.type = 'sine';
+      fund.frequency.setValueAtTime(freq, start);
+
+      const f1 = ctx.createBiquadFilter();
+      f1.type = 'bandpass';
+      f1.frequency.setValueAtTime(640, start);
+      f1.Q.setValueAtTime(4.2, start);
+      const f2 = ctx.createBiquadFilter();
+      f2.type = 'bandpass';
+      f2.frequency.setValueAtTime(1180, start);
+      f2.Q.setValueAtTime(5.6, start);
+
+      const fg1 = ctx.createGain();
+      fg1.gain.setValueAtTime(0.7, start);
+      const fg2 = ctx.createGain();
+      fg2.gain.setValueAtTime(0.38, start);
+      const fundG = ctx.createGain();
+      fundG.gain.setValueAtTime(0.3, start);
+
+      const env = ctx.createGain();
+      const amp = Math.max(0.05, Math.min(0.9, velocity * 0.3));
+      const attack = Math.min(0.075, dur * 0.25);
+      const holdUntil = start + Math.max(attack + 0.03, dur);
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(amp, start + attack);
+      env.gain.setValueAtTime(amp * 0.9, holdUntil);
+      env.gain.exponentialRampToValueAtTime(0.0008, holdUntil + 0.18);
+
+      saw.connect(f1);
+      saw.connect(f2);
+      f1.connect(fg1);
+      f2.connect(fg2);
+      fg1.connect(env);
+      fg2.connect(env);
+      fund.connect(fundG);
+      fundG.connect(env);
+      env.connect(destination);
+
+      const stopAt = holdUntil + 0.22;
+      saw.start(start);
+      fund.start(start);
+      saw.stop(stopAt);
+      fund.stop(stopAt);
+      saw.onended = cleanup;
+      createdNodes.push(saw, fund, f1, f2, fg1, fg2, fundG, env);
+      return [saw, fund];
+    }
+
+    // Harmonic piano/string fallback when multi-samples are not yet decoded
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(freq * 6, 5400), start);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2, 620), start + dur);
+
+    const env = ctx.createGain();
+    const amp = Math.max(0.04, Math.min(0.9, velocity * 0.24));
+    env.gain.setValueAtTime(0.0001, start);
+    env.gain.linearRampToValueAtTime(amp, start + 0.01);
+    env.gain.exponentialRampToValueAtTime(amp * 0.45, start + Math.min(0.2, dur * 0.45));
+    env.gain.exponentialRampToValueAtTime(0.0008, start + dur + 0.14);
+
+    filter.connect(env);
+    env.connect(destination);
+    createdNodes.push(filter, env);
+
+    const stopAt = start + dur + 0.16;
+    [
+      { mult: 1, gain: 1.0, type: 'triangle' as OscillatorType },
+      { mult: 2, gain: 0.34, type: 'sine' as OscillatorType },
+      { mult: 3, gain: 0.14, type: 'sine' as OscillatorType },
+    ].forEach((p, idx) => {
+      const osc = ctx.createOscillator();
+      const pg = ctx.createGain();
+      osc.type = p.type;
+      osc.frequency.setValueAtTime(freq * p.mult, start);
+      pg.gain.setValueAtTime(p.gain, start);
+      osc.connect(pg);
+      pg.connect(filter);
+      osc.start(start);
+      osc.stop(stopAt);
+      if (idx === 0) osc.onended = cleanup;
+      createdNodes.push(osc, pg);
+      scheduled.push(osc);
+    });
+    return scheduled;
+  }
 }
 
 export const pianoSynth = new ConservatoryAcousticEngine();
