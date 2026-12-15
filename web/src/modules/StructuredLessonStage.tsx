@@ -26,6 +26,10 @@ import {
 } from '../components/ThreeNoteMemoryBench';
 import { TriadChordBuilderBench } from '../components/TriadChordBuilderBench';
 import { pianoSynth } from '../engine/audioSynth';
+import {
+  createCustomMelodyMixState,
+  type EnsembleMixState,
+} from '../engine/ensembleRulesEngine';
 import { midiToNoteName } from '../engine/musicTheory';
 import type { EpisodeAudioKey } from '../engine/narrationPlayer';
 import { evaluatePianoFrame, type TeacherScoreProgram } from '../engine/teacherPlayerEngine';
@@ -196,6 +200,7 @@ interface StructuredLessonStageProps {
   switchLesson: (lesson: EpisodeAudioKey, autoPlay?: boolean) => void;
   onCourseTelemetry?: (jndCents: number, radarPitchScore: number) => void;
   onJumpToLab?: (tab: 'sight' | 'ear' | 'curriculum' | 'teacher') => void;
+  onSendMelodyToMixer?: (mix: EnsembleMixState) => void;
   onShowAllLessons: () => void;
   onRestartCourse: () => void;
 }
@@ -226,6 +231,7 @@ export const StructuredLessonStage: React.FC<StructuredLessonStageProps> = ({
   switchLesson,
   onCourseTelemetry,
   onJumpToLab,
+  onSendMelodyToMixer,
   onShowAllLessons,
   onRestartCourse,
 }) => {
@@ -358,6 +364,23 @@ export const StructuredLessonStage: React.FC<StructuredLessonStageProps> = ({
           minNotes={payload.minNotes}
           withDroneBass={payload.withDroneBass}
           onComplete={() => markBeatDone(beatIdx)}
+          onSendToMixer={
+            onSendMelodyToMixer
+              ? ({ notes, mode, title }) => {
+                  onSendMelodyToMixer(
+                    createCustomMelodyMixState(
+                      notes.map((midi) => ({ midi, beats: 1 })),
+                      {
+                        modeId: mode === 'g-zhi' ? 'pent_zhi' : 'pent_gong',
+                        title: `我的五声创作 · ${title.slice(0, 12)}`,
+                        timeSignature: [4, 4],
+                        bpm: 92,
+                      },
+                    ),
+                  );
+                }
+              : undefined
+          }
         />
       );
 
@@ -450,6 +473,28 @@ export const StructuredLessonStage: React.FC<StructuredLessonStageProps> = ({
           subtitle={payload.subtitle}
           mode={payload.mode}
           onComplete={() => markBeatDone(beatIdx)}
+          onSendToMixer={
+            onSendMelodyToMixer
+              ? ({ notes, mode, title }) => {
+                  onSendMelodyToMixer(
+                    createCustomMelodyMixState(
+                      notes.map((midi) => ({ midi, beats: 1 })),
+                      {
+                        modeId:
+                          mode === 'pentatonic-c'
+                            ? 'pent_gong'
+                            : mode === 'a-minor'
+                              ? 'nat_minor'
+                              : 'nat_major',
+                        title: `我的 4 小节原创 · ${title.slice(0, 12)}`,
+                        timeSignature: [2, 4],
+                        bpm: 88,
+                      },
+                    ),
+                  );
+                }
+              : undefined
+          }
         />
       );
 

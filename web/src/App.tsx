@@ -7,6 +7,7 @@ import {
   Compass,
   Ear,
   FlaskConical,
+  Layers,
   Mic2,
   Music4,
   Radar,
@@ -47,9 +48,11 @@ import {
   type SelectedMajorProfile,
 } from './engine/instrumentDiscoveryEngine';
 import type { InstrumentMode } from './engine/teacherPlayerEngine';
+import type { EnsembleMixState } from './engine/ensembleRulesEngine';
 import { AdaptiveEarLab } from './modules/AdaptiveEarLab';
 import { CurriculumExplorer } from './modules/CurriculumExplorer';
 import { DigitalTeacherPlayer } from './modules/DigitalTeacherPlayer';
+import { EnsembleMixerLab } from './modules/EnsembleMixerLab';
 import { HarmonyAnatomyLab } from './modules/HarmonyAnatomyLab';
 import { InstrumentDiscoveryLab } from './modules/InstrumentDiscoveryLab';
 import { InteractiveVideoCourse } from './modules/InteractiveVideoCourse';
@@ -69,6 +72,12 @@ const STUDENT_TABS: Array<{ id: StudentTabId; label: string; shortDesc: string; 
     label: '今日闯关课',
     shortDesc: '一二年级 48 节互动课',
     icon: <Clapperboard className="h-4 w-4" />,
+  },
+  {
+    id: 'mixer',
+    label: '合奏混音台',
+    shortDesc: '组乐团拆声部 · 同步总谱',
+    icon: <Layers className="h-4 w-4" />,
   },
   {
     id: 'teacher',
@@ -146,6 +155,7 @@ export const App: React.FC = () => {
   );
   const [profileOpen, setProfileOpen] = useState<boolean>(false);
   const [externalLessonRequest, setExternalLessonRequest] = useState<string | null>(null);
+  const [pendingMixerSeed, setPendingMixerSeed] = useState<EnsembleMixState | null>(null);
   const [teacherInstrumentOverride, setTeacherInstrumentOverride] = useState<
     InstrumentMode | undefined
   >(undefined);
@@ -466,7 +476,7 @@ export const App: React.FC = () => {
 
           {/* Focused Navigation Bar (Student Studio OR Parent Portal — never mixed!) */}
           {!isParent ? (
-            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5" aria-label="孩子学习工作台">
+            <nav className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" aria-label="孩子学习工作台">
               {STUDENT_TABS.map((tab) => {
                 const isActive = studentTab === tab.id;
                 const isDiscoverHighlight = tab.id === 'discover' && !selectedMajorLabel;
@@ -574,6 +584,12 @@ export const App: React.FC = () => {
                   <InteractiveVideoCourse
                     onCourseTelemetry={handleCourseTelemetry}
                     onJumpToLab={handleJumpFromCourse}
+                    onSendMelodyToMixer={(mix) => {
+                      setPendingMixerSeed(mix);
+                      setAudienceMode('student');
+                      setStudentTab('mixer');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
                     externalLessonKey={externalLessonRequest}
                     completedLessonKeys={Object.keys(studentProgress.completedLessons)}
                     onLessonCompleted={(rec) => {
@@ -594,6 +610,22 @@ export const App: React.FC = () => {
                   />
                 </div>
               </>
+            )}
+            {studentTab === 'mixer' && (
+              <EnsembleMixerLab
+                completedLessonKeys={Object.keys(studentProgress.completedLessons)}
+                initialMixOverride={pendingMixerSeed}
+                onConsumeMixOverride={() => setPendingMixerSeed(null)}
+                onJumpToSight={() => {
+                  setStudentTab('sight');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onJumpToTeacher={() => {
+                  setStudentTab('teacher');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onExperimentRun={handleHarmonyExperiment}
+              />
             )}
             {studentTab === 'teacher' && (
               <DigitalTeacherPlayer

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { CheckCircle2, Layers, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { StaffNotation } from './StaffNotation';
 import { pianoSynth } from '../engine/audioSynth';
 import { midiToNoteName } from '../engine/musicTheory';
@@ -9,6 +9,7 @@ interface MiniComposerBenchProps {
   subtitle: string;
   mode: 'pentatonic-c' | 'c-major' | 'a-minor';
   onComplete: (notes: number[]) => void;
+  onSendToMixer?: (payload: { notes: number[]; mode: MiniComposerBenchProps['mode']; title: string }) => void;
 }
 
 const MODE_SCALES: Record<
@@ -45,6 +46,7 @@ export const MiniComposerBench: React.FC<MiniComposerBenchProps> = ({
   subtitle,
   mode,
   onComplete,
+  onSendToMixer,
 }) => {
   const cfg = MODE_SCALES[mode];
   const [notes, setNotes] = useState<number[]>([cfg.tonic, cfg.pool[2], cfg.pool[3], cfg.pool[2]]);
@@ -166,6 +168,15 @@ export const MiniComposerBench: React.FC<MiniComposerBenchProps> = ({
           >
             <Play className="h-3.5 w-3.5 fill-current" /> 校验并自动配伴奏首演
           </button>
+          {onSendToMixer && notes.length >= 4 && (
+            <button
+              type="button"
+              onClick={() => onSendToMixer({ notes, mode, title })}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853] bg-[#d4a853]/20 px-3 py-2 text-xs font-bold text-[#f6e3be] hover:bg-[#d4a853] hover:text-[#17110c]"
+            >
+              <Layers className="h-3.5 w-3.5" /> 送到合奏混音台配乐 →
+            </button>
+          )}
         </div>
       </div>
 

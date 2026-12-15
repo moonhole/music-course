@@ -33,6 +33,7 @@ import {
   type OctaveQuizKind,
 } from '../data/grade1LessonScripts';
 import { pianoSynth } from '../engine/audioSynth';
+import type { EnsembleMixState } from '../engine/ensembleRulesEngine';
 import { midiToFreq, midiToNoteName } from '../engine/musicTheory';
 import {
   buildBeatAudioUrl,
@@ -82,6 +83,7 @@ const syllabusG2 = rawGrade2 as unknown as Grade1Syllabus;
 interface InteractiveVideoCourseProps {
   onCourseTelemetry?: (jndCents: number, radarPitchScore: number) => void;
   onJumpToLab?: (tab: 'sight' | 'ear' | 'curriculum' | 'teacher') => void;
+  onSendMelodyToMixer?: (mix: EnsembleMixState) => void;
   externalLessonKey?: string | null;
   completedLessonKeys?: string[];
   onLessonCompleted?: (record: {
@@ -119,6 +121,7 @@ const UNIT2_KEYS = G1_UNIT2_KEYS;
 export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
   onCourseTelemetry,
   onJumpToLab,
+  onSendMelodyToMixer,
   externalLessonKey,
   completedLessonKeys = [],
   onLessonCompleted,
@@ -1155,6 +1158,7 @@ export const InteractiveVideoCourse: React.FC<InteractiveVideoCourseProps> = ({
                 switchLesson={switchLesson}
                 onCourseTelemetry={onCourseTelemetry}
                 onJumpToLab={onJumpToLab}
+                onSendMelodyToMixer={onSendMelodyToMixer}
                 onShowAllLessons={() => setShowAllLessons(true)}
                 onRestartCourse={handleRestartCourse}
               />

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { CheckCircle2, Layers, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import { StaffNotation } from './StaffNotation';
 import { pianoSynth } from '../engine/audioSynth';
 import { midiToNoteName } from '../engine/musicTheory';
@@ -13,6 +13,7 @@ interface PentatonicImprovBenchProps {
   minNotes?: number;
   withDroneBass?: boolean;
   onComplete: (notes: number[]) => void;
+  onSendToMixer?: (payload: { notes: number[]; mode: PentatonicModeId; title: string }) => void;
 }
 
 const MODE_CONFIG: Record<
@@ -56,6 +57,7 @@ export const PentatonicImprovBench: React.FC<PentatonicImprovBenchProps> = ({
   minNotes = 6,
   withDroneBass = true,
   onComplete,
+  onSendToMixer,
 }) => {
   const cfg = MODE_CONFIG[mode];
   const [composed, setComposed] = useState<number[]>([]);
@@ -203,6 +205,15 @@ export const PentatonicImprovBench: React.FC<PentatonicImprovBenchProps> = ({
           >
             <Play className="h-3.5 w-3.5 fill-current" /> 完整试听我的古风短句
           </button>
+          {onSendToMixer && composed.length >= 4 && (
+            <button
+              type="button"
+              onClick={() => onSendToMixer({ notes: composed, mode, title })}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d4a853] bg-[#d4a853]/20 px-3 py-2 text-xs font-bold text-[#f6e3be] hover:bg-[#d4a853] hover:text-[#17110c]"
+            >
+              <Layers className="h-3.5 w-3.5" /> 送进合奏台配乐 →
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setComposed([])}
