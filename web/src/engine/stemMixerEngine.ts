@@ -276,14 +276,24 @@ export class StemMixerEngine {
 
   public setBpm(nextBpm: number): void {
     const clamped = Math.max(52, Math.min(160, Math.round(nextBpm)));
-    if (clamped === this.bpm) return;
-    if (this.playing && this.ctx) {
-      const now = this.ctx.currentTime;
-      const curGlobal = this.getGlobalBeatAt(now);
-      this.anchorGlobalBeat = curGlobal;
-      this.anchorCtxTime = now;
+    if (clamped !== this.bpm) {
+      if (this.playing && this.ctx) {
+        const now = this.ctx.currentTime;
+        const curGlobal = this.getGlobalBeatAt(now);
+        this.anchorGlobalBeat = curGlobal;
+        this.anchorCtxTime = now;
+      }
+      this.bpm = clamped;
     }
-    this.bpm = clamped;
+    if (this.activePlan && this.activePlan.bpm !== clamped) {
+      this.activePlan = { ...this.activePlan, bpm: clamped };
+    }
+    if (this.pendingSwap && this.pendingSwap.plan.bpm !== clamped) {
+      this.pendingSwap = {
+        ...this.pendingSwap,
+        plan: { ...this.pendingSwap.plan, bpm: clamped },
+      };
+    }
   }
 
   public start(plan: ResolvedEnsemblePlan, startBeatInLoop?: number): void {
@@ -340,7 +350,7 @@ export class StemMixerEngine {
       this.activePlan.totalBeats;
     this.pausedBeatInLoop = clamped;
     if (this.playing) {
-      this.start(this.activePlan, clamped);
+      this.start({ ...this.activePlan, bpm: this.bpm }, clamped);
     }
   }
 

@@ -677,8 +677,9 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
                           role="switch"
                           aria-checked={switchChecked}
                           aria-label={`启用或关闭 ${meta.zhName}`}
+                          disabled={isMinusOneSilenced}
                           onClick={() => handleToggleLayerEnabled(layer)}
-                          className={`relative inline-flex h-5 w-9 cursor-pointer items-center rounded-full transition ${
+                          className={`relative inline-flex h-5 w-9 cursor-pointer items-center rounded-full transition disabled:cursor-not-allowed disabled:opacity-45 ${
                             switchChecked ? 'bg-[#d4a853]' : 'bg-[#362c24]'
                           }`}
                         >

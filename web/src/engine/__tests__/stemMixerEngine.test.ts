@@ -9,6 +9,7 @@ import {
   computeEffectiveLayerGain,
   computeQuantizedSwapBeat,
   hasAnticipationAcrossBarline,
+  StemMixerEngine,
   type LayerGainConfig,
 } from '../stemMixerEngine';
 
@@ -106,5 +107,30 @@ describe('OpusCore Beat-Quantized Stem Mixer Engine Math', () => {
     expect(clampLookaheadCursor(2.1, 2.0, 0.25)).toBe(2.0);
     // Stalled tab: cursor lagging by 10 beats fast-forwards just behind curGlobal
     expect(clampLookaheadCursor(12.0, 2.0, 0.25)).toBeCloseTo(11.98, 4);
+  });
+
+  it('preserves live setBpm() changes across seekToBeat() without reverting to stale activePlan.bpm', () => {
+    const engine = new StemMixerEngine();
+    const plan = resolveCanonPlan(createInitialCanonMixState('baroque_urtext'));
+    expect(plan.bpm).toBe(80);
+
+    engine.updatePlan(plan, 'work_change');
+    expect(engine.getPlaybackSnapshot().bpm).toBe(80);
+
+    engine.setBpm(136);
+    expect(engine.getPlaybackSnapshot().bpm).toBe(136);
+
+    engine.seekToBeat(12);
+    expect(engine.getPlaybackSnapshot().bpm).toBe(136);
+    expect(engine.getPlaybackSnapshot().currentBeat).toBe(12);
+
+    // Also verify seeking while playing passes the updated BPM into start()
+    let startedBpm: number | null = null;
+    (engine as unknown as { playing: boolean }).playing = true;
+    engine.start = (nextPlan) => {
+      startedBpm = nextPlan.bpm;
+    };
+    engine.seekToBeat(20);
+    expect(startedBpm).toBe(136);
   });
 });
