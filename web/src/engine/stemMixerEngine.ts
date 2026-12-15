@@ -83,6 +83,70 @@ export function computeQuantizedSwapBeat(
 }
 
 /**
+ * Checks whether a plan contains an anticipated harmony/bass attack within 0.75 beats
+ * prior to a barline that ties across the barline (e.g. Act 2 / Canon anticipation).
+ */
+export function hasAnticipationAcrossBarline(
+  plan: ResolvedEnsemblePlan,
+  barlineBeatInLoop: number,
+): boolean {
+  const total = plan.totalBeats;
+  if (total <= 0) return false;
+  const target = ((barlineBeatInLoop % total) + total) % total;
+  return plan.events.some((ev) => {
+    if (ev.layer !== 'harmony' && ev.layer !== 'bass') return false;
+    // Distance backward from target to ev.startBeat (modulo loop length)
+    const distBefore = (target - ev.startBeat + total) % total;
+    return distBefore > 0.05 && distBefore <= 0.75 && ev.durationBeats > distBefore + 0.05;
+  });
+}
+
+/**
+ * Computes an anticipation-safe swap point:
+ * - If incoming plan anticipates the target barline and we haven't passed the anticipation window yet,
+ *   swap 0.6 beats early so the anticipated push fires cleanly on the offbeat.
+ * - If outgoing plan already triggered an anticipated note tying across the barline, defer one bar
+ *   so the downbeat does not double-strike an already-ringing tied chord.
+ */
+export function computeAnticipationSafeSwapBeat(
+  currentGlobalBeat: number,
+  lastScheduledGlobalBeat: number,
+  activePlan: ResolvedEnsemblePlan,
+  nextPlan: ResolvedEnsemblePlan,
+  reason: HotSwapReason,
+): number {
+  const baseSwap = computeQuantizedSwapBeat(currentGlobalBeat, activePlan.beatsPerBar, reason);
+  if (reason !== 'variant_change' && reason !== 'mode_change') {
+    return baseSwap <= lastScheduledGlobalBeat
+      ? Math.ceil(lastScheduledGlobalBeat + 0.01)
+      : baseSwap;
+  }
+
+  const total = activePlan.totalBeats;
+  const barlineInLoop = ((baseSwap % total) + total) % total;
+
+  // Case A: Incoming plan anticipates this barline -> swap right before the anticipated offbeat if still ahead
+  if (
+    hasAnticipationAcrossBarline(nextPlan, barlineInLoop) &&
+    baseSwap - 0.6 > lastScheduledGlobalBeat
+  ) {
+    return baseSwap - 0.6;
+  }
+
+  // Case B: Outgoing plan already fired an anticipated note tying across this barline -> wait one bar
+  if (
+    hasAnticipationAcrossBarline(activePlan, barlineInLoop) &&
+    lastScheduledGlobalBeat >= baseSwap - 0.55
+  ) {
+    return baseSwap + activePlan.beatsPerBar;
+  }
+
+  return baseSwap <= lastScheduledGlobalBeat
+    ? Math.ceil((lastScheduledGlobalBeat + 0.05) / activePlan.beatsPerBar) * activePlan.beatsPerBar
+    : baseSwap;
+}
+
+/**
  * Computes effective linear gain for a given stem bus taking master volume,
  * Minus-One practice mode, Solo/Mute, and Adaptive Ear Stem Ducking into account.
  */
@@ -283,11 +347,13 @@ export class StemMixerEngine {
     }
 
     const curGlobal = this.getGlobalBeatAt(this.ctx.currentTime);
-    const swapAt = computeQuantizedSwapBeat(curGlobal, this.activePlan.beatsPerBar, reason);
-
-    // If lookahead hasn't passed swapAt, schedule cleanly; otherwise bump 1 beat forward
-    const safeSwapBeat =
-      swapAt <= this.lastScheduledGlobalBeat ? Math.ceil(this.lastScheduledGlobalBeat + 0.01) : swapAt;
+    const safeSwapBeat = computeAnticipationSafeSwapBeat(
+      curGlobal,
+      this.lastScheduledGlobalBeat,
+      this.activePlan,
+      nextPlan,
+      reason,
+    );
     this.pendingSwap = { plan: nextPlan, atGlobalBeat: safeSwapBeat };
   }
 

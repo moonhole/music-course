@@ -24,10 +24,12 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import { CanonMotherScoreStage } from '../components/CanonMotherScoreStage';
 import { GrandStaffHarmony } from '../components/GrandStaffHarmony';
 import { RoomAtmosphereBanner } from '../components/RoomAtmosphereBanner';
 import { StaffNotation, type StaffNoteItem } from '../components/StaffNotation';
 import { pianoSynth } from '../engine/audioSynth';
+import { decodeCanonMixFromUrlParams } from '../engine/canonMotherScoreEngine';
 import {
   createInitialMixState,
   decodeMixFromUrlParams,
@@ -90,6 +92,17 @@ function buildInitialState(override?: EnsembleMixState | null): EnsembleMixState
   return createInitialMixState('bach_minuet_contrary');
 }
 
+type MixerStudioMode = 'canon' | 'masterworks';
+
+function resolveInitialStudioMode(override?: EnsembleMixState | null): MixerStudioMode {
+  if (override) return 'masterworks';
+  if (typeof window !== 'undefined') {
+    if (decodeCanonMixFromUrlParams(window.location.search)) return 'canon';
+    if (decodeMixFromUrlParams(window.location.search)) return 'masterworks';
+  }
+  return 'canon';
+}
+
 export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   completedLessonKeys = [],
   initialMixOverride = null,
@@ -97,6 +110,9 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   onJumpToTeacher,
   onExperimentRun,
 }) => {
+  const [studioMode, setStudioMode] = useState<MixerStudioMode>(() =>
+    resolveInitialStudioMode(initialMixOverride),
+  );
   const [mixState, setMixState] = useState<EnsembleMixState>(() =>
     buildInitialState(initialMixOverride),
   );
@@ -118,6 +134,7 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   // Apply external seed (e.g. from MiniComposerBench / PentatonicImprovBench)
   useEffect(() => {
     if (!initialMixOverride) return;
+    setStudioMode('masterworks');
     pendingReasonRef.current = 'work_change';
     setMixState(initialMixOverride);
     setDuckLayer(null);
@@ -127,13 +144,15 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   const plan = useMemo(() => resolveEnsemblePlan(mixState), [mixState]);
   const currentWork = ENSEMBLE_WORK_MAP[mixState.workId] ?? null;
 
-  // Sync resolved plan into stemMixer with beat-quantized hot-swap
+  // Sync resolved plan into stemMixer only when masterworks mode is active
   useEffect(() => {
+    if (studioMode !== 'masterworks') return;
     stemMixer.updatePlan(plan, pendingReasonRef.current);
-  }, [plan]);
+  }, [plan, studioMode]);
 
   // Sync gain, mute, solo, minus-one, and ducking cleanly without interrupting playback
   useEffect(() => {
+    if (studioMode !== 'masterworks') return;
     stemMixer.setGainConfig({
       masterVolume: volume,
       mixMuted,
@@ -143,7 +162,7 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
       duckFocusLayer: duckLayer,
       duckDb: -12,
     });
-  }, [volume, mixMuted, mixState.phase, mixState.mutedLayers, mixState.soloLayer, duckLayer]);
+  }, [volume, mixMuted, mixState.phase, mixState.mutedLayers, mixState.soloLayer, duckLayer, studioMode]);
 
   // Stop audio cleanly on tab switch / unmount
   useEffect(() => {
@@ -418,16 +437,77 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   const melodyAudible = !playback.meters.melody.muted && Boolean(plan.layerAssignments.melody);
   const bassAudible = !playback.meters.bass.muted && Boolean(plan.layerAssignments.bass);
 
+  const switchStudioMode = (nextMode: MixerStudioMode) => {
+    if (nextMode === studioMode) return;
+    stemMixer.pause();
+    pianoSynth.stopAll();
+    setPlayback(stemMixer.getPlaybackSnapshot());
+    setStudioMode(nextMode);
+  };
+
+  if (studioMode === 'canon') {
+    return (
+      <div className="space-y-5">
+        <RoomAtmosphereBanner
+          imageSrc="/assets/layers/s3-scene-3840.webp"
+          latinSubtitle="Atelier IV · Canon Mother Score & Polyphonic Stem Studio"
+          title="音枢卡农母谱合奏台（乐谱 + 乐器版）"
+          description="以帕赫贝尔《卡农》8 和弦进行作为统一母谱：自由搭配四声部真声乐器、实时同步五线谱，亲耳做分岔会合、提前半拍预入与严格卡农追逐实验。"
+          rightSlot={
+            <div className="inline-flex rounded-sm border border-[#d4a853]/40 bg-[#120e0b]/92 p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => switchStudioMode('canon')}
+                className="cursor-pointer rounded-sm bg-[#d4a853] px-3 py-1.5 font-bold text-[#17110c]"
+              >
+                卡农母谱（主舞台）
+              </button>
+              <button
+                type="button"
+                onClick={() => switchStudioMode('masterworks')}
+                className="cursor-pointer rounded-sm px-3 py-1.5 font-semibold text-[#d6cab8] hover:text-[#fff]"
+              >
+                大师专题 & 我的原创
+              </button>
+            </div>
+          }
+        />
+
+        <CanonMotherScoreStage
+          onJumpToSight={onJumpToSight}
+          onJumpToTeacher={onJumpToTeacher}
+          onExperimentRun={onExperimentRun}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5 pb-24">
       {/* Conservatory Hero Atmosphere Banner */}
       <RoomAtmosphereBanner
         imageSrc="/assets/layers/s3-scene-3840.webp"
         latinSubtitle="Atelier IV · Polyphonic Ensemble & Score Stem Mixer"
-        title="音枢总谱合奏混音台"
+        title="音枢总谱合奏混音台 · 大师专题与原创工坊"
         description="把乐器与织体卡片摆上乐团席位，实时听辨四声部如何错层织就音乐，拆开每一条声部对照五线谱，还能一键生成链接分享你的室内乐作品。"
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-sm border border-[#d4a853]/40 bg-[#120e0b]/92 p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => switchStudioMode('canon')}
+                className="cursor-pointer rounded-sm px-2.5 py-1.5 font-semibold text-[#d6cab8] hover:text-[#fff]"
+              >
+                卡农母谱
+              </button>
+              <button
+                type="button"
+                onClick={() => switchStudioMode('masterworks')}
+                className="cursor-pointer rounded-sm bg-[#d4a853] px-2.5 py-1.5 font-bold text-[#17110c]"
+              >
+                大师专题
+              </button>
+            </div>
             <div className="rounded-md border border-[#d4a853]/35 bg-[#120e0b]/90 px-3 py-1.5 text-right">
               <div className="text-[10px] text-[#a99b88]">实时声学协和度</div>
               <div className="font-mono-num text-sm font-bold text-[#e4c686]">

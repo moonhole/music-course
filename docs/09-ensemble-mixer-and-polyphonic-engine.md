@@ -1,5 +1,7 @@
 # 09 · 总谱合奏混音引擎与多声部听觉分离工坊规格书（Ensemble & Polyphonic Stem Mixer）
 
+配套研究见 [10 · TFT S19 的分轨怎样对齐](./10-tft-s19-music-mixer.md)。其中的第 28 小节低音对照、跨小节预入和分轨移位实验，分别对应声部独立性、换轨时机与听辨练习。本文的四层总线与切换规则属于音枢的设计方案。
+
 > **定位**：补齐「音枢 · OpusCore AI」九年螺旋课程体系中**「多声部听觉分离」**与**「结构可视化创作」**的核心中枢能力。本规格书借鉴互动音乐混音器（如 OP.GG TFT Set 19 Music Mixer）的**“乐团席位摆卡 + 音乐语法羁绊 + 实时分轨开关 + 节拍对齐无缝切轨 + URL 即时分享”**交互范式，将其彻底重构为服务于**学院派硬核音乐素养、中国民族调式实证、斯波索宾四声部规范及省统考/附中二声部听写**的第六大 AI-Native 引擎。
 
 ---
@@ -446,3 +448,20 @@ https://opuscore.local/?view=lab&mode=student&tab=mixer
 | **P0 · 纯前端 MVP**<br/>（核心混音台上线） | 1. 扩展 `audioSynth.ts` 支持自定义输出总线；<br/>2. 实现 `ensembleRulesEngine.ts` + `stemMixerEngine.ts`；<br/>3. 上线学生端 `EnsembleMixerLab.tsx`（4 声部席位 + 1★–3★ + 6 套示例盘 + 语法羁绊 + 实时频谱 + 同步滚动五线谱 + 原版/变奏/破坏踩拍切换 + URL 分享）；<br/>4. 打通 `MiniComposerBench` 一键送入混音台 | **新建**：`engine/ensembleRulesEngine.ts`、`engine/stemMixerEngine.ts`、`modules/EnsembleMixerLab.tsx`、对应单测；<br/>**修改**：`engine/audioSynth.ts`、`engine/audienceMode.ts`、`App.tsx`、`components/MiniComposerBench.tsx` | 零外部依赖跑通全部 6 套示例盘与自由配器；切轨无爆音、五线谱同步高亮；`npm run test` 与 `npm run build` 100% 通过 |
 | **P1 · 教学全链路闭环**<br/>（反哺视唱/陪练/练耳） | 1. 打通 `Minus-One` 伴奏直连 `SightSingingLab` / `DigitalTeacherPlayer` 开麦跟唱跟奏；<br/>2. 在 `AdaptiveEarLab` 新增多声部听觉分离题型与答错自动 Stem Ducking；<br/>3. 接入 `studentProgressStore` 印章解锁高星与作品收藏；<br/>4. 选器馆新增迷你乐团试配；补齐大提琴/打击乐 Opus 采样 | **修改**：`SightSingingLab.tsx`、`DigitalTeacherPlayer.tsx`、`AdaptiveEarLab.tsx`、`InstrumentDiscoveryLab.tsx`、`studentProgressStore.ts`、`ParentDossierPanel.tsx`、`scripts/fetch_acoustic_samples.mjs` | 孩子能带着自己搭的伴奏开麦视唱并拿到实时音分报告；练耳答错自动高亮目标声部；家长端可见多声部实测雷达分 |
 | **P2 · 高年级真实分轨与社区广场**<br/>（配合 Phase 2 后端） | 1. 接入 PostgreSQL 作品库，上线「最新合奏 / 我的作品 / 收藏」广场、点赞、Fork 二创与微信分享卡片；<br/>2. 引入 G6–G9 管弦/民乐真实 Opus64 分轨播放器与 LRU 缓存；<br/>3. 接入苏格拉底 LLM 导师对学生编配做结构化反问指导 | **后端 API + 前端社区页**；扩展 `stemMixerEngine.ts` 支持 `AudioBufferSourceNode` 真实分轨混合通道 | 支持跨设备保存/浏览同年级精选合奏作品，并可一键拆解他人和声编配进行二次学习 |
+
+---
+
+## 8. 卡农母谱架构（V1 乐谱 + 乐器版 → V2 AI 生成版演进契约）
+
+结合 [`10-tft-s19-music-mixer.md`](./10-tft-s19-music-mixer.md) 与 [`docs/research/tft-s19/`](./research/tft-s19/README.md) 的实证研究，音枢合奏混音台确立**帕赫贝尔《卡农》8 和弦进行（`I – V – vi – iii – IV – I – IV – V`）作为默认统一母谱**，并在工程上严格拆分「母谱契约」与「声部生成源」两层：
+
+1. **不变底座 · `CanonMotherScore`（母谱契约）**：
+   - 统一锁定 8 小节（32 拍 = 2 轮完整 4 小节卡农循环）拍网与 8 个共同和声会合点；
+   - 支持 **C 大调（零升降号，适配 G1–G2 识谱）** 与 **D 大调（2 升号，帕赫贝尔原调）** 一键切换，以及 **Act 1（80 BPM 慢板） / Act 2（104 BPM 跃动）** 双幕速度；
+   - 原生支持调研第 6 节提出的 3 项硬核对齐实验：
+     - **① 低音分岔 → 共同会合点**：第 4/8 小节可在原典根音、半音/级进经过走句、中国五声空五度间切换，并在下轮第 1 拍共同落回主音 `I`；
+     - **② 提前半拍预入（Anticipation）vs 正拍进入**：偶数和弦与第 5 小节主和弦可提前 `0.5` 拍预入并跨小节线延音，配合 `stemMixerEngine.ts` 的 `computeAnticipationSafeSwapBeat` 避免热切换时重触发；
+     - **③ 严格卡农移位（+16 拍）vs 错位对照（+2 拍）**：同一套声部材料，`+16 拍`（晚 1 轮）严丝合缝形成帕赫贝尔二声部严格复调，`+2 拍` 则立即复现调研中的强拍错位撞击。
+2. **可插拔上层 · `CanonStemProvider`（V1 → V2 无缝升级接口）**：
+   - **V1（当前已实现 · `deterministicCanonScoreProvider`）**：确定性学院乐谱 + 真声乐器版（4 条直觉乐器轨 × 1★/2★/3★ 织体），100% 可看五线谱、可验证音准、零外部 API 依赖；
+   - **V2（后续 AI 生成升级）**：直接将 `CanonMotherScore`（调性、8 个会合点、预入时间网、BPM）作为硬约束输入 AI 符号/音频生成模型，产出的新变奏或新曲风轨实现同一个 `CanonStemProvider` 接口即可无缝接入现有四声部总线、实时频谱与五线谱同步视窗。

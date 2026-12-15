@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createInitialCanonMixState,
+  resolveCanonPlan,
+} from '../canonMotherScoreEngine';
+import {
+  computeAnticipationSafeSwapBeat,
   computeEffectiveLayerGain,
   computeQuantizedSwapBeat,
+  hasAnticipationAcrossBarline,
   type LayerGainConfig,
 } from '../stemMixerEngine';
 
@@ -19,6 +25,41 @@ describe('OpusCore Beat-Quantized Stem Mixer Engine Math', () => {
 
     // Full piece change triggers immediately
     expect(computeQuantizedSwapBeat(5.5, 4, 'work_change')).toBe(5.5);
+  });
+
+  it('protects anticipated barline chords from double-strikes during live hot swaps', () => {
+    const onBeatPlan = resolveCanonPlan({
+      ...createInitialCanonMixState('baroque_urtext'),
+      timingMode: 'on_beat',
+    });
+    const anticipatedPlan = resolveCanonPlan({
+      ...createInitialCanonMixState('baroque_urtext'),
+      timingMode: 'anticipation',
+    });
+
+    // Bar 5 (beat 16) is anticipated at beat 15.5 in anticipation mode
+    expect(hasAnticipationAcrossBarline(onBeatPlan, 16)).toBe(false);
+    expect(hasAnticipationAcrossBarline(anticipatedPlan, 16)).toBe(true);
+
+    // Switching INTO anticipation before beat 15.4 swaps early at 15.4 so beat 15.5 triggers cleanly
+    const swapIntoAnt = computeAnticipationSafeSwapBeat(
+      14.2,
+      14.5,
+      onBeatPlan,
+      anticipatedPlan,
+      'variant_change',
+    );
+    expect(swapIntoAnt).toBeCloseTo(15.4, 4);
+
+    // Switching OUT OF anticipation after beat 15.5 already fired defers 1 bar (to beat 20) to avoid double-strike at 16
+    const swapOutAfterPush = computeAnticipationSafeSwapBeat(
+      15.6,
+      15.7,
+      anticipatedPlan,
+      onBeatPlan,
+      'variant_change',
+    );
+    expect(swapOutAfterPush).toBe(20);
   });
 
   it('computes accurate layer gains across Mute, Solo, Minus-One, and -12dB Stem Ducking', () => {
