@@ -25,8 +25,22 @@ interface StaffNotationProps {
   tempoText?: string;
 }
 
-const SHARP_STEPS = [8, 5, 9, 6, 3]; // F5, C5, G5, D5, A4
-const FLAT_STEPS = [4, 7, 3, 6, 2];  // B4, E5, A4, D5, G4
+const SHARP_STEPS = [8, 5, 9, 6, 3]; // Treble: F5, C5, G5, D5, A4
+const FLAT_STEPS = [4, 7, 3, 6, 2];  // Treble: B4, E5, A4, D5, G4
+
+/**
+ * Returns the exact diatonic staff-step positions (relative to bottom line = 0)
+ * for sharp or flat key signatures in treble or bass clef.
+ * Bass clef shifts all key signature accidentals down by 2 diatonic steps
+ * (e.g. F#3 = line 4 = step 6, C#3 = space 2 = step 3; Bb2 = line 2 = step 2).
+ */
+export function getKeySignatureSteps(keySignature: number, clef: 'treble' | 'bass' = 'treble'): number[] {
+  const count = Math.min(5, Math.abs(keySignature));
+  const offset = clef === 'bass' ? -2 : 0;
+  if (keySignature > 0) return SHARP_STEPS.slice(0, count).map((st) => st + offset);
+  if (keySignature < 0) return FLAT_STEPS.slice(0, count).map((st) => st + offset);
+  return [];
+}
 
 const PC_TO_SHARP_DIATONIC: Array<[number, '' | '#' | 'b']> = [
   [0, ''], [0, '#'], [1, ''], [1, '#'], [2, ''], [3, ''],
@@ -177,7 +191,7 @@ export const StaffNotation: React.FC<StaffNotationProps> = ({
 
         {/* Key Signature */}
         {keySignature > 0 &&
-          SHARP_STEPS.slice(0, keySigCount).map((st, idx) => (
+          getKeySignatureSteps(keySignature, clef).map((st, idx) => (
             <text
               key={`sh-${idx}`}
               x={58 + idx * 11}
@@ -190,7 +204,7 @@ export const StaffNotation: React.FC<StaffNotationProps> = ({
             </text>
           ))}
         {keySignature < 0 &&
-          FLAT_STEPS.slice(0, keySigCount).map((st, idx) => (
+          getKeySignatureSteps(keySignature, clef).map((st, idx) => (
             <text
               key={`fl-${idx}`}
               x={58 + idx * 11}

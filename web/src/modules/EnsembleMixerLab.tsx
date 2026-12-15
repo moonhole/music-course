@@ -50,6 +50,7 @@ import {
   type MixerLayerId,
 } from '../engine/ensembleRulesEngine';
 import {
+  computeEffectiveLayerGain,
   stemMixer,
   type HotSwapReason,
   type MixerPlaybackSnapshot,
@@ -58,6 +59,7 @@ import {
 interface EnsembleMixerLabProps {
   completedLessonKeys?: string[];
   initialMixOverride?: EnsembleMixState | null;
+  onConsumeMixOverride?: () => void;
   onJumpToSight?: () => void;
   onJumpToTeacher?: () => void;
   onExperimentRun?: () => void;
@@ -106,6 +108,7 @@ function resolveInitialStudioMode(override?: EnsembleMixState | null): MixerStud
 export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   completedLessonKeys = [],
   initialMixOverride = null,
+  onConsumeMixOverride,
   onJumpToSight,
   onJumpToTeacher,
   onExperimentRun,
@@ -129,31 +132,29 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   );
 
   const pendingReasonRef = useRef<HotSwapReason>('card_change');
+  const lastMusicalSigRef = useRef<string | null>(null);
+  const prevStudioModeRef = useRef<MixerStudioMode>(studioMode);
   const cardPoolRef = useRef<HTMLDivElement | null>(null);
 
-  // Apply external seed (e.g. from MiniComposerBench / PentatonicImprovBench)
+  // Apply external seed (e.g. from MiniComposerBench / PentatonicImprovBench) once, then consume it
   useEffect(() => {
     if (!initialMixOverride) return;
+    stemMixer.stop();
+    pianoSynth.stopAll();
     setStudioMode('masterworks');
     pendingReasonRef.current = 'work_change';
+    lastMusicalSigRef.current = null;
     setMixState(initialMixOverride);
     setDuckLayer(null);
     setStatusNote('已载入你的原创旋律！点击播放并自由更换乐器、星级或调式吧');
-  }, [initialMixOverride]);
+    onConsumeMixOverride?.();
+  }, [initialMixOverride, onConsumeMixOverride]);
 
   const plan = useMemo(() => resolveEnsemblePlan(mixState), [mixState]);
   const currentWork = ENSEMBLE_WORK_MAP[mixState.workId] ?? null;
 
-  // Sync resolved plan into stemMixer only when masterworks mode is active
-  useEffect(() => {
-    if (studioMode !== 'masterworks') return;
-    stemMixer.updatePlan(plan, pendingReasonRef.current);
-  }, [plan, studioMode]);
-
-  // Sync gain, mute, solo, minus-one, and ducking cleanly without interrupting playback
-  useEffect(() => {
-    if (studioMode !== 'masterworks') return;
-    stemMixer.setGainConfig({
+  const gainConfig = useMemo(
+    () => ({
       masterVolume: volume,
       mixMuted,
       phase: mixState.phase,
@@ -161,8 +162,49 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
       soloLayer: mixState.soloLayer,
       duckFocusLayer: duckLayer,
       duckDb: -12,
-    });
-  }, [volume, mixMuted, mixState.phase, mixState.mutedLayers, mixState.soloLayer, duckLayer, studioMode]);
+    }),
+    [volume, mixMuted, mixState.phase, mixState.mutedLayers, mixState.soloLayer, duckLayer],
+  );
+
+  // Auto-clear Solo / Ducking if a card removal or layer-lock change vacates that layer
+  useEffect(() => {
+    if (mixState.soloLayer && !plan.layerAssignments[mixState.soloLayer]) {
+      setMixState((prev) =>
+        prev.soloLayer && !plan.layerAssignments[prev.soloLayer]
+          ? { ...prev, soloLayer: null }
+          : prev,
+      );
+    }
+    if (duckLayer && !plan.layerAssignments[duckLayer]) {
+      setDuckLayer(null);
+    }
+  }, [plan.layerAssignments, mixState.soloLayer, duckLayer]);
+
+  // Sync resolved plan into stemMixer ONLY when masterworks mode is active and musical content changed
+  useEffect(() => {
+    const enteredMasterworks =
+      studioMode === 'masterworks' && prevStudioModeRef.current !== 'masterworks';
+    prevStudioModeRef.current = studioMode;
+    if (studioMode !== 'masterworks') {
+      lastMusicalSigRef.current = null;
+      return;
+    }
+    if (!enteredMasterworks && lastMusicalSigRef.current === plan.musicalSignature) return;
+    const isInitial = lastMusicalSigRef.current === null;
+    lastMusicalSigRef.current = plan.musicalSignature;
+    const reason: HotSwapReason =
+      isInitial || enteredMasterworks ? 'work_change' : pendingReasonRef.current;
+    pendingReasonRef.current = 'card_change';
+    stemMixer.updatePlan(plan, reason);
+    setPlayback(stemMixer.getPlaybackSnapshot());
+  }, [plan, studioMode]);
+
+  // Sync gain, mute, solo, minus-one, and ducking cleanly without interrupting playback
+  useEffect(() => {
+    if (studioMode !== 'masterworks') return;
+    stemMixer.setGainConfig(gainConfig);
+    setPlayback(stemMixer.getPlaybackSnapshot());
+  }, [gainConfig, studioMode]);
 
   // Stop audio cleanly on tab switch / unmount
   useEffect(() => {
@@ -211,11 +253,13 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   };
 
   const handleSelectWork = (workId: string) => {
-    pendingReasonRef.current = 'work_change';
     const next = createInitialMixState(workId);
+    const nextPlan = resolveEnsemblePlan(next);
+    // Mark signature handled so the plan effect won't trigger a redundant second restart
+    lastMusicalSigRef.current = nextPlan.musicalSignature;
+    pendingReasonRef.current = 'card_change';
     setMixState(next);
     setDuckLayer(null);
-    const nextPlan = resolveEnsemblePlan(next);
     if (stemMixer.isPlaying()) {
       stemMixer.start(nextPlan, 0);
       setPlayback(stemMixer.getPlaybackSnapshot());
@@ -227,14 +271,18 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
   };
 
   const handleToggleCard = (cardId: string) => {
+    const exists = mixState.slots.some((s) => s.cardId === cardId);
+    if (!exists && mixState.slots.length >= MAX_BOARD_SLOTS) {
+      setStatusNote(`席位已满（最多 ${MAX_BOARD_SLOTS} 张），先移出 1 张卡片再加入新乐器`);
+      return;
+    }
     pendingReasonRef.current = 'card_change';
     setMixState((prev) => {
-      const exists = prev.slots.some((s) => s.cardId === cardId);
-      if (exists) {
+      const hasCard = prev.slots.some((s) => s.cardId === cardId);
+      if (hasCard) {
         return { ...prev, slots: prev.slots.filter((s) => s.cardId !== cardId) };
       }
       if (prev.slots.length >= MAX_BOARD_SLOTS) {
-        setStatusNote(`席位已满（最多 ${MAX_BOARD_SLOTS} 张），先移出 1 张卡片再加入新乐器`);
         return prev;
       }
       const nextSlots: BoardSlotState[] = [...prev.slots, { cardId, stars: 2 }];
@@ -434,12 +482,16 @@ export const EnsembleMixerLab: React.FC<EnsembleMixerLabProps> = ({
     return map;
   }, [plan.layerAssignments]);
 
-  const melodyAudible = !playback.meters.melody.muted && Boolean(plan.layerAssignments.melody);
-  const bassAudible = !playback.meters.bass.muted && Boolean(plan.layerAssignments.bass);
+  const melodyAudible =
+    Boolean(plan.layerAssignments.melody) &&
+    computeEffectiveLayerGain('melody', gainConfig) > 0.001;
+  const bassAudible =
+    Boolean(plan.layerAssignments.bass) &&
+    computeEffectiveLayerGain('bass', gainConfig) > 0.001;
 
   const switchStudioMode = (nextMode: MixerStudioMode) => {
     if (nextMode === studioMode) return;
-    stemMixer.pause();
+    stemMixer.stop();
     pianoSynth.stopAll();
     setPlayback(stemMixer.getPlaybackSnapshot());
     setStudioMode(nextMode);

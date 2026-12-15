@@ -129,10 +129,99 @@ describe('OpusCore Polyphonic Ensemble Rules Engine', () => {
     expect(decoded).not.toBeNull();
     expect(decoded!.workId).toBe('custom');
     expect(decoded!.modeId).toBe('pent_gong');
+    expect(decoded!.baseModeId).toBe('pent_gong');
+    expect(decoded!.timeSignature).toEqual([2, 4]);
     expect(decoded!.phase).toBe('minus_one');
     expect(decoded!.mutedLayers).toEqual(['extra']);
     expect(decoded!.customMelody).toHaveLength(8);
     expect(decoded!.customMelody![3]).toEqual({ midi: 72, beats: 1 });
+  });
+
+  it('keeps pentatonic_meets_chamber strictly within authentic G Zhi (G-A-C-D-E) with 0 key signature', () => {
+    const plan = resolveEnsemblePlan(createInitialMixState('pentatonic_meets_chamber'));
+    expect(plan.keySignature).toBe(0);
+    const gZhiPcs = new Set([7, 9, 0, 2, 4]); // G, A, C, D, E
+    for (const note of plan.melodyScoreNotes) {
+      expect(gZhiPcs.has(((note.midi % 12) + 12) % 12)).toBe(true);
+      expect(note.midi).not.toBe(71); // no B4 clash against C5
+    }
+    expect(plan.consonanceAvg).toBeGreaterThanOrEqual(75);
+  });
+
+  it('resolves bar-4 harmony cleanly for Twinkle (V7->I) and K.545 (V/V->G) while preserving broken contrast', () => {
+    const twinkleOrig = resolveEnsemblePlan(createInitialMixState('mozart_twinkle_alberti'));
+    const bar4LateHarmony = twinkleOrig.events.filter(
+      (e) => e.layer === 'harmony' && e.startBeat >= 14,
+    );
+    expect(bar4LateHarmony.some((e) => e.midi % 12 === 0)).toBe(true); // C major tonic resolution
+
+    const twinkleBroken = resolveEnsemblePlan({
+      ...createInitialMixState('mozart_twinkle_alberti'),
+      variant: 'broken',
+    });
+    const brokenLateHarmony = twinkleBroken.events.filter(
+      (e) => e.layer === 'harmony' && e.startBeat >= 14,
+    );
+    expect(brokenLateHarmony.some((e) => e.midi % 12 === 11)).toBe(true); // remains on V7 (B/D/F)
+
+    const k545 = resolveEnsemblePlan(createInitialMixState('mozart_k545_modulation'));
+    const k545EarlyBar4 = k545.events.filter(
+      (e) => e.layer === 'harmony' && e.startBeat >= 12 && e.startBeat < 13.5,
+    );
+    const k545LateBar4 = k545.events.filter(
+      (e) => e.layer === 'harmony' && e.startBeat >= 13.5,
+    );
+    expect(k545EarlyBar4.some((e) => e.midi % 12 === 6)).toBe(true); // #F in V/V
+    expect(k545LateBar4.some((e) => e.midi % 12 === 7)).toBe(true); // G major resolution
+  });
+
+  it('keeps 2/4 custom melody 2★ bass and 2★ extra strictly in bounds and honors Mode Modulator', () => {
+    const custom24 = createCustomMelodyMixState(
+      [
+        { midi: 60, beats: 1 },
+        { midi: 64, beats: 1 },
+        { midi: 67, beats: 1 },
+        { midi: 72, beats: 1 },
+      ],
+      { modeId: 'nat_major', timeSignature: [2, 4], bpm: 96 },
+    );
+    custom24.slots = [
+      { cardId: 'piano_lead', stars: 2 },
+      { cardId: 'piano_bach', stars: 2 },
+      { cardId: 'flute_silver', stars: 2 },
+    ];
+    const plan24 = resolveEnsemblePlan(custom24);
+    expect(plan24.totalBeats).toBe(4);
+    for (const ev of plan24.events) {
+      expect(ev.startBeat).toBeGreaterThanOrEqual(0);
+      expect(ev.startBeat).toBeLessThan(plan24.totalBeats);
+    }
+
+    // Switching Mode Modulator to nat_minor actually remaps E4 (64) -> Eb4 (63)
+    const minorPlan = resolveEnsemblePlan({ ...custom24, modeId: 'nat_minor' });
+    expect(minorPlan.melodyScoreNotes[1].midi).toBe(63);
+
+    // G Zhi custom melody builds G-rooted (43) harmonies, and harm_minor builds major V
+    const zhiCustom = createCustomMelodyMixState(
+      [
+        { midi: 67, beats: 1 },
+        { midi: 69, beats: 1 },
+        { midi: 72, beats: 1 },
+        { midi: 67, beats: 1 },
+      ],
+      { modeId: 'pent_zhi', timeSignature: [2, 4] },
+    );
+    const zhiPlan = resolveEnsemblePlan(zhiCustom);
+    expect(zhiPlan.bassScoreNotes[0].midi % 12).toBe(7); // G root
+
+    // musicalSignature ignores tempo & gain-only mixer state
+    const planTempoChanged = resolveEnsemblePlan({
+      ...custom24,
+      bpm: 132,
+      soloLayer: 'bass',
+      phase: 'minus_one',
+    });
+    expect(planTempoChanged.musicalSignature).toBe(plan24.musicalSignature);
   });
 
   it('defends gracefully against malformed or tampered URL query parameters', () => {

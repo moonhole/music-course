@@ -35,6 +35,7 @@ export type CanonStemSourceKind = 'score_rule' | 'ai_generated';
 
 export interface CanonHarmonyEvent {
   index: number; // 0..7 within a 4-bar (16-beat) round
+  round: 1 | 2;
   measureInRound: number; // 1..4
   roman: string;
   chordSymbol: string; // e.g. 'C', 'G', 'Am' or 'D', 'A', 'Bm'
@@ -215,8 +216,9 @@ export function buildCanonMotherScore(
         if (isEvenChord) {
           startBeat = baseStart - 0.5;
           durationBeats = 2.5;
-          // Last chord (idx 7) shortened by 0.5 only if round 0 anticipates bar 5 downbeat
-          if (idx === 7) {
+          // Last chord (idx 7) shortened by 0.5 ONLY on round 0 to leave room for bar 5's anticipated tonic at beat 15.5;
+          // Round 2's final chord (29.5 + 2.5 = 32.0) fills cleanly through the end of the 32-beat loop.
+          if (idx === 7 && round === 0) {
             durationBeats = 2.0;
           }
         } else {
@@ -234,6 +236,7 @@ export function buildCanonMotherScore(
       const absStart = (roundOffset + startBeat + totalBeats) % totalBeats;
       harmonyEvents.push({
         index: idx,
+        round: (round + 1) as 1 | 2,
         measureInRound: Math.floor(idx / 2) + 1,
         roman: ch.roman,
         chordSymbol: state.key === 'D' ? ch.dSymbol : ch.cSymbol,
@@ -264,6 +267,22 @@ export function buildCanonMotherScore(
     bassRoute: state.bassRoute,
     harmonyEvents,
   };
+}
+
+/**
+ * Resolves which Canon chord index (0..7) is actively sounding at `currentBeat`,
+ * honoring event-level anticipation boundaries (e.g. beats 1.5, 5.5, 15.5).
+ */
+export function getActiveCanonChordIndex(
+  mother: CanonMotherScore,
+  currentBeat: number,
+): number {
+  const norm = ((currentBeat % mother.totalBeats) + mother.totalBeats) % mother.totalBeats;
+  const active = mother.harmonyEvents.find(
+    (ev) => norm >= ev.startBeat - 1e-4 && norm < ev.startBeat + ev.durationBeats - 1e-4,
+  );
+  if (active) return active.index;
+  return Math.floor((norm % mother.roundBeats) / 2) % 8;
 }
 
 /**
@@ -442,6 +461,7 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
           durationBeats: n.durationBeats,
           velocity: 0.84,
           measure: n.measure,
+          displayRound: n.startBeat >= 16 ? 2 : 1,
           label: n.label,
           highlight: n.highlight,
           bendCents: config.instrument === 'guzheng' && config.stars === 3 && n.highlight === 'pianYin' ? 35 : 0,
@@ -538,6 +558,11 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
         const root = clampRegister(ev.rootMidi, config.instrument, 'bass');
         const isLastChordOfRound = ev.index === 7; // V before converging back to I on downbeat!
         const isPreLastChord = ev.index === 6; // IV
+        const bassMeasure = ev.tiesAcrossBarline ? 5 : Math.floor(ev.startBeat / beatsPerBar) + 1;
+        const bassDisplayRound: 1 | 2 = ev.tiesAcrossBarline || ev.round === 2 ? 2 : 1;
+        const tonicLabel = ev.tiesAcrossBarline
+          ? `←½ 会合 ${ev.chordSymbol}`
+          : `会合 ${ev.chordSymbol}`;
 
         if (mother.bassRoute === 'passing_convergence' && (isPreLastChord || isLastChordOfRound)) {
           // Research Experiment 1: Divergent stepwise bass line in bar 4/8 that converges cleanly to I on beat 1!
@@ -557,6 +582,7 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
                 durationBeats: s.dur * 0.94,
                 velocity: 0.74,
                 measure: Math.floor(b / beatsPerBar) + 1,
+                displayRound: bassDisplayRound,
                 label: s.lbl,
                 highlight: 'pianYin',
               });
@@ -580,6 +606,7 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
                 durationBeats: w.dur * 0.94,
                 velocity: 0.76,
                 measure: Math.floor(b / beatsPerBar) + 1,
+                displayRound: bassDisplayRound,
                 label: w.lbl,
                 highlight: 'pianYin',
               });
@@ -597,8 +624,10 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
             startBeat: ev.startBeat,
             durationBeats: ev.durationBeats * 0.96,
             velocity: 0.74,
-            measure: Math.floor(ev.startBeat / beatsPerBar) + 1,
-            label: ev.index === 0 ? '会合 I' : ev.chordSymbol,
+            measure: bassMeasure,
+            displayRound: bassDisplayRound,
+            tiesAcrossBarline: ev.tiesAcrossBarline,
+            label: ev.index === 0 ? (ev.tiesAcrossBarline ? '←½ 会合 I' : '会合 I') : ev.chordSymbol,
             highlight: ev.index === 0 ? 'tonic' : 'normal',
           });
           events.push({
@@ -608,7 +637,9 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
             startBeat: (ev.startBeat + 0.04) % totalBeats,
             durationBeats: ev.durationBeats * 0.88,
             velocity: 0.45,
-            measure: Math.floor(ev.startBeat / beatsPerBar) + 1,
+            measure: bassMeasure,
+            displayRound: bassDisplayRound,
+            tiesAcrossBarline: ev.tiesAcrossBarline,
           });
           return;
         }
@@ -622,8 +653,10 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
             startBeat: ev.startBeat,
             durationBeats: ev.durationBeats * 0.95,
             velocity: 0.76,
-            measure: Math.floor(ev.startBeat / beatsPerBar) + 1,
-            label: ev.index === 0 ? `会合 ${ev.chordSymbol}` : ev.chordSymbol,
+            measure: bassMeasure,
+            displayRound: bassDisplayRound,
+            tiesAcrossBarline: ev.tiesAcrossBarline,
+            label: ev.index === 0 ? tonicLabel : ev.chordSymbol,
             highlight: ev.index === 0 ? 'tonic' : 'normal',
           });
         } else if (config.stars === 2) {
@@ -634,8 +667,10 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
             startBeat: ev.startBeat,
             durationBeats: Math.min(1, ev.durationBeats * 0.6),
             velocity: 0.78,
-            measure: Math.floor(ev.startBeat / beatsPerBar) + 1,
-            label: ev.index === 0 ? `会合 ${ev.chordSymbol}` : ev.chordSymbol,
+            measure: bassMeasure,
+            displayRound: bassDisplayRound,
+            tiesAcrossBarline: ev.tiesAcrossBarline,
+            label: ev.index === 0 ? tonicLabel : ev.chordSymbol,
             highlight: ev.index === 0 ? 'tonic' : 'normal',
           });
           if (ev.durationBeats >= 1.5) {
@@ -648,6 +683,7 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
               durationBeats: Math.max(0.5, ev.durationBeats - 1) * 0.92,
               velocity: 0.62,
               measure: Math.floor(secondBeat / beatsPerBar) + 1,
+              displayRound: bassDisplayRound,
             });
           }
         } else {
@@ -667,8 +703,10 @@ export const deterministicCanonScoreProvider: CanonStemProvider = {
               startBeat: b,
               durationBeats: p.dur * 0.92,
               velocity: idx === 0 ? 0.78 : 0.6,
-              measure: Math.floor(b / beatsPerBar) + 1,
-              label: idx === 0 ? (ev.index === 0 ? `会合 ${ev.chordSymbol}` : ev.chordSymbol) : undefined,
+              measure: idx === 0 ? bassMeasure : Math.floor(b / beatsPerBar) + 1,
+              displayRound: bassDisplayRound,
+              tiesAcrossBarline: idx === 0 ? ev.tiesAcrossBarline : undefined,
+              label: idx === 0 ? (ev.index === 0 ? tonicLabel : ev.chordSymbol) : undefined,
               highlight: idx === 0 && ev.index === 0 ? 'tonic' : 'normal',
             });
           });
@@ -888,6 +926,8 @@ export function resolveCanonPlan(
       startBeat: e.startBeat,
       durationBeats: e.durationBeats,
       measure: e.measure,
+      displayRound: e.displayRound ?? (e.startBeat >= 16 ? 2 : 1),
+      tiesAcrossBarline: e.tiesAcrossBarline,
       label: e.label,
       highlight: e.highlight,
     }));
@@ -904,6 +944,8 @@ export function resolveCanonPlan(
         startBeat: e.startBeat,
         durationBeats: e.durationBeats,
         measure: e.measure,
+        displayRound: e.displayRound ?? (e.tiesAcrossBarline || e.startBeat >= 16 ? 2 : 1),
+        tiesAcrossBarline: e.tiesAcrossBarline,
         label: e.label,
         highlight: e.highlight,
       });
@@ -911,7 +953,8 @@ export function resolveCanonPlan(
     }, []);
 
   // Measure vertical consonance across the first 8 chord slots (Round 1)
-  const downbeatIntervalSummary = mother.harmonyEvents.slice(0, 8).map((ch, idx) => {
+  const round1Harmonies = mother.harmonyEvents.filter((h) => h.round === 1);
+  const downbeatIntervalSummary = round1Harmonies.map((ch, idx) => {
     const probeBeat = idx * 2 + 0.05;
     const soundingAt = (layer: MixerLayerId) =>
       events.find(
@@ -1016,6 +1059,22 @@ export function resolveCanonPlan(
     });
   }
 
+  const layerSig = MIXER_LAYERS.map((l) => {
+    const c = state.layers[l];
+    return `${l}:${c.enabled ? 1 : 0}.${c.instrument}.${c.stars}.${c.styleTag}`;
+  }).join(',');
+
+  const musicalSignature = [
+    'canon',
+    provider.id,
+    state.key,
+    state.act,
+    state.timingMode,
+    state.bassRoute,
+    state.canonOffsetBeats,
+    layerSig,
+  ].join('|');
+
   const sig = [
     'canon',
     provider.id,
@@ -1025,14 +1084,12 @@ export function resolveCanonPlan(
     state.timingMode,
     state.bassRoute,
     state.canonOffsetBeats,
-    MIXER_LAYERS.map((l) => {
-      const c = state.layers[l];
-      return `${l}:${c.enabled ? 1 : 0}.${c.instrument}.${c.stars}.${c.styleTag}`;
-    }).join(','),
+    layerSig,
   ].join('|');
 
   return {
     signature: sig,
+    musicalSignature,
     workId: 'pachelbel_canon',
     workTitle: `卡农母谱合奏 · ${state.key} 大调（Act ${state.act}）`,
     keySignature: mother.keySignature,
@@ -1092,15 +1149,6 @@ export function encodeCanonMixToUrlParams(state: CanonMixState): string {
   return params.toString();
 }
 
-const VALID_INSTRUMENTS: readonly MixerInstrumentId[] = [
-  'piano',
-  'violin',
-  'guitar',
-  'guzheng',
-  'flute',
-  'vocal',
-  'percussion',
-];
 const VALID_STYLES: readonly CanonLayerSlotConfig['styleTag'][] = [
   'baroque',
   'classical',
@@ -1121,8 +1169,8 @@ export function decodeCanonMixFromUrlParams(search: string): CanonMixState | nul
   if (actParam === 1 || actParam === 2) base.act = actParam;
 
   const bpmParam = Number(params.get('bpm'));
-  if (Number.isFinite(bpmParam) && bpmParam >= 52 && bpmParam <= 160) {
-    base.bpm = Math.round(bpmParam);
+  if (Number.isFinite(bpmParam) && bpmParam >= 40 && bpmParam <= 200) {
+    base.bpm = Math.max(56, Math.min(144, Math.round(bpmParam)));
   }
 
   const timingParam = params.get('timing');
@@ -1157,7 +1205,8 @@ export function decodeCanonMixFromUrlParams(search: string): CanonMixState | nul
       const layer = layerRaw as MixerLayerId;
       const [enRaw, instRaw, starRaw, styleRaw] = rest.split('.');
       const enabled = enRaw === '1';
-      const instrument = (VALID_INSTRUMENTS as readonly string[]).includes(instRaw)
+      const allowedForLayer = CANON_LAYER_INSTRUMENTS[layer];
+      const instrument = allowedForLayer.some((choice) => choice.id === instRaw)
         ? (instRaw as MixerInstrumentId)
         : base.layers[layer].instrument;
       const stars: CardStarLevel = starRaw === '3' ? 3 : starRaw === '2' ? 2 : 1;
@@ -1176,9 +1225,10 @@ export function decodeCanonMixFromUrlParams(search: string): CanonMixState | nul
 
   const muteParam = params.get('mute');
   if (muteParam) {
-    base.mutedLayers = muteParam
+    const validMuted = muteParam
       .split(',')
       .filter((m): m is MixerLayerId => (MIXER_LAYERS as readonly string[]).includes(m));
+    base.mutedLayers = [...new Set(validMuted)];
   }
 
   return base;

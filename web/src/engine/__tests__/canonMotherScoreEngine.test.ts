@@ -5,6 +5,7 @@ import {
   createInitialCanonMixState,
   decodeCanonMixFromUrlParams,
   encodeCanonMixToUrlParams,
+  getActiveCanonChordIndex,
   resolveCanonPlan,
   type CanonStemProvider,
 } from '../canonMotherScoreEngine';
@@ -90,6 +91,48 @@ describe('OpusCore Canon Mother Score Engine (V1 Score + AI-Ready Provider)', ()
     expect(bar5Anticipated).toBeDefined();
     expect(bar5Anticipated!.startBeat).toBeCloseTo(15.5, 4);
     expect(bar5Anticipated!.durationBeats).toBeCloseTo(2.0, 4);
+    expect(bar5Anticipated!.round).toBe(2);
+
+    // Round 2 final V chord reaches beat 32.0 cleanly with no dead gap (29.5 + 2.5 = 32.0)
+    const round2Final = mother.harmonyEvents.find((h) => h.round === 2 && h.index === 7);
+    expect(round2Final).toBeDefined();
+    expect(round2Final!.startBeat).toBeCloseTo(29.5, 4);
+    expect(round2Final!.startBeat + round2Final!.durationBeats).toBeCloseTo(32.0, 4);
+
+    // Active chord lookup honors anticipation boundaries (1.5, 15.5, 31.8)
+    expect(getActiveCanonChordIndex(mother, 0.2)).toBe(0);
+    expect(getActiveCanonChordIndex(mother, 1.6)).toBe(1);
+    expect(getActiveCanonChordIndex(mother, 15.6)).toBe(0);
+    expect(getActiveCanonChordIndex(mother, 31.8)).toBe(7);
+
+    // Bar 5 anticipated bass note is attributed cleanly to Round 2 / Measure 5 (not Round 1 Bar 4)
+    const antPlan = resolveCanonPlan({
+      ...createInitialCanonMixState('baroque_urtext'),
+      timingMode: 'anticipation',
+    });
+    const round1Bass = antPlan.bassScoreNotes.filter((n) => n.displayRound === 1);
+    const round2Bass = antPlan.bassScoreNotes.filter((n) => n.displayRound === 2);
+    expect(round1Bass).toHaveLength(8);
+    expect(round2Bass).toHaveLength(8);
+    expect(round2Bass[0].measure).toBe(5);
+    expect(round2Bass[0].tiesAcrossBarline).toBe(true);
+    expect(round2Bass[0].label).toContain('←½');
+  });
+
+  it('keeps musicalSignature stable across BPM, Solo, Mute, and Minus-One changes', () => {
+    const base = createInitialCanonMixState('baroque_urtext');
+    const p1 = resolveCanonPlan(base);
+    const p2 = resolveCanonPlan({
+      ...base,
+      bpm: 120,
+      soloLayer: 'bass',
+      mutedLayers: ['harmony'],
+      phase: 'minus_one',
+    });
+    expect(p1.musicalSignature).toBe(p2.musicalSignature);
+
+    const p3 = resolveCanonPlan({ ...base, key: 'D' });
+    expect(p3.musicalSignature).not.toBe(p1.musicalSignature);
   });
 
   it('implements Research Experiment 3: strict Canon (+16 beats) stays consonant while +2-beat misalign flags clash', () => {
@@ -149,5 +192,15 @@ describe('OpusCore Canon Mother Score Engine (V1 Score + AI-Ready Provider)', ()
     expect(decoded!.phase).toBe('minus_one');
     expect(decoded!.mutedLayers).toEqual(['extra']);
     expect(decoded!.layers.harmony.instrument).toBe('guitar');
+
+    // Enforces per-layer instrument whitelist, deduplicates mutedLayers, and clamps BPM to [56, 144]
+    const tampered = decodeCanonMixFromUrlParams(
+      '?engine=canon&bpm=158&layers=melody:1.percussion.2.baroque,bass:1.flute.2.baroque&mute=bass,bass,extra',
+    );
+    expect(tampered).not.toBeNull();
+    expect(tampered!.bpm).toBe(144);
+    expect(tampered!.layers.melody.instrument).toBe('violin');
+    expect(tampered!.layers.bass.instrument).toBe('piano');
+    expect(tampered!.mutedLayers).toEqual(['bass', 'extra']);
   });
 });

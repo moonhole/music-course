@@ -615,6 +615,7 @@ export const App: React.FC = () => {
               <EnsembleMixerLab
                 completedLessonKeys={Object.keys(studentProgress.completedLessons)}
                 initialMixOverride={pendingMixerSeed}
+                onConsumeMixOverride={() => setPendingMixerSeed(null)}
                 onJumpToSight={() => {
                   setStudentTab('sight');
                   window.scrollTo({ top: 0, behavior: 'smooth' });

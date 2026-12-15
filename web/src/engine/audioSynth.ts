@@ -105,6 +105,7 @@ class ConservatoryAcousticEngine {
   private ctx: AudioContext | null = null;
   private dryBus: GainNode | null = null;
   private reverbSend: GainNode | null = null;
+  private shimmerNoiseBuf: AudioBuffer | null = null;
   private activeNodes: AudioNode[] = [];
 
   private sampleBuffers: Record<SampleInstrumentId, Array<{ midi: number; buffer: AudioBuffer }>> = {
@@ -1097,14 +1098,17 @@ class ConservatoryAcousticEngine {
       const isLowDrum = Boolean(options?.accent) || midi <= 55;
       const isShimmer = midi >= 78;
       if (isShimmer) {
-        const len = Math.max(1, Math.floor(ctx.sampleRate * 0.065));
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i += 1) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+        if (!this.shimmerNoiseBuf || this.shimmerNoiseBuf.sampleRate !== ctx.sampleRate) {
+          const len = Math.max(1, Math.floor(ctx.sampleRate * 0.065));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i += 1) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+          }
+          this.shimmerNoiseBuf = buf;
         }
         const src = ctx.createBufferSource();
-        src.buffer = buf;
+        src.buffer = this.shimmerNoiseBuf;
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.setValueAtTime(3400, start);
@@ -1197,7 +1201,7 @@ class ConservatoryAcousticEngine {
         g.gain.setValueAtTime(0.0001, start);
         g.gain.linearRampToValueAtTime(peak, start + attack);
         const holdUntil = start + effDur;
-        g.gain.setValueAtTime(peak * 0.92, holdUntil);
+        g.gain.linearRampToValueAtTime(peak * 0.92, holdUntil);
         g.gain.exponentialRampToValueAtTime(0.0008, holdUntil + release);
 
         src.connect(g);

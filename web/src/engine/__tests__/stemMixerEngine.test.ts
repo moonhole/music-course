@@ -4,6 +4,7 @@ import {
   resolveCanonPlan,
 } from '../canonMotherScoreEngine';
 import {
+  clampLookaheadCursor,
   computeAnticipationSafeSwapBeat,
   computeEffectiveLayerGain,
   computeQuantizedSwapBeat,
@@ -98,5 +99,12 @@ describe('OpusCore Beat-Quantized Stem Mixer Engine Math', () => {
 
     // Master mute silences all layers
     expect(computeEffectiveLayerGain('melody', { ...baseCfg, mixMuted: true })).toBe(0);
+  });
+
+  it('fast-forwards stalled lookahead cursors after background-tab throttling without altering normal ticks', () => {
+    // Normal tick: cursor within lookahead budget stays untouched
+    expect(clampLookaheadCursor(2.1, 2.0, 0.25)).toBe(2.0);
+    // Stalled tab: cursor lagging by 10 beats fast-forwards just behind curGlobal
+    expect(clampLookaheadCursor(12.0, 2.0, 0.25)).toBeCloseTo(11.98, 4);
   });
 });

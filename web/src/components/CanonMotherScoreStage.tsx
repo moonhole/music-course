@@ -27,6 +27,7 @@ import {
   decodeCanonMixFromUrlParams,
   deterministicCanonScoreProvider,
   encodeCanonMixToUrlParams,
+  getActiveCanonChordIndex,
   resolveCanonPlan,
   type CanonActId,
   type CanonBassRouteId,
@@ -44,6 +45,7 @@ import {
   type MixPracticePhase,
 } from '../engine/ensembleRulesEngine';
 import {
+  computeEffectiveLayerGain,
   stemMixer,
   type HotSwapReason,
   type MixerPlaybackSnapshot,
@@ -84,20 +86,15 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
     stemMixer.getPlaybackSnapshot(),
   );
   const pendingReasonRef = useRef<HotSwapReason>('card_change');
+  const lastMusicalSigRef = useRef<string | null>(null);
 
   const plan = useMemo(
     () => resolveCanonPlan(state, deterministicCanonScoreProvider),
     [state],
   );
 
-  // Beat-quantized & anticipation-safe plan hot swap
-  useEffect(() => {
-    stemMixer.updatePlan(plan, pendingReasonRef.current);
-  }, [plan]);
-
-  // Smooth click-free layer gains
-  useEffect(() => {
-    stemMixer.setGainConfig({
+  const gainConfig = useMemo(
+    () => ({
       masterVolume: volume,
       mixMuted,
       phase: state.phase,
@@ -105,8 +102,26 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
       soloLayer: state.soloLayer,
       duckFocusLayer: duckLayer,
       duckDb: -12,
-    });
-  }, [volume, mixMuted, state.phase, state.mutedLayers, state.soloLayer, duckLayer]);
+    }),
+    [volume, mixMuted, state.phase, state.mutedLayers, state.soloLayer, duckLayer],
+  );
+
+  // Beat-quantized & anticipation-safe plan hot swap (fires ONLY when musical content changes)
+  useEffect(() => {
+    if (lastMusicalSigRef.current === plan.musicalSignature) return;
+    const isInitialMount = lastMusicalSigRef.current === null;
+    lastMusicalSigRef.current = plan.musicalSignature;
+    const reason: HotSwapReason = isInitialMount ? 'work_change' : pendingReasonRef.current;
+    pendingReasonRef.current = 'card_change';
+    stemMixer.updatePlan(plan, reason);
+    setPlayback(stemMixer.getPlaybackSnapshot());
+  }, [plan]);
+
+  // Smooth click-free layer gains (also refreshes snapshot so paused UI stays in sync)
+  useEffect(() => {
+    stemMixer.setGainConfig(gainConfig);
+    setPlayback(stemMixer.getPlaybackSnapshot());
+  }, [gainConfig]);
 
   useEffect(() => {
     return () => {
@@ -145,11 +160,13 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
   };
 
   const applyPreset = (presetId: string) => {
-    pendingReasonRef.current = 'work_change';
     const next = createInitialCanonMixState(presetId);
+    const nextPlan = resolveCanonPlan(next, deterministicCanonScoreProvider);
+    // Mark signature handled so the plan effect won't trigger a redundant second restart
+    lastMusicalSigRef.current = nextPlan.musicalSignature;
+    pendingReasonRef.current = 'card_change';
     setState(next);
     setDuckLayer(null);
-    const nextPlan = resolveCanonPlan(next, deterministicCanonScoreProvider);
     pianoSynth.stopAll();
     stemMixer.start(nextPlan, 0);
     setPlayback(stemMixer.getPlaybackSnapshot());
@@ -229,6 +246,7 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
     const choice = CANON_LAYER_INSTRUMENTS[layer].find((c) => c.id === instrument);
     setState((prev) => ({
       ...prev,
+      mutedLayers: prev.mutedLayers.filter((l) => l !== layer),
       layers: {
         ...prev.layers,
         [layer]: {
@@ -247,6 +265,7 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
     pendingReasonRef.current = 'star_change';
     setState((prev) => ({
       ...prev,
+      mutedLayers: prev.mutedLayers.filter((l) => l !== layer),
       layers: {
         ...prev.layers,
         [layer]: { ...prev.layers[layer], enabled: true, stars },
@@ -257,14 +276,32 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
   };
 
   const handleToggleLayerEnabled = (layer: MixerLayerId) => {
+    const currentlyMuted = state.mutedLayers.includes(layer);
+    const currentlyEnabled = state.layers[layer].enabled;
+    // If enabled in state but muted via URL (?mute=...), clicking switch unmutes cleanly
+    if (currentlyEnabled && currentlyMuted) {
+      setState((prev) => ({
+        ...prev,
+        mutedLayers: prev.mutedLayers.filter((l) => l !== layer),
+      }));
+      return;
+    }
+    const nextEnabled = !currentlyEnabled;
     pendingReasonRef.current = 'card_change';
     setState((prev) => ({
       ...prev,
+      mutedLayers: nextEnabled
+        ? prev.mutedLayers.filter((l) => l !== layer)
+        : prev.mutedLayers,
+      soloLayer: !nextEnabled && prev.soloLayer === layer ? null : prev.soloLayer,
       layers: {
         ...prev.layers,
-        [layer]: { ...prev.layers[layer], enabled: !prev.layers[layer].enabled },
+        [layer]: { ...prev.layers[layer], enabled: nextEnabled },
       },
     }));
+    if (!nextEnabled && duckLayer === layer) {
+      setDuckLayer(null);
+    }
   };
 
   const handleSetPhase = (phase: MixPracticePhase) => {
@@ -295,12 +332,11 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
     window.setTimeout(() => setShareCopied(false), 2600);
   };
 
-  // Active chord index (0..7) within the 4-bar Canon round
+  // Active chord index (0..7) within the 4-bar Canon round (honoring anticipation shifts!)
   const activeChordIdxInRound = useMemo(() => {
     if (!playback.playing) return null;
-    const beatInRound = playback.currentBeat % 16;
-    return Math.min(7, Math.floor(beatInRound / 2));
-  }, [playback.playing, playback.currentBeat]);
+    return getActiveCanonChordIndex(plan.mother, playback.currentBeat);
+  }, [playback.playing, playback.currentBeat, plan.mother]);
 
   // Which 4-bar round to render in the clean Urtext staff dock
   const activeRound: 1 | 2 =
@@ -310,18 +346,22 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
 
   const visibleMelodyNotes = useMemo(
     () =>
-      plan.melodyScoreNotes.filter(
-        (n) => n.startBeat >= roundStartBeat - 0.01 && n.startBeat < roundEndBeat - 0.01,
+      plan.melodyScoreNotes.filter((n) =>
+        n.displayRound !== undefined
+          ? n.displayRound === activeRound
+          : n.startBeat >= roundStartBeat - 0.01 && n.startBeat < roundEndBeat - 0.01,
       ),
-    [plan.melodyScoreNotes, roundStartBeat, roundEndBeat],
+    [plan.melodyScoreNotes, activeRound, roundStartBeat, roundEndBeat],
   );
 
   const visibleBassNotes = useMemo(
     () =>
-      plan.bassScoreNotes.filter(
-        (n) => n.startBeat >= roundStartBeat - 0.01 && n.startBeat < roundEndBeat - 0.01,
+      plan.bassScoreNotes.filter((n) =>
+        n.displayRound !== undefined
+          ? n.displayRound === activeRound
+          : n.startBeat >= roundStartBeat - 0.01 && n.startBeat < roundEndBeat - 0.01,
       ),
-    [plan.bassScoreNotes, roundStartBeat, roundEndBeat],
+    [plan.bassScoreNotes, activeRound, roundStartBeat, roundEndBeat],
   );
 
   const activeMelodyIdx = useMemo(() => {
@@ -366,9 +406,11 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
     [visibleBassNotes],
   );
 
-  const melodyAudible = state.layers.melody.enabled && !playback.meters.melody.muted;
-  const bassAudible = state.layers.bass.enabled && !playback.meters.bass.muted;
-  const round1Chords = plan.mother.harmonyEvents.slice(0, 8);
+  const melodyAudible =
+    state.layers.melody.enabled && computeEffectiveLayerGain('melody', gainConfig) > 0.001;
+  const bassAudible =
+    state.layers.bass.enabled && computeEffectiveLayerGain('bass', gainConfig) > 0.001;
+  const round1Chords = plan.mother.harmonyEvents.filter((h) => h.round === 1);
   const anticipationMs = Math.round((30 / plan.bpm) * 1000);
 
   return (
@@ -531,6 +573,8 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
                 const isSolo = state.soloLayer === layer;
                 const isDuck = duckLayer === layer;
                 const isMinusOneSilenced = state.phase === 'minus_one' && layer === 'melody';
+                const isUrlMuted = state.mutedLayers.includes(layer);
+                const switchChecked = cfg.enabled && !isUrlMuted && !isMinusOneSilenced;
                 const choices = CANON_LAYER_INSTRUMENTS[layer];
 
                 return (
@@ -631,16 +675,16 @@ export const CanonMotherScoreStage: React.FC<CanonMotherScoreStageProps> = ({
                         <button
                           type="button"
                           role="switch"
-                          aria-checked={cfg.enabled && !isMinusOneSilenced}
+                          aria-checked={switchChecked}
                           aria-label={`启用或关闭 ${meta.zhName}`}
                           onClick={() => handleToggleLayerEnabled(layer)}
                           className={`relative inline-flex h-5 w-9 cursor-pointer items-center rounded-full transition ${
-                            cfg.enabled && !isMinusOneSilenced ? 'bg-[#d4a853]' : 'bg-[#362c24]'
+                            switchChecked ? 'bg-[#d4a853]' : 'bg-[#362c24]'
                           }`}
                         >
                           <span
                             className={`inline-block h-3.5 w-3.5 transform rounded-full bg-[#140f0b] transition ${
-                              cfg.enabled && !isMinusOneSilenced ? 'translate-x-4.5' : 'translate-x-1'
+                              switchChecked ? 'translate-x-4.5' : 'translate-x-1'
                             }`}
                           />
                         </button>

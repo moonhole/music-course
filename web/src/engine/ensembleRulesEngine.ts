@@ -266,6 +266,10 @@ export interface CustomMelodyNote {
 export interface EnsembleMixState {
   workId: string;
   modeId: string;
+  /** Original mode of a custom melody so Mode Modulator can cleanly remap pitches away from it */
+  baseModeId?: string;
+  /** Original tonic pitch class (0=C, 7=G, 9=A) for custom melodies */
+  baseTonicPc?: number;
   bpm: number;
   timeSignature: [number, number];
   variant: MixStructureVariant;
@@ -283,6 +287,14 @@ export interface WorkMeasureHarmony {
   functionTag: 'T' | 'S' | 'D';
   rootMidi: number; // bass octave root (e.g. C3 = 48)
   chordMidis: number[]; // treble/mid chord tones (e.g. [60, 64, 67])
+  /** Optional intra-measure harmonic resolution split offset (beats from bar start) */
+  splitAtBeat?: number;
+  secondHalf?: {
+    roman: string;
+    rootMidi: number;
+    chordMidis: number[];
+  };
+  skipSecondHalfOnBroken?: boolean;
 }
 
 export interface WorkMelodyNote {
@@ -292,6 +304,10 @@ export interface WorkMelodyNote {
   measure: number;
   label?: string;
   highlight?: 'normal' | 'tonic' | 'pianYin' | 'warning';
+  /** Optional explicit round attribution for multi-round scores with barline-crossing anticipations */
+  displayRound?: 1 | 2;
+  /** True when this note enters early before a barline and ties into the next measure */
+  tiesAcrossBarline?: boolean;
 }
 
 export interface EnsembleWorkSpec {
@@ -355,7 +371,16 @@ export const ENSEMBLE_WORKS: readonly EnsembleWorkSpec[] = [
       { measure: 1, roman: 'I', functionTag: 'T', rootMidi: 48, chordMidis: [60, 64, 67] },
       { measure: 2, roman: 'IV–I', functionTag: 'S', rootMidi: 53, chordMidis: [60, 65, 69] },
       { measure: 3, roman: 'IV–I', functionTag: 'S', rootMidi: 53, chordMidis: [60, 64, 67] },
-      { measure: 4, roman: 'V7–I', functionTag: 'D', rootMidi: 55, chordMidis: [59, 62, 65] },
+      {
+        measure: 4,
+        roman: 'V7–I',
+        functionTag: 'D',
+        rootMidi: 55,
+        chordMidis: [59, 62, 65],
+        splitAtBeat: 2,
+        secondHalf: { roman: 'I', rootMidi: 48, chordMidis: [60, 64, 67] },
+        skipSecondHalfOnBroken: true,
+      },
     ],
     melodyOriginal: [
       { midi: 72, startBeat: 0, durationBeats: 1, measure: 1, label: '起 C', highlight: 'tonic' },
@@ -641,7 +666,15 @@ export const ENSEMBLE_WORKS: readonly EnsembleWorkSpec[] = [
       { measure: 1, roman: 'I', functionTag: 'T', rootMidi: 48, chordMidis: [60, 64, 67] },
       { measure: 2, roman: 'V43–I6', functionTag: 'D', rootMidi: 50, chordMidis: [59, 62, 65] },
       { measure: 3, roman: 'ii6', functionTag: 'S', rootMidi: 53, chordMidis: [57, 62, 65] },
-      { measure: 4, roman: 'V/V→V', functionTag: 'D', rootMidi: 50, chordMidis: [62, 66, 69] },
+      {
+        measure: 4,
+        roman: 'V/V→V',
+        functionTag: 'D',
+        rootMidi: 50,
+        chordMidis: [62, 66, 69],
+        splitAtBeat: 1.5,
+        secondHalf: { roman: 'V (G)', rootMidi: 43, chordMidis: [59, 62, 67] },
+      },
     ],
     melodyOriginal: [
       { midi: 72, startBeat: 0, durationBeats: 2, measure: 1, label: 'I 根', highlight: 'tonic' },
@@ -774,7 +807,7 @@ export const ENSEMBLE_WORKS: readonly EnsembleWorkSpec[] = [
     pedagogyNote:
       '体验如何用空五度与非三度伴奏优雅托举中国五声旋律；切到上方「调式染色器」试试把同一套乐团秒切为燕乐七声或和声小调！',
     tonicPc: 7,
-    keySignature: 1,
+    keySignature: 0,
     timeSignature: [4, 4],
     defaultBpm: 92,
     defaultModeId: 'pent_zhi',
@@ -797,37 +830,37 @@ export const ENSEMBLE_WORKS: readonly EnsembleWorkSpec[] = [
     },
     harmonies: [
       { measure: 1, roman: '徵(G5)', functionTag: 'T', rootMidi: 55, chordMidis: [62, 67, 74] },
-      { measure: 2, roman: '羽(E5)', functionTag: 'S', rootMidi: 52, chordMidis: [59, 64, 71] },
+      { measure: 2, roman: '羽(A5)', functionTag: 'S', rootMidi: 45, chordMidis: [57, 64, 69] },
       { measure: 3, roman: '宫(C5)', functionTag: 'S', rootMidi: 48, chordMidis: [60, 67, 72] },
       { measure: 4, roman: '徵(G5)', functionTag: 'T', rootMidi: 55, chordMidis: [62, 67, 74] },
     ],
     melodyOriginal: [
       { midi: 67, startBeat: 0, durationBeats: 1, measure: 1, label: '徵 G', highlight: 'tonic' },
       { midi: 69, startBeat: 1, durationBeats: 0.5, measure: 1, label: '羽' },
-      { midi: 71, startBeat: 1.5, durationBeats: 0.5, measure: 1, label: '宫' },
+      { midi: 72, startBeat: 1.5, durationBeats: 0.5, measure: 1, label: '宫' },
       { midi: 74, startBeat: 2, durationBeats: 2, measure: 1, label: '商 D' },
       { midi: 76, startBeat: 4, durationBeats: 1, measure: 2, label: '角 E' },
       { midi: 74, startBeat: 5, durationBeats: 1, measure: 2, label: '商' },
-      { midi: 71, startBeat: 6, durationBeats: 2, measure: 2, label: '宫 B' },
+      { midi: 72, startBeat: 6, durationBeats: 2, measure: 2, label: '宫 C' },
       { midi: 69, startBeat: 8, durationBeats: 1, measure: 3, label: '羽 A' },
-      { midi: 71, startBeat: 9, durationBeats: 0.5, measure: 3 },
+      { midi: 72, startBeat: 9, durationBeats: 0.5, measure: 3 },
       { midi: 74, startBeat: 9.5, durationBeats: 0.5, measure: 3 },
-      { midi: 71, startBeat: 10, durationBeats: 1, measure: 3 },
+      { midi: 72, startBeat: 10, durationBeats: 1, measure: 3 },
       { midi: 69, startBeat: 11, durationBeats: 1, measure: 3 },
       { midi: 67, startBeat: 12, durationBeats: 4, measure: 4, label: '落徵 G', highlight: 'tonic' },
     ],
     melodyVariation: [
       { midi: 67, startBeat: 0, durationBeats: 0.5, measure: 1, label: '徵', highlight: 'tonic' },
       { midi: 74, startBeat: 0.5, durationBeats: 1, measure: 1, label: '切分' },
-      { midi: 71, startBeat: 1.5, durationBeats: 0.5, measure: 1 },
+      { midi: 72, startBeat: 1.5, durationBeats: 0.5, measure: 1 },
       { midi: 74, startBeat: 2, durationBeats: 1, measure: 1 },
       { midi: 76, startBeat: 3, durationBeats: 1, measure: 1 },
       { midi: 79, startBeat: 4, durationBeats: 1, measure: 2, label: '高徵', highlight: 'tonic' },
       { midi: 76, startBeat: 5, durationBeats: 1, measure: 2 },
       { midi: 74, startBeat: 6, durationBeats: 1, measure: 2 },
-      { midi: 71, startBeat: 7, durationBeats: 1, measure: 2 },
+      { midi: 72, startBeat: 7, durationBeats: 1, measure: 2 },
       { midi: 69, startBeat: 8, durationBeats: 1, measure: 3 },
-      { midi: 71, startBeat: 9, durationBeats: 1, measure: 3 },
+      { midi: 72, startBeat: 9, durationBeats: 1, measure: 3 },
       { midi: 74, startBeat: 10, durationBeats: 1, measure: 3 },
       { midi: 69, startBeat: 11, durationBeats: 1, measure: 3 },
       { midi: 67, startBeat: 12, durationBeats: 4, measure: 4, label: '归徵', highlight: 'tonic' },
@@ -874,6 +907,10 @@ export interface ScheduledMixerEvent {
   bendCents?: number;
   violinArticulation?: 'detache' | 'legato' | 'staccato' | 'spiccato';
   accent?: boolean;
+  /** Optional explicit round attribution for multi-round scores with barline-crossing anticipations */
+  displayRound?: 1 | 2;
+  /** True when this event enters early before a barline and ties into the next measure */
+  tiesAcrossBarline?: boolean;
 }
 
 export interface GrammarTraitBadge {
@@ -887,6 +924,8 @@ export interface GrammarTraitBadge {
 
 export interface ResolvedEnsemblePlan {
   signature: string;
+  /** Signature covering only musical content (excludes bpm & gain-only mixer state) */
+  musicalSignature: string;
   workId: string;
   workTitle: string;
   keySignature: number;
@@ -934,10 +973,14 @@ export function createCustomMelodyMixState(
       beats: Math.max(0.25, Math.min(4, Math.round(n.beats * 4) / 4)),
     }));
   const modeId = options?.modeId ?? 'pent_gong';
+  const baseTonicPc =
+    modeId === 'pent_zhi' ? 7 : modeId === 'nat_minor' || modeId === 'harm_minor' ? 9 : 0;
   const isPent = modeId.startsWith('pent_') || modeId.startsWith('hept_');
   return {
     workId: 'custom',
     modeId,
+    baseModeId: modeId,
+    baseTonicPc,
     bpm: options?.bpm ?? 92,
     timeSignature: options?.timeSignature ?? [2, 4],
     variant: 'original',
@@ -1071,16 +1114,25 @@ function buildCustomWorkSpec(state: EnsembleMixState): EnsembleWorkSpec {
   });
   const totalBars = Math.max(1, Math.ceil(cursor / beatsPerBar));
   const totalBeats = totalBars * beatsPerBar;
-  const tonicPc = state.modeId === 'nat_minor' || state.modeId === 'harm_minor' ? 9 : 0;
-  const baseRoot = tonicPc === 9 ? 45 : 48; // A2 or C3
-  const isMinor = tonicPc === 9;
+  const baseModeId = state.baseModeId ?? state.modeId;
+  const tonicPc =
+    state.baseTonicPc ??
+    (baseModeId === 'pent_zhi' ? 7 : baseModeId === 'nat_minor' || baseModeId === 'harm_minor' ? 9 : 0);
+  const baseRoot = tonicPc === 7 ? 43 : tonicPc === 9 ? 45 : 48; // G2, A2, or C3
+  const isMinor = state.modeId === 'nat_minor' || state.modeId === 'harm_minor';
+  const isHarmMinor = state.modeId === 'harm_minor';
   const isPent = state.modeId.startsWith('pent_') || state.modeId.startsWith('hept_');
 
   const harmonies: WorkMeasureHarmony[] = Array.from({ length: totalBars }, (_, i) => {
     const pos = i % 4;
     if (isPent) {
       const roots = [baseRoot, baseRoot + 7, baseRoot + 5, baseRoot];
-      const romans = ['宫(I)', '徵(V)', '角/下属', '宫(I)'];
+      const romans =
+        state.modeId === 'pent_zhi'
+          ? tonicPc === 7
+            ? ['徵(G5)', '商(D5)', '宫(C5)', '徵(G5)']
+            : ['徵(I)', '商(V)', '宫(IV)', '徵(I)']
+          : ['宫(I)', '徵(V)', '角/下属', '宫(I)'];
       const r = roots[pos];
       return {
         measure: i + 1,
@@ -1090,12 +1142,14 @@ function buildCustomWorkSpec(state: EnsembleMixState): EnsembleWorkSpec {
         chordMidis: [r + 12, r + 19, r + 24],
       };
     }
-    const roots = isMinor
-      ? [baseRoot, baseRoot + 5, baseRoot + 7, baseRoot]
-      : [baseRoot, baseRoot + 5, baseRoot + 7, baseRoot];
-    const romans = isMinor ? ['i', 'iv', 'v', 'i'] : ['I', 'IV', 'V', 'I'];
+    const roots = [baseRoot, baseRoot + 5, baseRoot + 7, baseRoot];
+    const romans = isMinor
+      ? isHarmMinor
+        ? ['i', 'iv', 'V', 'i']
+        : ['i', 'iv', 'v', 'i']
+      : ['I', 'IV', 'V', 'I'];
     const r = roots[pos];
-    const third = isMinor && pos !== 2 ? 3 : isMinor ? 3 : 4;
+    const third = isMinor && pos === 2 && isHarmMinor ? 4 : isMinor ? 3 : 4;
     return {
       measure: i + 1,
       roman: romans[pos],
@@ -1141,7 +1195,7 @@ function buildCustomWorkSpec(state: EnsembleMixState): EnsembleWorkSpec {
     keySignature: 0,
     timeSignature: state.timeSignature,
     defaultBpm: state.bpm,
-    defaultModeId: state.modeId,
+    defaultModeId: baseModeId,
     totalBeats,
     defaultSlots: state.slots,
     variantLabels: {
@@ -1329,65 +1383,93 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
     } else {
       work.harmonies.forEach((h, barIdx) => {
         const barStart = barIdx * beatsPerBar;
-        const tones = h.chordMidis.map((m) => clampToInstrumentRange(mapPitch(m), inst, 'harmony'));
-        const isBroken = state.variant === 'broken' && work.id === 'pentatonic_meets_chamber';
-        const effectiveTones = isBroken ? [tones[0], tones[0] + 1, tones[0] + 6] : tones;
+        const useSplit =
+          h.splitAtBeat !== undefined &&
+          h.secondHalf !== undefined &&
+          h.splitAtBeat > 0 &&
+          h.splitAtBeat < beatsPerBar &&
+          !(state.variant === 'broken' && h.skipSecondHalfOnBroken);
+        const segments = useSplit
+          ? [
+              { offset: 0, dur: h.splitAtBeat!, chordMidis: h.chordMidis },
+              {
+                offset: h.splitAtBeat!,
+                dur: beatsPerBar - h.splitAtBeat!,
+                chordMidis: h.secondHalf!.chordMidis,
+              },
+            ]
+          : [{ offset: 0, dur: beatsPerBar, chordMidis: h.chordMidis }];
 
-        if (harmonySlot.stars === 1) {
-          // Block chord on beat 1 (and beat 3 for 4/4)
-          const hits = beatsPerBar === 4 ? [0, 2] : [0];
-          hits.forEach((off) => {
-            effectiveTones.forEach((tone) => {
+        segments.forEach((seg) => {
+          const tones = seg.chordMidis.map((m) =>
+            clampToInstrumentRange(mapPitch(m), inst, 'harmony'),
+          );
+          const isBroken = state.variant === 'broken' && work.id === 'pentatonic_meets_chamber';
+          const effectiveTones = isBroken ? [tones[0], tones[0] + 1, tones[0] + 6] : tones;
+
+          if (harmonySlot.stars === 1) {
+            const hits = !useSplit && beatsPerBar === 4 ? [0, 2] : [0];
+            const hitDur = !useSplit && beatsPerBar === 4 ? 1.85 : seg.dur * 0.9;
+            hits.forEach((off) => {
+              effectiveTones.forEach((tone) => {
+                events.push({
+                  layer: 'harmony',
+                  instrument: inst,
+                  midi: tone,
+                  startBeat: barStart + seg.offset + off,
+                  durationBeats: hitDur,
+                  velocity: 0.46,
+                  measure: barIdx + 1,
+                });
+              });
+            });
+          } else if (harmonySlot.stars === 2) {
+            // Classical Alberti (low-high-mid-high) or Guitar p-i-m-a arpeggio
+            const pattern =
+              effectiveTones.length >= 3
+                ? [effectiveTones[0], effectiveTones[2], effectiveTones[1], effectiveTones[2]]
+                : [effectiveTones[0], effectiveTones[effectiveTones.length - 1]];
+            const step = 0.5;
+            const totalSteps = Math.max(1, Math.round(seg.dur / step));
+            for (let s = 0; s < totalSteps; s += 1) {
               events.push({
                 layer: 'harmony',
                 instrument: inst,
-                midi: tone,
-                startBeat: barStart + off,
-                durationBeats: beatsPerBar === 4 ? 1.85 : beatsPerBar * 0.9,
-                velocity: 0.46,
+                midi: pattern[s % pattern.length],
+                startBeat: barStart + seg.offset + s * step,
+                durationBeats: step * 0.92,
+                velocity: s % 2 === 0 ? 0.56 : 0.44,
                 measure: barIdx + 1,
               });
-            });
-          });
-        } else if (harmonySlot.stars === 2) {
-          // Classical Alberti (low-high-mid-high) or Guitar p-i-m-a arpeggio
-          const pattern =
-            effectiveTones.length >= 3
-              ? [effectiveTones[0], effectiveTones[2], effectiveTones[1], effectiveTones[2]]
-              : [effectiveTones[0], effectiveTones[effectiveTones.length - 1]];
-          const step = 0.5;
-          const totalSteps = Math.floor(beatsPerBar / step);
-          for (let s = 0; s < totalSteps; s += 1) {
-            events.push({
-              layer: 'harmony',
-              instrument: inst,
-              midi: pattern[s % pattern.length],
-              startBeat: barStart + s * step,
-              durationBeats: step * 0.92,
-              velocity: s % 2 === 0 ? 0.56 : 0.44,
-              measure: barIdx + 1,
-            });
+            }
+          } else {
+            // 3★ rich rolling texture with passing shimmer
+            const pattern =
+              effectiveTones.length >= 3
+                ? [
+                    effectiveTones[0],
+                    effectiveTones[1],
+                    effectiveTones[2],
+                    effectiveTones[1],
+                    effectiveTones[2],
+                    effectiveTones[0],
+                  ]
+                : effectiveTones;
+            const step = 0.5;
+            const totalSteps = Math.max(1, Math.round(seg.dur / step));
+            for (let s = 0; s < totalSteps; s += 1) {
+              events.push({
+                layer: 'harmony',
+                instrument: inst,
+                midi: pattern[s % pattern.length],
+                startBeat: barStart + seg.offset + s * step,
+                durationBeats: step * 1.15,
+                velocity: s === 0 ? 0.62 : 0.48,
+                measure: barIdx + 1,
+              });
+            }
           }
-        } else {
-          // 3★ rich rolling texture with passing shimmer
-          const pattern =
-            effectiveTones.length >= 3
-              ? [effectiveTones[0], effectiveTones[1], effectiveTones[2], effectiveTones[1], effectiveTones[2], effectiveTones[0]]
-              : effectiveTones;
-          const step = 0.5;
-          const totalSteps = Math.floor(beatsPerBar / step);
-          for (let s = 0; s < totalSteps; s += 1) {
-            events.push({
-              layer: 'harmony',
-              instrument: inst,
-              midi: pattern[s % pattern.length],
-              startBeat: barStart + s * step,
-              durationBeats: step * 1.15,
-              velocity: s === 0 ? 0.62 : 0.48,
-              measure: barIdx + 1,
-            });
-          }
-        }
+        });
       });
     }
   }
@@ -1418,6 +1500,33 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
       const root = mapPitch(h.rootMidi);
       const fifth = mapPitch(h.rootMidi + 7);
       const stars = bassSlot?.stars ?? 1;
+      const useSplit =
+        h.splitAtBeat !== undefined &&
+        h.secondHalf !== undefined &&
+        h.splitAtBeat > 0 &&
+        h.splitAtBeat < beatsPerBar &&
+        !(state.variant === 'broken' && h.skipSecondHalfOnBroken);
+
+      if (useSplit) {
+        const secondRoot = mapPitch(h.secondHalf!.rootMidi);
+        bassScoreNotes.push({
+          midi: root,
+          startBeat: barStart,
+          durationBeats: h.splitAtBeat!,
+          measure: barIdx + 1,
+          label: h.roman.split(/[–→]/)[0] || h.roman,
+        });
+        bassScoreNotes.push({
+          midi: secondRoot,
+          startBeat: barStart + h.splitAtBeat!,
+          durationBeats: beatsPerBar - h.splitAtBeat!,
+          measure: barIdx + 1,
+          label: h.secondHalf!.roman,
+          highlight: 'tonic',
+        });
+        return;
+      }
+
       if (stars === 1) {
         bassScoreNotes.push({
           midi: root,
@@ -1427,17 +1536,19 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
           label: h.roman,
         });
       } else if (stars === 2) {
+        const firstDur = beatsPerBar === 2 ? 1 : 2;
+        const secondDur = Math.max(1, beatsPerBar - firstDur);
         bassScoreNotes.push({
           midi: root,
           startBeat: barStart,
-          durationBeats: beatsPerBar === 3 ? 2 : 2,
+          durationBeats: firstDur,
           measure: barIdx + 1,
           label: h.roman,
         });
         bassScoreNotes.push({
           midi: fifth,
-          startBeat: barStart + 2,
-          durationBeats: beatsPerBar === 3 ? 1 : 2,
+          startBeat: barStart + firstDur,
+          durationBeats: secondDur,
           measure: barIdx + 1,
         });
       } else {
@@ -1568,24 +1679,45 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
           });
         } else if (extraSlot.stars === 2) {
           const midTone = clampToInstrumentRange(mapPitch(h.chordMidis[0] + 12), inst, 'extra');
-          events.push({
-            layer: 'extra',
-            instrument: inst,
-            midi: topTone,
-            startBeat: barStart + 1,
-            durationBeats: 1.5,
-            velocity: 0.48,
-            measure: barIdx + 1,
-          });
-          events.push({
-            layer: 'extra',
-            instrument: inst,
-            midi: midTone,
-            startBeat: barStart + beatsPerBar - 1,
-            durationBeats: 0.9,
-            velocity: 0.42,
-            measure: barIdx + 1,
-          });
+          if (beatsPerBar === 2) {
+            events.push({
+              layer: 'extra',
+              instrument: inst,
+              midi: topTone,
+              startBeat: barStart,
+              durationBeats: 0.95,
+              velocity: 0.48,
+              measure: barIdx + 1,
+            });
+            events.push({
+              layer: 'extra',
+              instrument: inst,
+              midi: midTone,
+              startBeat: barStart + 1,
+              durationBeats: 0.9,
+              velocity: 0.42,
+              measure: barIdx + 1,
+            });
+          } else {
+            events.push({
+              layer: 'extra',
+              instrument: inst,
+              midi: topTone,
+              startBeat: barStart + 1,
+              durationBeats: Math.min(1.5, beatsPerBar - 2),
+              velocity: 0.48,
+              measure: barIdx + 1,
+            });
+            events.push({
+              layer: 'extra',
+              instrument: inst,
+              midi: midTone,
+              startBeat: barStart + beatsPerBar - 1,
+              durationBeats: 0.9,
+              velocity: 0.42,
+              measure: barIdx + 1,
+            });
+          }
         } else {
           // 3★ sparkling color arpeggio on upper register
           const chordTop = h.chordMidis.map((m) =>
@@ -1792,6 +1924,17 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
       ? Math.round(barConsonances.reduce((a, b) => a + b, 0) / barConsonances.length)
       : 92;
 
+  const musicalSigParts = [
+    work.id,
+    state.modeId,
+    state.baseModeId ?? '',
+    state.baseTonicPc ?? '',
+    state.timeSignature.join('/'),
+    state.variant,
+    state.slots.map((s) => `${s.cardId}.${s.stars}${s.lockedLayer ? `@${s.lockedLayer}` : ''}`).join(','),
+    state.customMelody ? state.customMelody.map((n) => `${n.midi}:${n.beats}`).join(',') : '',
+  ];
+  const musicalSignature = musicalSigParts.join('|');
   const sigParts = [
     work.id,
     state.modeId,
@@ -1803,6 +1946,7 @@ export function resolveEnsemblePlan(state: EnsembleMixState): ResolvedEnsemblePl
 
   return {
     signature: sigParts.join('|'),
+    musicalSignature,
     workId: work.id,
     workTitle: work.title,
     keySignature: shouldRemapMode ? 0 : work.keySignature,
@@ -1857,6 +2001,10 @@ export function encodeMixToUrlParams(state: EnsembleMixState): string {
         .map((n) => `${Math.round(n.midi)}:${n.beats}`)
         .join(','),
     );
+    params.set('ts', `${state.timeSignature[0]}/${state.timeSignature[1]}`);
+    if (state.baseModeId) {
+      params.set('baseMode', state.baseModeId);
+    }
   }
   return params.toString();
 }
@@ -1945,6 +2093,25 @@ export function decodeMixFromUrlParams(search: string): Partial<EnsembleMixState
     if (parsedMel.length > 0) {
       result.customMelody = parsedMel;
       result.workId = 'custom';
+      const tsParam = params.get('ts');
+      if (tsParam) {
+        const [numRaw, denRaw] = tsParam.split('/');
+        const num = Number(numRaw);
+        const den = Number(denRaw);
+        if ((num === 2 || num === 3 || num === 4) && (den === 4 || den === 8)) {
+          result.timeSignature = [num, den];
+        }
+      }
+      const baseModeParam = params.get('baseMode');
+      if (baseModeParam && MODES.some((m) => m.id === baseModeParam)) {
+        result.baseModeId = baseModeParam;
+        result.baseTonicPc =
+          baseModeParam === 'pent_zhi'
+            ? 7
+            : baseModeParam === 'nat_minor' || baseModeParam === 'harm_minor'
+              ? 9
+              : 0;
+      }
     }
   }
 

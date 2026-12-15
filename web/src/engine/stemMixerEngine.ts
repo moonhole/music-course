@@ -147,6 +147,24 @@ export function computeAnticipationSafeSwapBeat(
 }
 
 /**
+ * Prevents catch-up chord bursts when browser background tab throttling pauses
+ * setInterval() while AudioContext.currentTime keeps advancing.
+ * If the scheduling cursor lags behind curGlobal by more than max(0.5, 2 * lookaheadBeats),
+ * fast-forward it cleanly to just behind curGlobal.
+ */
+export function clampLookaheadCursor(
+  curGlobal: number,
+  lastScheduledGlobalBeat: number,
+  lookaheadBeats: number,
+): number {
+  const maxAllowedLag = Math.max(0.5, lookaheadBeats * 2);
+  if (curGlobal - lastScheduledGlobalBeat > maxAllowedLag) {
+    return curGlobal - 0.02;
+  }
+  return lastScheduledGlobalBeat;
+}
+
+/**
  * Computes effective linear gain for a given stem bus taking master volume,
  * Minus-One practice mode, Solo/Mute, and Adaptive Ear Stem Ducking into account.
  */
@@ -383,7 +401,21 @@ export class StemMixerEngine {
     if (!this.playing || !this.ctx || !this.buses || !this.activePlan) return;
     const now = this.ctx.currentTime;
     const curGlobal = this.getGlobalBeatAt(now);
-    const horizonGlobal = curGlobal + LOOKAHEAD_SEC * (this.bpm / 60);
+    const lookaheadBeats = LOOKAHEAD_SEC * (this.bpm / 60);
+    const horizonGlobal = curGlobal + lookaheadBeats;
+
+    // Fast-forward stale cursor after browser tab throttling to prevent chord bursts
+    this.lastScheduledGlobalBeat = clampLookaheadCursor(
+      curGlobal,
+      this.lastScheduledGlobalBeat,
+      lookaheadBeats,
+    );
+
+    // Commit any pending swap whose target beat was already crossed during throttle or pause
+    if (this.pendingSwap && this.lastScheduledGlobalBeat >= this.pendingSwap.atGlobalBeat) {
+      this.activePlan = this.pendingSwap.plan;
+      this.pendingSwap = null;
+    }
 
     if (horizonGlobal <= this.lastScheduledGlobalBeat) return;
 
@@ -394,15 +426,15 @@ export class StemMixerEngine {
       horizonGlobal >= this.pendingSwap.atGlobalBeat
     ) {
       const boundary = this.pendingSwap.atGlobalBeat;
-      this.schedulePlanRange(this.activePlan, this.lastScheduledGlobalBeat, boundary - 0.0001);
+      this.schedulePlanRange(this.activePlan, this.lastScheduledGlobalBeat, boundary - 0.0001, now);
       this.activePlan = this.pendingSwap.plan;
       this.pendingSwap = null;
-      this.schedulePlanRange(this.activePlan, boundary - 0.0001, horizonGlobal);
+      this.schedulePlanRange(this.activePlan, boundary - 0.0001, horizonGlobal, now);
       this.lastScheduledGlobalBeat = horizonGlobal;
       return;
     }
 
-    this.schedulePlanRange(this.activePlan, this.lastScheduledGlobalBeat, horizonGlobal);
+    this.schedulePlanRange(this.activePlan, this.lastScheduledGlobalBeat, horizonGlobal, now);
     this.lastScheduledGlobalBeat = horizonGlobal;
   }
 
@@ -410,6 +442,7 @@ export class StemMixerEngine {
     plan: ResolvedEnsemblePlan,
     fromGlobalExclusive: number,
     toGlobalInclusive: number,
+    nowCtxTime: number,
   ): void {
     if (!this.buses || toGlobalInclusive <= fromGlobalExclusive) return;
     const total = plan.totalBeats;
@@ -425,6 +458,8 @@ export class StemMixerEngine {
         const evGlobalBeat = loopBaseBeat + ev.startBeat;
         if (evGlobalBeat > fromGlobalExclusive && evGlobalBeat <= toGlobalInclusive) {
           const evCtxTime = this.anchorCtxTime + (evGlobalBeat - this.anchorGlobalBeat) * secPerBeat;
+          // Drop stale events in the past instead of collapsing them onto now+4ms
+          if (evCtxTime < nowCtxTime - 0.03) continue;
           const durSec = Math.max(0.08, ev.durationBeats * secPerBeat * 0.96);
           const bus = this.buses[ev.layer];
           const nodes = pianoSynth.scheduleVoiceToNode(
